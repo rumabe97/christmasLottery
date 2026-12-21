@@ -3,7 +3,7 @@ import { EMPTY_SLOTS, SLOT_IDS, slotRecord, ticketNumberSchema } from '@christma
 
 /** What is typed in each of the thirteen fields. */
 export type SlotTexts = Record<SlotId, string>;
-export type SlotError = 'format' | 'duplicate';
+type SlotError = 'format' | 'duplicate';
 export type SlotErrors = Partial<Record<SlotId, SlotError>>;
 
 /** The fields of a stored entry, empty where nothing is drawn. */

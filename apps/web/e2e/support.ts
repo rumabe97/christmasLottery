@@ -4,12 +4,12 @@ import type { Page, Request } from '@playwright/test';
 // What the suites about the draw share: the feed stub's state, the tickets a device already
 // holds, the requests a page makes, and the page's clock. The stub is e2e/feed-stub.mjs.
 
-export const STUB = 'http://127.0.0.1:4999';
-export const STORAGE_KEY = 'christmas-lottery:tickets:v1';
+const STUB = 'http://127.0.0.1:4999';
+const STORAGE_KEY = 'christmas-lottery:tickets:v1';
 export const POLL_MS = 30_000;
 // Ten minutes before the draw, in Madrid: inside the window where the page asks every 30 s.
 // The draw's year is the current one in Madrid, as the app and the stub take it.
-export const YEAR = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', year: 'numeric' }).format(new Date());
+const YEAR = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', year: 'numeric' }).format(new Date());
 export const JUST_BEFORE_THE_DRAW = new Date(`${YEAR}-12-22T08:50:00+01:00`);
 export const FRESH = 'public, s-maxage=15, stale-while-revalidate=15';
 
