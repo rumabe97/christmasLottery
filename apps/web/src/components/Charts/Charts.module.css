@@ -1,0 +1,466 @@
+/* The charts (spec 002, US3): four figures on the page's sunken ground, each with its own
+   heading, its drawing and the same values as a table. Drawn from tokens only: a played amount
+   in the quiet ink, a won amount in the gain colour, the net total dashed in the page's ink, so
+   each series differs in shape or words as well as colour. */
+
+.charts {
+  display: grid;
+  gap: var(--gap-block);
+  min-inline-size: 0;
+}
+
+.charts h2 {
+  font-size: var(--font-size-07);
+  overflow-wrap: anywhere;
+}
+
+.notYet {
+  max-inline-size: var(--prose-max);
+  text-wrap: pretty;
+}
+
+.grid {
+  align-items: start;
+  display: grid;
+  gap: var(--space-05);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+/* The colour of each series, read by its bars, lines and swatches. */
+.series[data-series='played'] {
+  --series: var(--foreground-02);
+}
+
+.series[data-series='won'] {
+  --series: var(--color-success-text);
+}
+
+.series[data-series='net'] {
+  --series: var(--foreground-01);
+}
+
+.figure {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-card);
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-04);
+  margin: 0;
+  min-inline-size: 0;
+  padding: var(--card-padding);
+  /* The table, hidden until asked for, is placed against the figure and not the page. */
+  position: relative;
+}
+
+.caption {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-02) var(--space-04);
+  justify-content: space-between;
+}
+
+.caption h3 {
+  font-size: var(--font-size-05);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Quiet: the chart leads, the table is there for whoever wants the numbers. */
+.toggle {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-button);
+  color: var(--color-brand-11);
+  cursor: pointer;
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-medium);
+  min-block-size: var(--target-min);
+  overflow-wrap: anywhere;
+  padding-inline: var(--space-03);
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.toggle:hover {
+  background: var(--color-hover);
+}
+
+.toggle[aria-pressed='true'] {
+  background: var(--color-selected);
+}
+
+.empty {
+  text-wrap: pretty;
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: var(--font-size-03);
+  inline-size: 100%;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  border-block-end: 1px solid var(--border-01);
+  overflow-wrap: anywhere;
+  padding: var(--space-02) var(--space-01);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--foreground-01);
+  font-weight: var(--font-weight-semibold);
+}
+
+.table td {
+  color: var(--foreground-01);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-size-03);
+  gap: var(--space-02) var(--space-05);
+  min-inline-size: 0;
+}
+
+.legend > div {
+  display: grid;
+  gap: var(--space-01);
+  min-inline-size: 0;
+}
+
+.legend dt {
+  align-items: center;
+  display: flex;
+  gap: var(--space-02);
+  overflow-wrap: anywhere;
+}
+
+.legend dd {
+  color: var(--foreground-01);
+  font-size: var(--font-size-05);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.swatch {
+  border-block-start: var(--space-01) solid var(--series);
+  flex: none;
+  inline-size: var(--space-04);
+}
+
+.series[data-series='net'] .swatch {
+  border-block-start-style: dashed;
+}
+
+/* The ring: two arcs on one scale, the share recovered in its middle. */
+.ringBody {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-05);
+}
+
+.ringBody .legend {
+  display: grid;
+  flex: 1 1 10rem;
+}
+
+.ring {
+  container-type: inline-size;
+  display: grid;
+  flex: none;
+  inline-size: min(100%, 10rem);
+  place-items: center;
+}
+
+.ringSvg,
+.ringCentre {
+  grid-area: 1 / 1;
+}
+
+.ringSvg {
+  inline-size: 100%;
+}
+
+.track,
+.arcPlayed,
+.arcWon {
+  fill: none;
+  stroke-width: 10;
+}
+
+.track {
+  stroke: var(--color-ring-track);
+}
+
+.arcPlayed {
+  stroke: var(--foreground-02);
+}
+
+.arcWon {
+  stroke: var(--color-success-text);
+}
+
+.arcPlayed,
+.arcWon,
+.line {
+  animation: appear var(--motion-figure) both;
+}
+
+.ringCentre {
+  display: grid;
+  justify-items: center;
+  max-inline-size: 60cqi;
+  text-align: center;
+}
+
+.ringValue {
+  color: var(--foreground-01);
+  font-size: clamp(var(--font-size-03), 15cqi, var(--font-size-07));
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-02);
+  overflow-wrap: anywhere;
+}
+
+/* A share in the thousands of per cent keeps inside the inner ring. */
+.ringCentre[data-long] .ringValue {
+  font-size: clamp(var(--font-size-01), 8cqi, var(--font-size-05));
+}
+
+.ringLabel {
+  font-size: clamp(var(--font-size-01), 8cqi, var(--font-size-03));
+}
+
+/* Rows of bars: each a name and its amounts, with the bars under them. */
+.hint {
+  font-size: var(--font-size-03);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-02);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pick {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  font: inherit;
+  gap: var(--space-02);
+  inline-size: 100%;
+  min-block-size: var(--target-min);
+  padding: var(--space-02) var(--space-03);
+  text-align: start;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.pick:hover {
+  background: var(--color-hover);
+}
+
+.pick:active,
+.pick[aria-expanded='true'] {
+  background: var(--color-selected);
+}
+
+.typeRow {
+  display: grid;
+  gap: var(--space-02);
+  padding-block: var(--space-01);
+}
+
+.rowHead {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-01) var(--space-03);
+  justify-content: space-between;
+  min-inline-size: 0;
+}
+
+.rowNumber {
+  color: var(--foreground-01);
+  font-family: var(--mono-font), ui-monospace, monospace;
+  font-size: var(--font-size-05);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+}
+
+.rowName {
+  color: var(--foreground-01);
+  font-weight: var(--font-weight-semibold);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowFigures {
+  color: var(--foreground-02);
+  font-size: var(--font-size-03);
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.bars {
+  block-size: var(--space-03);
+  display: block;
+  inline-size: 100%;
+}
+
+.bars[data-rows='2'] {
+  block-size: var(--space-05);
+}
+
+.bar {
+  animation: grow var(--motion-figure) both;
+  fill: var(--series);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* A picked ticket's detail, on the page's ground under its row. */
+.detail {
+  animation: rise var(--motion-enter-short) both;
+  background: var(--background-01);
+  border-radius: var(--radius-control);
+  display: grid;
+  gap: var(--space-02);
+  margin-block-start: var(--space-02);
+  padding: var(--space-03) var(--space-04);
+}
+
+.detailTitle {
+  color: var(--foreground-01);
+  font-weight: var(--font-weight-semibold);
+}
+
+.detailFigures {
+  display: grid;
+  gap: var(--space-02) var(--space-04);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
+.detailFigures > div {
+  min-inline-size: 0;
+}
+
+.detailFigures dt {
+  font-size: var(--font-size-02);
+  overflow-wrap: anywhere;
+}
+
+.detailFigures dd {
+  color: var(--foreground-01);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.detailPrizes {
+  font-size: var(--font-size-03);
+  overflow-wrap: anywhere;
+}
+
+/* The morning: the scale's top above the plot, the first and last times under it. */
+.plot {
+  display: grid;
+  gap: var(--space-01);
+  font-size: var(--font-size-02);
+}
+
+.plotTop {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.plotSvg {
+  aspect-ratio: 5 / 2;
+  border-block-end: 1px solid var(--border-01);
+  inline-size: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--series);
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.line[data-series='net'] {
+  stroke-dasharray: 6 4;
+}
+
+.plotTimes {
+  display: flex;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+  gap: var(--space-02);
+  justify-content: space-between;
+}
+
+/* Forced colours: the system's own, so every mark stays visible and the series keep apart by
+   shape (the dash) and by words. */
+@media (forced-colors: active) {
+  .series[data-series='played'] {
+    --series: CanvasText;
+  }
+
+  .series[data-series='won'] {
+    --series: Highlight;
+  }
+
+  .series[data-series='net'] {
+    --series: CanvasText;
+  }
+
+  .track {
+    stroke: GrayText;
+  }
+
+  .arcPlayed {
+    stroke: CanvasText;
+  }
+
+  .arcWon {
+    stroke: Highlight;
+  }
+
+  .swatch {
+    forced-color-adjust: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-02)));
+  }
+}

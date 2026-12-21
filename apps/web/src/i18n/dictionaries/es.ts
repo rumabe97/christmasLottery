@@ -1,6 +1,6 @@
 // Spanish, the default language — and the shape every other dictionary must match.
 
-import type { PrizeCategory } from '@christmas-lottery/lottery-engine';
+import type { PrizeCategory, PrizeType } from '@christmas-lottery/lottery-engine';
 
 export const es = {
   meta: {
@@ -126,9 +126,59 @@ export const es = {
     notKnownTag: 'Aún no se conoce',
     notKnown: 'Los premios aún no se conocen: cuando empiece el sorteo verás aquí si ganas o pierdes.'
   },
+  charts: {
+    heading: 'Tus gráficos',
+    notYet:
+      'Cuando empiece el sorteo, aquí verás tus gráficos: lo jugado frente a lo ganado, cada número, los tipos de premio y cómo crecen tus premios durante la mañana.',
+    showTable: 'Ver como tabla',
+    ring: {
+      title: 'Jugado frente a ganado',
+      concept: 'Concepto',
+      amount: 'Importe',
+      played: 'Jugado',
+      gross: 'Ganado antes de impuestos',
+      net: 'Ganado tras impuestos',
+      recovered: 'Recuperado'
+    },
+    tickets: {
+      title: 'Cada número',
+      hint: 'Toca un número para ver su detalle.',
+      number: 'Número',
+      played: 'Jugado',
+      won: 'Ganado',
+      net: 'Neto, tras impuestos',
+      balance: 'Balance',
+      prizes: 'Premios',
+      noPrize: 'Sin premio por ahora.',
+      detail: 'Número {number}'
+    },
+    types: {
+      title: 'Por tipo de premio',
+      type: 'Tipo de premio',
+      amount: 'Ganado antes de impuestos',
+      share: 'Parte del total',
+      empty: 'Ninguno de tus números ha ganado todavía. Cuando gane, aquí verás de qué tipo de premio viene cada euro.',
+      names: {
+        direct: 'Premios mayores',
+        pedrea: 'Pedrea',
+        approximations: 'Aproximaciones',
+        hundreds: 'Centenas',
+        endings: 'Terminaciones',
+        refund: 'Reintegros'
+      } satisfies Record<PrizeType, string>
+    },
+    history: {
+      title: 'Durante la mañana',
+      time: 'Hora',
+      gross: 'Antes de impuestos',
+      net: 'Tras impuestos',
+      waiting: 'La gráfica se dibuja con cada premio que te toque mientras tengas esta página abierta.',
+      none: 'Este dispositivo no guardó la mañana: se registra solo mientras la página está abierta durante el sorteo.'
+    }
+  },
   footer: {
     privacy: 'Tus números no salen de este dispositivo.',
-    device: 'El tema elegido se guarda solo en este dispositivo.'
+    device: 'El tema elegido y el historial del sorteo se guardan solo en este dispositivo.'
   }
 };
 

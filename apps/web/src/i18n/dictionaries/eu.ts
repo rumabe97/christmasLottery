@@ -124,8 +124,59 @@ export const eu: Dictionary = {
     notKnownTag: 'Oraindik ez da ezagutzen',
     notKnown: 'Sariak oraindik ez dira ezagutzen: zozketa hasten denean, hemen ikusiko duzu irabazten edo galtzen duzun.'
   },
+  charts: {
+    heading: 'Zure grafikoak',
+    notYet:
+      'Zozketa hasten denean, zure grafikoak ikusiko dituzu hemen: jokatutakoa eta irabazitakoa, zenbaki bakoitza, sari motak eta zure sariak goizean zehar nola hazten diren.',
+    showTable: 'Ikusi taula gisa',
+    ring: {
+      title: 'Jokatutakoa eta irabazitakoa',
+      concept: 'Kontzeptua',
+      amount: 'Zenbatekoa',
+      played: 'Jokatuta',
+      gross: 'Irabazita zergen aurretik',
+      net: 'Irabazita zergen ondoren',
+      recovered: 'Berreskuratuta'
+    },
+    tickets: {
+      title: 'Zenbaki bakoitza',
+      hint: 'Sakatu zenbaki bat bere xehetasunak ikusteko.',
+      number: 'Zenbakia',
+      played: 'Jokatuta',
+      won: 'Irabazita',
+      net: 'Garbia, zergen ondoren',
+      balance: 'Balantzea',
+      prizes: 'Sariak',
+      noPrize: 'Saririk ez oraingoz.',
+      detail: '{number} zenbakia'
+    },
+    types: {
+      title: 'Sari motaren arabera',
+      type: 'Sari mota',
+      amount: 'Irabazita zergen aurretik',
+      share: 'Guztiaren zatia',
+      empty:
+        'Zure zenbakietako batek ere ez du oraindik irabazi. Irabazten duenean, euro bakoitza zer sari motatatik datorren ikusiko duzu hemen.',
+      names: {
+        direct: 'Sari nagusiak',
+        pedrea: 'Pedrea',
+        approximations: 'Hurbilketak',
+        hundreds: 'Zentenak',
+        endings: 'Amaierak',
+        refund: 'Itzulketak'
+      }
+    },
+    history: {
+      title: 'Goizean zehar',
+      time: 'Ordua',
+      gross: 'Zergen aurretik',
+      net: 'Zergen ondoren',
+      waiting: 'Grafikoa tokatzen zaizun sari bakoitzarekin marrazten da, orri hau irekita duzun bitartean.',
+      none: 'Gailu honek ez du goiza gorde: zozketan orria irekita dagoen bitartean bakarrik erregistratzen da.'
+    }
+  },
   footer: {
     privacy: 'Zure zenbakiak ez dira gailu honetatik ateratzen.',
-    device: 'Aukeratutako gaia gailu honetan bakarrik gordetzen da.'
+    device: 'Aukeratutako gaia eta zozketaren historia gailu honetan bakarrik gordetzen dira.'
   }
 };

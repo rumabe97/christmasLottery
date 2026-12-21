@@ -1,0 +1,45 @@
+import type { Balance, DrawStatus, Ticket, TicketResult } from '@christmas-lottery/lottery-engine';
+import { useId } from 'react';
+import type { Dictionary } from '@/i18n/dictionaries/es';
+import type { Locale } from '@/i18n/locales';
+import type { HistoryPoint } from '@/lib/draw-history';
+import { BalanceRing } from './BalanceRing';
+import styles from './Charts.module.css';
+import { HistoryLine } from './HistoryLine';
+import { PrizeTypes } from './PrizeTypes';
+import { TicketBars } from './TicketBars';
+
+interface ChartsProps {
+  tickets: readonly Ticket[];
+  /** `results[i]` is `tickets[i]`'s, as the engine checked it. */
+  results: readonly TicketResult[];
+  balance: Balance;
+  history: readonly HistoryPoint[];
+  status: DrawStatus;
+  locale: Locale;
+  text: Pick<Dictionary, 'charts' | 'prize'>;
+}
+
+/**
+ * The four charts of spec 002 (US3), after the balance band. Before the draw nothing is known,
+ * so the section says what will appear and when, and draws no empty axes.
+ */
+export function Charts({ tickets, results, balance, history, status, locale, text }: ChartsProps) {
+  const headingId = useId();
+
+  return (
+    <section className={styles.charts} aria-labelledby={headingId} data-charts={balance.known ? 'known' : 'not-yet'}>
+      <h2 id={headingId}>{text.charts.heading}</h2>
+      {balance.known ? (
+        <div className={styles.grid}>
+          <BalanceRing balance={balance} locale={locale} text={text.charts} />
+          <TicketBars tickets={tickets} results={results} locale={locale} text={text.charts} prizes={text.prize} />
+          <PrizeTypes tickets={tickets} results={results} locale={locale} text={text.charts} />
+          <HistoryLine points={history} status={status} locale={locale} text={text.charts} />
+        </div>
+      ) : (
+        <p className={styles.notYet}>{text.charts.notYet}</p>
+      )}
+    </section>
+  );
+}

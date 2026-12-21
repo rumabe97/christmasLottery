@@ -1,0 +1,91 @@
+import type { Balance } from '@christmas-lottery/lottery-engine';
+import { roundCents } from '@christmas-lottery/lottery-engine';
+import type { Dictionary } from '@/i18n/dictionaries/es';
+import { formatEuros, formatPercent } from '@/i18n/format';
+import type { Locale } from '@/i18n/locales';
+import { fraction } from '@/lib/chart-data';
+import { ChartFigure } from './ChartFigure';
+import { ChartLegend } from './ChartLegend';
+import styles from './Charts.module.css';
+
+interface BalanceRingProps {
+  balance: Balance;
+  locale: Locale;
+  text: Dictionary['charts'];
+}
+
+const CENTRE = 60;
+const OUTER = 52;
+const INNER = 38;
+// Longer than this ("2.000.000 %"), the share would cross the inner ring at its full size.
+const LONG_SHARE = 6;
+
+/** One ring's arc, from twelve o'clock clockwise; nothing at all for an empty share. */
+function Arc({ radius, share, className }: { radius: number; share: number; className: string | undefined }) {
+  if (share <= 0) return null;
+  return (
+    <circle
+      className={className}
+      cx={CENTRE}
+      cy={CENTRE}
+      r={radius}
+      pathLength={100}
+      strokeDasharray={`${share * 100} 100`}
+      transform={`rotate(-90 ${CENTRE} ${CENTRE})`}
+    />
+  );
+}
+
+/**
+ * Played against won before tax, as two rings on one scale: the larger amount closes its ring.
+ * The share recovered sits in the middle; the legend gives the amounts, the table all four.
+ */
+export function BalanceRing({ balance, locale, text }: BalanceRingProps) {
+  const played = balance.playedCents;
+  const gross = roundCents(balance.grossCents);
+  const net = roundCents(balance.netCents);
+  const max = Math.max(played, gross);
+  const share = formatPercent(balance.recovered, locale);
+  const euros = (cents: number): string => formatEuros(cents, locale);
+
+  return (
+    <ChartFigure
+      chart="ring"
+      title={text.ring.title}
+      showTable={text.showTable}
+      table={{
+        columns: [text.ring.concept, text.ring.amount],
+        rows: [
+          { key: 'played', cells: [text.ring.played, euros(played)] },
+          { key: 'gross', cells: [text.ring.gross, euros(gross)] },
+          { key: 'net', cells: [text.ring.net, euros(net)] },
+          { key: 'recovered', cells: [text.ring.recovered, share] }
+        ]
+      }}
+    >
+      <div className={styles.ringBody}>
+        <div className={styles.ring}>
+          <svg className={styles.ringSvg} viewBox="0 0 120 120" aria-hidden="true">
+            <circle className={styles.track} cx={CENTRE} cy={CENTRE} r={OUTER} />
+            <circle className={styles.track} cx={CENTRE} cy={CENTRE} r={INNER} />
+            <Arc radius={OUTER} share={fraction(played, max)} className={styles.arcPlayed} />
+            <Arc radius={INNER} share={fraction(gross, max)} className={styles.arcWon} />
+          </svg>
+          <p className={styles.ringCentre} data-long={share.length > LONG_SHARE ? '' : undefined}>
+            <span className={styles.ringValue} data-recovered>
+              {share}
+            </span>
+            <span className={styles.ringLabel}>{text.ring.recovered}</span>
+          </p>
+        </div>
+        <ChartLegend
+          items={[
+            { key: 'played', series: 'played', label: text.ring.played, value: euros(played) },
+            { key: 'gross', series: 'won', label: text.ring.gross, value: euros(gross) },
+            { key: 'net', label: text.ring.net, value: euros(net) }
+          ]}
+        />
+      </div>
+    </ChartFigure>
+  );
+}
