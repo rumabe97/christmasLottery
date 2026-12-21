@@ -54,7 +54,27 @@ export const en: Dictionary = {
     updated: 'Updated at {time}',
     provisional: 'Provisional, unofficial results. Check them against the official list from Loterías y Apuestas del Estado.',
     unavailable: 'We cannot read the results right now. We keep trying.',
-    won: '{number} has won {amount}'
+    won: '{number} has won {amount}',
+    enterByHand: 'Enter prizes by hand'
+  },
+  manual: {
+    legend: 'Prizes entered by hand',
+    intro: 'If the draw is ahead of our results, enter the prizes that have come out here. As soon as the results arrive, they take over.',
+    hint: 'Five digits for each prize. Leave empty any that has not come out yet.',
+    groups: { top: 'Top prizes', fourth: 'Fourth prizes', fifth: 'Fifth prizes' },
+    labels: {
+      first: 'First prize',
+      second: 'Second prize',
+      third: 'Third prize',
+      fourth: 'Fourth prize {n}',
+      fifth: 'Fifth prize {n}'
+    },
+    save: 'Save',
+    clear: 'Clear what I entered',
+    enteredByHand: 'Entered by hand',
+    replaced: 'The results have replaced what you entered in: {slots}.',
+    errorFormat: 'Enter a five-digit number, from 00000 to 99999, or leave it empty.',
+    errorDuplicate: 'This number is already in another prize. Each number is drawn once.'
   },
   prize: {
     first: 'First prize',

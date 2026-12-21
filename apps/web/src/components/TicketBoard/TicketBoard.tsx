@@ -9,7 +9,7 @@ import type { CheckedTicket } from '@/lib/announcements';
 import { useDraw } from '@/lib/use-draw';
 import { useTickets } from '@/lib/use-tickets';
 import { useState } from 'react';
-import { DrawStatus } from '../DrawStatus/DrawStatus';
+import { BoardStatus } from './BoardStatus';
 import { TicketForm } from '../TicketForm/TicketForm';
 import { BoardTicket } from './BoardTicket';
 import { BoardTotals } from './BoardTotals';
@@ -19,7 +19,7 @@ import { useAnnouncement } from './use-announcement';
 
 interface TicketBoardProps {
   locale: Locale;
-  text: Pick<Dictionary, 'board' | 'form' | 'ticket' | 'draw' | 'prize' | 'totals'>;
+  text: Pick<Dictionary, 'board' | 'form' | 'ticket' | 'draw' | 'manual' | 'prize' | 'totals'>;
 }
 
 /** Every ticket checked against the draw by the engine; nothing until there is a draw. */
@@ -44,7 +44,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
 
   return (
     <div className={styles.board}>
-      <DrawStatus locale={locale} draw={draw} text={text.draw} announcement={announcement} />
+      <BoardStatus locale={locale} text={text} draw={draw} announcement={announcement} />
       <TicketForm
         locale={locale}
         text={text.form}
@@ -92,6 +92,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
                   ticket={ticket}
                   result={checked?.[index]?.result}
                   status={status}
+                  byHand={draw.snapshot?.source === 'manual' ? text.manual.enteredByHand : undefined}
                   locale={locale}
                   text={text}
                   onRemove={() => {
