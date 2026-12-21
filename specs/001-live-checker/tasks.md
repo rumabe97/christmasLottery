@@ -7,12 +7,12 @@
 > **Audience**: the owner and `/execute-project`. **Committed**: yes. **Maintained by**: the
 > executor.
 
-**Deadline**: in production before 2026-12-22 09:00 Europe/Madrid. Phases 1–3 are the minimum
-for the draw. Phase 4 is the safety net, and Phase 5 is the owner's go-live.
+**Deadline**: in production before 2026-12-22 09:00 Europe/Madrid. Phases 1–2 are the minimum
+for the draw. Phase 3 is the safety net, and Phase 4 is the go-live.
 
 ## Phase 1 — The prize engine and the feed parser (US1 core, FR-001/002/003/008/009)
 
-- [ ] in progress
+- [ ] in review — PR #1
 
 **Dispatch**: backend · opus @ medium · /execute-project 001 phase 1. Then domain-evaluator
 (sonnet) runs the replay, and quality-reviewer (opus @ high) scores it.
@@ -45,7 +45,7 @@ for the draw. Phase 4 is the safety net, and Phase 5 is the owner's go-live.
 
 ## Phase 2 — Live results on every décimo (US1 display, US2, US4; FR-003–006, 010–012)
 
-- [ ] pending
+- [ ] in progress
 
 **Dispatch**: /team — frontend · opus @ medium (route, hook, components, dictionaries) ∥
 tests · sonnet (stub and e2e, from the contract). Then accessibility (sonnet) and
