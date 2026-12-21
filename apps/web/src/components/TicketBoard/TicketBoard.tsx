@@ -1,7 +1,7 @@
 'use client';
 
 import type { DrawSnapshot, NewTicket, Ticket as StoredTicket } from '@christmas-lottery/lottery-engine';
-import { checkTicket, roundCents, totals } from '@christmas-lottery/lottery-engine';
+import { checkTicket, totals } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill, formatEuros, plural } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
@@ -15,7 +15,7 @@ import { BoardTicket } from './BoardTicket';
 import { BoardTotals } from './BoardTotals';
 import { RemovedNotice } from './RemovedNotice';
 import styles from './TicketBoard.module.css';
-import { useAnnouncement } from './use-announcement';
+import { useBoardAnnouncement } from './use-board-announcement';
 
 interface TicketBoardProps {
   locale: Locale;
@@ -33,18 +33,14 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
   const draw = useDraw();
   const [removed, setRemoved] = useState<{ ticket: StoredTicket; index: number } | undefined>();
   const checked = checkAll(tickets, draw.snapshot);
-  const announcement = useAnnouncement(draw.snapshot, tickets, checked, won =>
-    won
-      .map(ticket => fill(text.draw.won, { number: ticket.number, amount: formatEuros(roundCents(ticket.result.grossCents), locale) }))
-      .join('. ')
-  );
+  const { announcement, onSaved } = useBoardAnnouncement(locale, text.draw.won, { snapshot: draw.snapshot, tickets, checked });
   const played = tickets.reduce((sum, ticket) => sum + ticket.wagerCents, 0);
   const status = draw.snapshot?.status;
   const showTotals = checked !== undefined && checked.length > 0 && status !== undefined && status !== 'not_started';
 
   return (
     <div className={styles.board}>
-      <BoardStatus locale={locale} text={text} draw={draw} announcement={announcement} />
+      <BoardStatus locale={locale} text={text} draw={draw} announcement={announcement} onSaved={onSaved} />
       <TicketForm
         locale={locale}
         text={text.form}

@@ -1,12 +1,14 @@
 import type { DrawSnapshot, Ticket } from '@christmas-lottery/lottery-engine';
 import { useState } from 'react';
-import { newlyWon, resultKeys, type CheckedTicket, type ResultKeys } from '@/lib/announcements';
+import { nextHeard, type CheckedTicket, type Heard } from '@/lib/announcements';
 
-interface Seen {
+export interface AnnouncementInput {
   snapshot: DrawSnapshot | undefined;
-  tickets: readonly Ticket[] | undefined;
-  keys: ResultKeys | undefined;
-  message: string;
+  tickets: readonly Ticket[];
+  checked: readonly CheckedTicket[] | undefined;
+  describe: (won: readonly CheckedTicket[]) => string;
+  /** How many times prizes were saved by hand: a save is news even when there was no check before it. */
+  saves: number;
 }
 
 /**
@@ -14,18 +16,18 @@ interface Seen {
  * so a refresh that changes nothing says nothing. Compared on the snapshot and the stored list's
  * identities, which only change when they do; adding a ticket updates what is known, silently.
  */
-export function useAnnouncement(
-  snapshot: DrawSnapshot | undefined,
-  tickets: readonly Ticket[],
-  checked: readonly CheckedTicket[] | undefined,
-  describe: (won: readonly CheckedTicket[]) => string
-): string {
-  const [seen, setSeen] = useState<Seen>({ snapshot: undefined, tickets: undefined, keys: undefined, message: '' });
+export function useAnnouncement({ describe, ...now }: AnnouncementInput): string {
+  const [seen, setSeen] = useState<Heard<DrawSnapshot, readonly Ticket[]>>({
+    snapshot: undefined,
+    tickets: undefined,
+    keys: undefined,
+    message: '',
+    saves: now.saves
+  });
 
-  if (snapshot !== seen.snapshot || tickets !== seen.tickets) {
-    const won = snapshot !== seen.snapshot && checked ? newlyWon(seen.keys, checked) : [];
+  if (now.snapshot !== seen.snapshot || now.tickets !== seen.tickets || now.saves !== seen.saves) {
     // Storing what the previous render saw, the way React documents it: no effect, no extra paint.
-    setSeen({ snapshot, tickets, keys: checked ? resultKeys(checked) : undefined, message: won.length > 0 ? describe(won) : seen.message });
+    setSeen(nextHeard(seen, now, describe));
   }
 
   return seen.message;
