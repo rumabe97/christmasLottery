@@ -1,11 +1,36 @@
 import type { Locale } from './locales';
 
+/** A dictionary entry that counts: one form for one, another for the rest (research § 5). */
+export interface PluralForms {
+  one: string;
+  other: string;
+}
+
+/** The draw is held, and its times are given, in Madrid. */
+const DRAW_TIME_ZONE = 'Europe/Madrid';
+
 /** Fills {name} placeholders of a dictionary string. A placeholder with no value stays visible. */
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/gu, (match, key: string) => (key in values ? String(values[key]) : match));
 }
 
+/** The form the language uses for this count, filled with {count} and any other value. */
+export function plural(forms: PluralForms, count: number, locale: Locale, values: Record<string, string | number> = {}): string {
+  const form = new Intl.PluralRules(locale).select(count) === 'one' ? forms.one : forms.other;
+  return fill(form, { ...values, count: new Intl.NumberFormat(locale).format(count) });
+}
+
 /** Euro cents as the language writes money: "20,00 €" in Spanish, "€20.00" in English. */
 export function formatEuros(cents: number, locale: Locale): string {
   return new Intl.NumberFormat(locale, { currency: 'EUR', style: 'currency' }).format(cents / 100);
+}
+
+/** A moment's date as the language writes it, in Madrid: "22 de diciembre". */
+export function formatDrawDate(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: DRAW_TIME_ZONE }).format(new Date(iso));
+}
+
+/** A moment's time of day, in Madrid: "09:00". */
+export function formatDrawTime(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: DRAW_TIME_ZONE }).format(new Date(iso));
 }

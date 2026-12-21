@@ -1,3 +1,4 @@
+import type { TicketState } from '@christmas-lottery/lottery-engine';
 import type { ReactNode } from 'react';
 import styles from './Ticket.module.css';
 
@@ -15,6 +16,10 @@ interface TicketProps {
   price: string;
   wager: string;
   labels: TicketLabels;
+  /** What the draw says of it, once there is a draw to check against: drives the won highlight. */
+  state?: TicketState | undefined;
+  /** What it has won, under the number (TicketOutcome). */
+  outcome?: ReactNode | undefined;
   /** The one action a ticket offers, at its foot. */
   action?: ReactNode;
 }
@@ -22,11 +27,11 @@ interface TicketProps {
 const BOXES = 5;
 
 /** A décimo, drawn: the band of the draw, the number in five boxes, its price and what was played. */
-export function Ticket({ digits, price, wager, labels, action }: TicketProps) {
+export function Ticket({ digits, price, wager, labels, state, outcome, action }: TicketProps) {
   const boxes = Array.from({ length: BOXES }, (_, index) => digits[index] ?? '');
 
   return (
-    <article className={styles.ticket}>
+    <article className={styles.ticket} data-state={state}>
       <header className={styles.band}>
         <span>{labels.draw}</span>
         <span className={styles.date}>{labels.date}</span>
@@ -51,6 +56,7 @@ export function Ticket({ digits, price, wager, labels, action }: TicketProps) {
             <dd>{wager}</dd>
           </div>
         </dl>
+        {outcome}
       </div>
       {action ? <footer className={styles.foot}>{action}</footer> : null}
     </article>

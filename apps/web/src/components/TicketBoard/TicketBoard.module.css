@@ -24,6 +24,41 @@
   font-variant-numeric: tabular-nums;
 }
 
+.totals {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-card);
+  display: grid;
+  gap: var(--space-02);
+  padding: var(--card-padding);
+}
+
+.sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-03) var(--space-07);
+}
+
+.sums dt {
+  font-size: var(--font-size-03);
+}
+
+.sums dd {
+  color: var(--foreground-01);
+  font-size: var(--font-size-07);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.wonCount {
+  color: var(--foreground-01);
+  font-weight: var(--font-weight-medium);
+}
+
+.mayGrow {
+  font-size: var(--font-size-03);
+}
+
 .empty {
   background: var(--surface-sunken);
   border: 1px dashed var(--border-01);
