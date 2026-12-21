@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation';
+import { LanguageMenu } from '@/components/Header/LanguageMenu';
+import { ThemeMenu } from '@/components/Header/ThemeMenu';
 import { TicketBoard } from '@/components/TicketBoard/TicketBoard';
 import { getDictionary } from '@/i18n/dictionaries';
 import { isLocale } from '@/i18n/locales';
@@ -13,9 +15,15 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>{text.header.eyebrow}</p>
-        <h1 className={styles.title}>{text.header.title}</h1>
-        <p className={styles.lead}>{text.header.lead}</p>
+        <div className={styles.menus}>
+          <LanguageMenu locale={lang} label={text.header.language} />
+          <ThemeMenu label={text.header.theme} text={text.theme} />
+        </div>
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>{text.header.eyebrow}</p>
+          <h1 className={styles.title}>{text.header.title}</h1>
+          <p className={styles.lead}>{text.header.lead}</p>
+        </div>
       </header>
       <main id="main" tabIndex={-1} className={styles.main}>
         <TicketBoard
@@ -27,12 +35,14 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             draw: text.draw,
             manual: text.manual,
             prize: text.prize,
-            totals: text.totals
+            balance: text.balance
           }}
         />
       </main>
       <footer className={styles.footer}>
-        <p>{text.footer.privacy}</p>
+        <p>
+          {text.footer.privacy} {text.footer.device}
+        </p>
       </footer>
     </div>
   );

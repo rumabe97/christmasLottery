@@ -1,0 +1,95 @@
+/* The Christmas theme (decision 0007): every colour token again, from the palette's red, gold
+   and green. Pine ink on warm paper by day; cream ink on a pine night by dark. It has no scheme
+   of its own: data-scheme is absent, so each light-dark() below follows the device.
+
+   Rules: a colour token added to variables.css or app.css is added here in the same change, and
+   its pairs to scripts/check-contrast.mjs, which measures this block in light and dark and fails
+   on a colour token missing from it. Imported last, after app.css. */
+
+:root[data-theme='christmas'] {
+  /* Surfaces */
+  --background-01: light-dark(var(--color-amber-01), var(--color-green-01));
+  --background-02: light-dark(var(--color-amber-02), var(--color-green-02));
+  --background-highlight: light-dark(var(--color-amber-04), var(--color-green-04));
+  --surface-sunken: light-dark(var(--color-green-02), var(--color-green-03));
+  --color-glass: light-dark(
+    color-mix(in srgb, var(--color-amber-01) 85%, transparent),
+    color-mix(in srgb, var(--color-green-01) 85%, transparent)
+  );
+  --color-overlay: light-dark(
+    color-mix(in srgb, var(--color-green-12) 40%, transparent),
+    color-mix(in srgb, var(--color-black) 60%, transparent)
+  );
+
+  /* Text */
+  --foreground-01: light-dark(var(--color-green-12), var(--color-amber-12));
+  --foreground-02: light-dark(var(--color-green-11), var(--color-gray-11));
+  --foreground-03: light-dark(var(--color-green-11), var(--color-gray-11));
+  --foreground-disabled: var(--color-gray-08);
+
+  /* Edges */
+  --border-01: var(--color-green-06);
+  --border-interactive: var(--color-green-10);
+  --focus-ring-color: var(--color-amber-11);
+
+  /* Interactive */
+  --color-hover: var(--color-gray-03-alpha);
+  --color-highlighted: var(--color-gray-05-alpha);
+  --color-selected: var(--color-gray-05-alpha);
+  --color-switch: var(--color-green-05);
+  --color-switch-thumb: var(--color-white);
+
+  /* States */
+  --color-success: var(--color-green-09);
+  --color-success-text: var(--color-green-11);
+  --color-error: var(--color-red-09);
+  --color-error-text: var(--color-red-11);
+  --color-error-surface: var(--color-red-03);
+  --color-error-fill: light-dark(var(--color-red-11), var(--color-red-08));
+  --color-on-error-fill: var(--color-white);
+  --color-warning: var(--color-amber-09);
+  --color-warning-text: var(--color-amber-11);
+  --color-warning-surface: var(--color-amber-03);
+
+  /* Brand: the draw's red, as in the default palette, so a filled control reads the same */
+  --color-brand-01: var(--color-red-01);
+  --color-brand-02: var(--color-red-02);
+  --color-brand-03: var(--color-red-03);
+  --color-brand-04: var(--color-red-04);
+  --color-brand-05: var(--color-red-05);
+  --color-brand-06: var(--color-red-06);
+  --color-brand-07: var(--color-red-07);
+  --color-brand-08: var(--color-red-08);
+  --color-brand-09: var(--color-red-09);
+  --color-brand-10: var(--color-red-10);
+  --color-brand-11: var(--color-red-11);
+  --color-brand-12: var(--color-red-12);
+  --color-brand-fill: light-dark(var(--color-red-11), var(--color-red-08));
+  --color-brand-fill-hover: light-dark(var(--color-red-12), var(--color-red-07));
+  --color-brand-fill-end: var(--color-brand-fill);
+  --color-on-brand-fill: var(--color-white);
+
+  /* The bright accent: red to gold to green, for what carries no small text */
+  --color-accent-start: var(--color-red-09);
+  --color-accent-mid: var(--color-amber-09);
+  --color-accent-end: var(--color-green-09);
+
+  /* Rings and the highlighted tile */
+  --color-ring-1: light-dark(var(--color-red-11), var(--color-red-09));
+  --color-ring-2: light-dark(var(--color-green-11), var(--color-green-09));
+  --color-ring-3: var(--color-amber-11);
+  --color-ring-4: var(--color-gray-11);
+  --color-ring-track: var(--color-green-04);
+  --color-highlight-fill: var(--color-amber-09);
+  --color-on-highlight-fill: light-dark(var(--color-amber-12), var(--color-amber-01));
+
+  /* The décimo: the same paper and gold, a red edge, and a pine ring round a winner */
+  --ticket-paper: var(--color-amber-02);
+  --ticket-paper-sunken: var(--color-amber-03);
+  --ticket-edge: var(--color-red-07);
+  --ticket-ink: var(--color-amber-12);
+  --ticket-ink-soft: var(--color-amber-11);
+  --ticket-foil-solid: var(--color-amber-09);
+  --ticket-ring: light-dark(var(--color-green-11), var(--color-green-09));
+  --ticket-on-foil: light-dark(var(--color-amber-12), var(--color-amber-01));
+}

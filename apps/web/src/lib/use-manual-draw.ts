@@ -5,8 +5,9 @@ import { useSyncExternalStore } from 'react';
 import { madridYear } from './draw-feed';
 import { isEmptyEntry } from './manual-entry';
 import { MANUAL_STORAGE_KEY, parseManualDraw, serializeManualDraw } from './manual-draw-storage';
+import { storageSubscription } from './storage-subscription';
 
-const subscribers = new Set<() => void>();
+const store = storageSubscription(MANUAL_STORAGE_KEY);
 let remembered: { raw: string | null; manual: ManualDraw | null } = { raw: null, manual: null };
 
 // Last year's entry is not this year's: it never fills the form, where saving would re-stamp it.
@@ -23,26 +24,9 @@ function current(): ManualDraw | null {
   return remembered.manual;
 }
 
-function subscribe(listener: () => void): () => void {
-  subscribers.add(listener);
-  // Another tab saving or clearing is a change here too.
-  const onStorage = (event: StorageEvent): void => {
-    if (event.key === MANUAL_STORAGE_KEY) listener();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    subscribers.delete(listener);
-    window.removeEventListener('storage', onStorage);
-  };
-}
-
-function notify(): void {
-  for (const listener of subscribers) listener();
-}
-
 function clear(): void {
   window.localStorage.removeItem(MANUAL_STORAGE_KEY);
-  notify();
+  store.notify();
 }
 
 function save(slots: DrawSlots): void {
@@ -52,11 +36,11 @@ function save(slots: DrawSlots): void {
   }
   const now = new Date();
   window.localStorage.setItem(MANUAL_STORAGE_KEY, serializeManualDraw({ year: madridYear(now), slots, savedAt: now.toISOString() }));
-  notify();
+  store.notify();
 }
 
 /** The prizes typed by hand and kept on this device; null on the server, in the first paint and when there are none. */
 export function useManualDraw(): { manual: ManualDraw | null; save: (slots: DrawSlots) => void; clear: () => void } {
-  const manual = useSyncExternalStore(subscribe, current, () => null);
+  const manual = useSyncExternalStore(store.subscribe, current, () => null);
   return { manual, save, clear };
 }

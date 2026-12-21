@@ -9,7 +9,9 @@ export const gl: Dictionary = {
   header: {
     eyebrow: 'Sorteo Extraordinario de Nadal · 22 de decembro',
     title: 'Os teus décimos, comprobados en directo',
-    lead: 'Anota cada número e o que xogas nel. Os teus décimos gárdanse só neste dispositivo.'
+    lead: 'Anota cada número e o que xogas nel. Os teus décimos gárdanse só neste dispositivo.',
+    language: 'Idioma',
+    theme: 'Tema'
   },
   form: {
     legend: 'Engadir un número',
@@ -98,13 +100,32 @@ export const gl: Dictionary = {
     ending_third: 'Dúas últimas cifras do terceiro premio',
     refund: 'Reintegro'
   },
-  totals: {
-    gross: 'Premios',
-    net: 'Neto',
+  theme: {
+    auto: 'Automático',
+    light: 'Claro',
+    dark: 'Escuro',
+    christmas: 'Nadal'
+  },
+  balance: {
+    heading: 'O teu balance',
+    played: 'Xogado',
+    gross: 'Premios antes de impostos',
+    net: 'Premios despois de impostos',
+    grossBalance: 'Balance antes de impostos',
+    netBalance: 'Balance despois de impostos',
+    recovered: 'Recuperado',
+    recoveredValue: '{percent} do que xogaches',
+    gain: 'Gañas',
+    loss: 'Perdes',
+    even: 'Nin gañas nin perdes',
     won: { one: '{count} número premiado', other: '{count} números premiados' },
-    mayGrow: 'Pode aumentar mentres siga o sorteo.'
+    provisional: 'Provisional',
+    mayGrow: 'Pode aumentar mentres siga o sorteo.',
+    notKnownTag: 'Aínda non se sabe',
+    notKnown: 'Os premios aínda non se coñecen: cando comece o sorteo, verás aquí se gañas ou perdes.'
   },
   footer: {
-    privacy: 'Os teus números non saen deste dispositivo.'
+    privacy: 'Os teus números non saen deste dispositivo.',
+    device: 'O tema e o historial gárdanse só neste dispositivo.'
   }
 };

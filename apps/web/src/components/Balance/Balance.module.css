@@ -1,0 +1,145 @@
+/* The balance: two results that lead, the figures under them, one line of context. No card
+   round the whole, so the two results are the only surfaces. */
+
+.balance {
+  display: grid;
+  gap: var(--gap-block);
+  min-inline-size: 0;
+}
+
+.head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-02) var(--space-04);
+  justify-content: space-between;
+}
+
+.head h2 {
+  font-size: var(--font-size-07);
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  border: var(--border-width-interactive) solid var(--border-interactive);
+  border-radius: var(--radius-full);
+  color: var(--foreground-01);
+  font-size: var(--font-size-02);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+  padding: var(--space-01) var(--space-03);
+}
+
+.results {
+  display: grid;
+  gap: var(--space-04);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.result {
+  background: var(--surface-sunken);
+  border-inline-start: var(--space-01) solid var(--tone-edge);
+  border-radius: var(--radius-card);
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-02);
+  min-inline-size: 0;
+  padding: var(--card-padding);
+
+  --tone-edge: var(--border-01);
+  --tone-text: var(--foreground-01);
+}
+
+.result[data-tone='gain'] {
+  --tone-edge: var(--color-success-text);
+  --tone-text: var(--color-success-text);
+}
+
+.result[data-tone='loss'] {
+  --tone-edge: var(--color-error-text);
+  --tone-text: var(--color-error-text);
+}
+
+.resultLabel {
+  font-size: var(--font-size-03);
+  overflow-wrap: anywhere;
+}
+
+.amount {
+  color: var(--tone-text);
+  font-size: var(--font-size-09);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-02);
+  overflow-wrap: anywhere;
+}
+
+.verdict {
+  align-items: center;
+  color: var(--tone-text);
+  display: flex;
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-02);
+  overflow-wrap: anywhere;
+}
+
+.glyph {
+  block-size: 1.25em;
+  fill: none;
+  flex: none;
+  inline-size: 1.25em;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.figures {
+  display: grid;
+  gap: var(--space-04) var(--space-06);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+.figures > div {
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+
+.figures dt {
+  font-size: var(--font-size-03);
+  overflow-wrap: anywhere;
+}
+
+.figures dd {
+  color: var(--foreground-01);
+  font-size: var(--font-size-06);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  font-size: var(--font-size-03);
+  text-wrap: pretty;
+}
+
+/* A result narrower than a phone at 200 % text: the amount steps down so its digits keep to one
+   line rather than breaking inside the number. */
+@container (inline-size < 20rem) {
+  .amount {
+    font-size: var(--font-size-08);
+  }
+}
+
+@container (inline-size < 14rem) {
+  .amount {
+    font-size: var(--font-size-06);
+  }
+}
+
+@container (inline-size < 10rem) {
+  .amount,
+  .figures dd {
+    font-size: var(--font-size-04);
+  }
+}

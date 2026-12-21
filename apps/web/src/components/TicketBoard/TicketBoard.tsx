@@ -1,7 +1,7 @@
 'use client';
 
 import type { DrawSnapshot, NewTicket, Ticket as StoredTicket } from '@christmas-lottery/lottery-engine';
-import { checkTicket, totals } from '@christmas-lottery/lottery-engine';
+import { balance, checkTicket, totals } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill, formatEuros, plural } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
@@ -10,16 +10,16 @@ import { useDraw } from '@/lib/use-draw';
 import { useTickets } from '@/lib/use-tickets';
 import { useState } from 'react';
 import { BoardStatus } from './BoardStatus';
+import { Balance } from '../Balance/Balance';
 import { TicketForm } from '../TicketForm/TicketForm';
 import { BoardTicket } from './BoardTicket';
-import { BoardTotals } from './BoardTotals';
 import { RemovedNotice } from './RemovedNotice';
 import styles from './TicketBoard.module.css';
 import { useBoardAnnouncement } from './use-board-announcement';
 
 interface TicketBoardProps {
   locale: Locale;
-  text: Pick<Dictionary, 'board' | 'form' | 'ticket' | 'draw' | 'manual' | 'prize' | 'totals'>;
+  text: Pick<Dictionary, 'board' | 'form' | 'ticket' | 'draw' | 'manual' | 'prize' | 'balance'>;
 }
 
 /** Every ticket checked against the draw by the engine; nothing until there is a draw. */
@@ -36,11 +36,21 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
   const { announcement, onSaved } = useBoardAnnouncement(locale, text.draw.won, { snapshot: draw.snapshot, tickets, checked });
   const played = tickets.reduce((sum, ticket) => sum + ticket.wagerCents, 0);
   const status = draw.snapshot?.status;
-  const showTotals = checked !== undefined && checked.length > 0 && status !== undefined && status !== 'not_started';
+  // Until a draw is read, nothing is known: the balance shows what was played and no loss.
+  const results = checked?.map(ticket => ticket.result) ?? [];
+  const drawStatus = status ?? 'not_started';
 
   return (
     <div className={styles.board}>
       <BoardStatus locale={locale} text={text} draw={draw} announcement={announcement} onSaved={onSaved} />
+      {tickets.length > 0 ? (
+        <Balance
+          balance={balance(tickets, results, drawStatus)}
+          won={totals(results, drawStatus).won}
+          locale={locale}
+          text={text.balance}
+        />
+      ) : null}
       <TicketForm
         locale={locale}
         text={text.form}
@@ -56,16 +66,6 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
             <p className={styles.count}>{plural(text.board.count, tickets.length, locale, { total: formatEuros(played, locale) })}</p>
           ) : null}
         </div>
-        {showTotals ? (
-          <BoardTotals
-            totals={totals(
-              checked.map(ticket => ticket.result),
-              status
-            )}
-            locale={locale}
-            text={text.totals}
-          />
-        ) : null}
         <div role="status">
           {removed ? (
             <RemovedNotice

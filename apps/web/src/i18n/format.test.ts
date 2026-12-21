@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fill, formatDrawDate, formatDrawTime, formatEuros, plural } from './format';
+import { fill, formatDrawDate, formatDrawTime, formatEuros, formatPercent, formatSignedEuros, plural } from './format';
 
 describe('fill', () => {
   it('replaces every known placeholder and leaves an unknown one visible', () => {
@@ -27,6 +27,25 @@ describe('formatEuros', () => {
   it('writes cents as euros in the reader’s language', () => {
     expect(formatEuros(2000, 'es').replace(/\s/gu, ' ')).toBe('20,00 €');
     expect(formatEuros(2050, 'en')).toBe('€20.50');
+  });
+});
+
+describe('formatSignedEuros', () => {
+  const plain = (text: string) => text.replace(/\s/gu, ' ');
+
+  it('marks a gain and a loss with their sign, and zero with none', () => {
+    expect(plain(formatSignedEuros(39_998_000, 'es'))).toBe('+399.980,00 €');
+    expect(plain(formatSignedEuros(-2000, 'es'))).toBe('-20,00 €');
+    expect(plain(formatSignedEuros(0, 'es'))).toBe('0,00 €');
+    expect(formatSignedEuros(-2000, 'en')).toBe('-€20.00');
+  });
+});
+
+describe('formatPercent', () => {
+  it('writes a share as the language writes a percentage', () => {
+    expect(formatPercent(0.5, 'es').replace(/\s/gu, ' ')).toBe('50 %');
+    expect(formatPercent(0.125, 'en')).toBe('12.5%');
+    expect(formatPercent(0, 'en')).toBe('0%');
   });
 });
 

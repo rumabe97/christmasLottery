@@ -9,6 +9,12 @@ export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
 }
 
+/** A language's name in that language, as a person looking for it reads it: "Español", "Euskara". */
+export function nativeName(locale: Locale): string {
+  const name = new Intl.DisplayNames([locale], { type: 'language' }).of(locale) ?? locale;
+  return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+}
+
 /**
  * The supported language an Accept-Language header prefers most, by its q-values; the default
  * when it names none of them. Regions are ignored: "ca-ES" is Catalan.

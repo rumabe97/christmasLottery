@@ -9,7 +9,9 @@ export const ca: Dictionary = {
   header: {
     eyebrow: 'Sorteig Extraordinari de Nadal · 22 de desembre',
     title: 'Els teus dècims, comprovats en directe',
-    lead: 'Apunta cada número i el que hi jugues. Els teus dècims es guarden només en aquest dispositiu.'
+    lead: 'Apunta cada número i el que hi jugues. Els teus dècims es guarden només en aquest dispositiu.',
+    language: 'Idioma',
+    theme: 'Tema'
   },
   form: {
     legend: 'Afegeix un número',
@@ -98,13 +100,32 @@ export const ca: Dictionary = {
     ending_third: 'Dues últimes xifres del tercer premi',
     refund: 'Reintegrament'
   },
-  totals: {
-    gross: 'Premis',
-    net: 'Net',
+  theme: {
+    auto: 'Automàtic',
+    light: 'Clar',
+    dark: 'Fosc',
+    christmas: 'Nadal'
+  },
+  balance: {
+    heading: 'El teu balanç',
+    played: 'Jugat',
+    gross: 'Premis abans d’impostos',
+    net: 'Premis després d’impostos',
+    grossBalance: 'Balanç abans d’impostos',
+    netBalance: 'Balanç després d’impostos',
+    recovered: 'Recuperat',
+    recoveredValue: '{percent} del que has jugat',
+    gain: 'Guanyes',
+    loss: 'Perds',
+    even: 'Ni guanyes ni perds',
     won: { one: '{count} número premiat', other: '{count} números premiats' },
-    mayGrow: 'Pot augmentar mentre continuï el sorteig.'
+    provisional: 'Provisional',
+    mayGrow: 'Pot augmentar mentre continuï el sorteig.',
+    notKnownTag: 'Encara no se sap',
+    notKnown: 'Els premis encara no se saben: quan comenci el sorteig, aquí veuràs si guanyes o perds.'
   },
   footer: {
-    privacy: 'Els teus números no surten d’aquest dispositiu.'
+    privacy: 'Els teus números no surten d’aquest dispositiu.',
+    device: 'El tema i l’historial es guarden només en aquest dispositiu.'
   }
 };
