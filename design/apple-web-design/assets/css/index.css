@@ -1,0 +1,17 @@
+/*
+ * Apple Web Design — stylesheet entry point.
+ * Cascade layers keep precedence explicit: a utility always beats a component,
+ * a component always beats base styles, regardless of source order.
+ */
+@layer tokens, schemes, reset, typography, layout, surfaces, components, utilities;
+
+@import "./tokens.css" layer(tokens);
+@import "./schemes.css" layer(schemes);
+@import "./reset.css" layer(reset);
+@import "./typography.css" layer(typography);
+@import "./layout.css" layer(layout);
+@import "./surfaces.css" layer(surfaces);
+@import "./components.css" layer(components);
+@import "./motion.css" layer(components);
+@import "./accessibility.css" layer(components);
+@import "./utilities.css" layer(utilities);

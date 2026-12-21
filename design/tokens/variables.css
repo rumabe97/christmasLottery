@@ -1,0 +1,364 @@
+/* Semantic tokens. Assign meaning to palette colors from colors.css.
+   These are the only variables components should reference.
+   Override in each app's styles/variables.css for branding.
+
+   Most tokens need no media query: the gray scale in colors.css already
+   flips between modes. --color-gray-01 is near-white in light and
+   near-black in dark, so --background-01 just works in both.
+
+   The colours below are the neutral default: what a page with no
+   `data-theme` and no theme file of its own gets (`apps/docs`). An app with
+   themes redefines every colour token, per theme, in its own file
+   under `[data-theme]`; a new colour token added here is added there too. */
+
+:root {
+  /* ── Spacing scale (4px base) ──────────────────────────────────────
+     Use these for all padding, gap, and margin values.
+     Never hardcode raw px or rem values in components. */
+  --space-01: 0.25rem; /* 4px  */
+  --space-02: 0.5rem; /* 8px  */
+  --space-03: 0.75rem; /* 12px */
+  --space-04: 1rem; /* 16px */
+  --space-05: 1.25rem; /* 20px */
+  --space-06: 1.5rem; /* 24px */
+  --space-07: 2rem; /* 32px */
+  --space-08: 2.5rem; /* 40px */
+  --space-09: 3rem; /* 48px */
+  --space-10: 4rem; /* 64px */
+  --space-11: 5rem; /* 80px */
+  --space-12: 6rem; /* 96px */
+
+  /* ── Typography ─────────────────────────────────────────────────── */
+
+  /* Font family */
+  --font-fallback: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* --main-font (text) and --display-font (headings) are injected by ui/fonts via Next.js
+     localFont — do not define them here. An app that mounts only the text face (`apps/docs`)
+     gets it on its headings too. Read them where they are used, never through a token
+     declared here: they are set on <body>, below this :root, and a token that read them
+     here would resolve to nothing. */
+
+  /* Font size scale — 12px floor enforced (below that, character shapes lose
+     legibility for low-vision users and browser min-font-size profiles bump
+     anyway, breaking the designer's spacing intent). */
+  --font-size-01: 0.75rem; /* 12px — caption       */
+  --font-size-02: 0.8125rem; /* 13px — small body    */
+  --font-size-03: 0.875rem; /* 14px — body          */
+  --font-size-04: 1rem; /* 16px — body-lg       */
+  --font-size-05: 1.125rem; /* 18px — heading-sm    */
+  --font-size-06: 1.25rem; /* 20px — heading       */
+  --font-size-07: 1.5rem; /* 24px — heading-lg    */
+  --font-size-08: 1.875rem; /* 30px — display-sm    */
+  --font-size-09: 2.25rem; /* 36px — display       */
+  --font-size-10: 3rem; /* 48px — display-lg    */
+  --font-size-11: 3.75rem; /* 60px — display-xl    */
+
+  /* Line height */
+  --line-height-01: 1; /* none    — buttons, labels  */
+  --line-height-02: 1.25; /* tight   — headings         */
+  --line-height-03: 1.375; /* snug                       */
+  --line-height-04: 1.5; /* normal  — body text        */
+  --line-height-05: 1.625; /* relaxed                    */
+  --line-height-06: 2; /* loose                      */
+
+  /* Font weight */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  /* Headings only: the display face carries 600–800, the text face stops at 700. */
+  --font-weight-heavy: 800;
+
+  /* ── Sizing — component heights ─────────────────────────────────── */
+  --height-xs: 20px;
+  --height-s: 24px;
+  --height-m: 32px;
+  --height-l: 40px;
+  --height-xl: 48px;
+  /* The smallest thing a finger can hit (HIG: 44pt; WCAG 2.2 settles for 24).
+     Controls adopt it under `(pointer: coarse)` only, so a desktop row keeps
+     its height and a phone gets a target a thumb finds. */
+  --target-min: 44px;
+
+  /* ── Motion ──────────────────────────────────────────────────────────
+     Every duration and easing in every stylesheet comes from here; a number
+     typed in a component is a regression (PRD 024, § Motion). The utilities
+     that use them are in `ui/styles/motion`.
+
+     Three short durations for a control answering, three for something
+     arriving: an entrance lasts between 200 and 600 ms, so nobody waits for a
+     screen. */
+  --duration-fast: 0.15s; /* hover states, focus rings, tab highlights */
+  --duration-normal: 0.2s; /* component state changes (accordion, switch) */
+  --duration-slow: 0.35s; /* overlay and modal entrance / exit */
+  --duration-enter-short: 200ms; /* a row, a chip, a menu */
+  --duration-enter: 400ms; /* a block, a card, a sheet */
+  --duration-enter-long: 600ms; /* a figure drawing itself: a ring, a bar, a line */
+
+  --ease-default: ease;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1); /* snappy enter, soft land */
+
+  /* Three springs. `linear()` draws a real damped spring (sampled from one, see
+     `motion.css`); a browser without it gets the cubic-bezier, the nearest curve
+     it can draw. They are redefined under `@supports` below, because a custom
+     property is not validated and so cannot fall back by being declared twice.
+
+     - gentle: critically damped, no overshoot. Anything that must not pass its
+       value — a ring sweeping to 100 %, a bar growing to its top, a sheet.
+     - lively: overshoots by about an eighth and settles. A switch's knob, a
+       tick, something dropped in: the answer to a tap.
+     - firm: overshoots by 3 %, settles fast. A press, a menu unfolding. */
+  --spring-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-lively: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-firm: cubic-bezier(0.2, 1.1, 0.4, 1);
+
+  /* Named transitions, so an entrance is the same motion everywhere it appears.
+     Durations above are the vocabulary; these are the sentences.
+
+     `enter` is something arriving; `exit` is faster, because leaving should not
+     be savoured. `axis` is the shared-axis pair used when one thing replaces
+     another in a sequence — an onboarding step, a plan day — where direction
+     carries meaning. `figure` is a measure drawing itself in.
+
+     None of these may gate interaction. An element animating in is clickable
+     from the first frame; nothing here sets `pointer-events`, and nothing waits
+     on `animationend` before wiring a handler. `ui/styles/base` already collapses
+     every animation under `prefers-reduced-motion: reduce`, so these inherit that
+     and need no guard of their own. */
+  --motion-enter: var(--duration-enter) var(--spring-gentle);
+  --motion-enter-short: var(--duration-enter-short) var(--spring-gentle);
+  --motion-exit: var(--duration-fast) var(--ease-default);
+  --motion-axis: var(--duration-enter) var(--spring-gentle);
+  --motion-figure: var(--duration-enter-long) var(--spring-gentle);
+  --motion-answer: var(--duration-enter-short) var(--spring-lively);
+  /* How far an entering element travels. Small on purpose: motion that moves a
+     long way reads as decoration rather than as the thing arriving. */
+  --motion-distance: 0.75rem;
+  /* Between siblings in a list. The stagger stops growing at the eighth row
+     (`.motion-list`), so the longest wait is 8 × 50 = 400 ms before the last
+     row starts. */
+  --motion-stagger: 50ms;
+
+  /* ── Z-index layers ──────────────────────────────────────────────────
+     Named by role, not by number. Never hardcode z-index in components. */
+  --z-base: 1; /* general positioned elements */
+  --z-dropdown: 10; /* dropdowns, popovers, floating menus */
+  --z-overlay: 100; /* modal backdrop / drawer overlay */
+  --z-modal: 200; /* dialog, drawer, sidebar panel */
+  --z-toast: 300; /* toast notifications */
+  --z-tooltip: 400; /* tooltips — always on top */
+
+  /* ── Border radius ───────────────────────────────────────────────── */
+  --radius-01: 4px;
+  --radius-02: 6px;
+  --radius-03: 8px;
+  --radius-04: 12px;
+  --radius-05: 16px;
+  --radius-full: 9999px;
+
+  /* Semantic radii, one per kind of thing, so every control agrees with every
+     other control and every card with every card. The values are iOS's:
+     controls and grouped rows 10, cards 14, sheets and dialogs 20. Reach for
+     these before the numeric scale above. */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-sheet: 20px;
+  /* A button's own corner, so an app can make every button a pill without making every
+     input one. Defaults to the control's. */
+  --radius-button: var(--radius-control);
+
+  /* ── Surfaces ────────────────────────────────────────────────────── */
+  --background-01: var(--color-gray-01);
+  --background-02: var(--color-gray-02);
+  --background-highlight: var(--color-gray-04);
+  /* A ground set into the page or a card: a note, a track. An app with themes gives it its own value. */
+  --surface-sunken: var(--color-gray-02);
+
+  /* ── Text ──────────────────────────────────────────────────────────
+     All three tiers are text tiers, and all three meet WCAG AA (4.5:1) against
+     `--background-01` and against a white card in both modes.
+
+     `--foreground-03` used to be `--color-gray-09` — 3.15:1 in light, 3.65:1 in
+     dark — on the theory that a third tier would only ever be decorative. It
+     was read as text in sixty-three places instead, which is what a token in
+     the `--foreground-*` family will always be used for. Nothing between step
+     10 (3.60:1 light) and step 11 clears 4.5:1 on a near-white ground, so the
+     tier now *is* step 11: it survives as a semantic name for "the quietest
+     thing on the screen", not as a lighter colour. Reach for size or weight to
+     step something down, not for a paler grey.
+
+     Grey that is not text has its own tokens — `--border-01` for dividers,
+     `--border-interactive` for the edge of a control. `--foreground-disabled`
+     is exempt from contrast requirements (WCAG 1.4.3 explicitly exempts
+     inactive UI components). */
+  --foreground-01: var(--color-gray-12);
+  --foreground-02: var(--color-gray-11);
+  --foreground-03: var(--color-gray-11);
+  --foreground-disabled: var(--color-gray-08);
+
+  /* ── Borders ─────────────────────────────────────────────────────────
+     `--border-01` is decoration: a divider, a hairline, an edge nobody has to
+     see to use the page. At 1.26:1 it is well under the 3:1 WCAG 1.4.11 asks
+     for, which is fine for a line that carries no information.
+
+     `--border-interactive` is for a line that *is* the control — the edge of an
+     input or of a secondary button, where the border is the only thing saying
+     where the target starts. Step 09 measures 3.15:1 against `--background-01`
+     and 3.23:1 against a white card in light, 3.65:1 / 3.51:1 in dark. */
+  --border-01: var(--color-gray-06);
+  --border-interactive: var(--color-gray-09);
+  /* How thick that edge is. A high-contrast theme thickens it; everything else keeps 1px. */
+  --border-width-interactive: 1px;
+
+  /* ── Interactive ─────────────────────────────────────────────────── */
+  --color-hover: var(--color-gray-03-alpha);
+  --color-highlighted: var(--color-gray-05-alpha);
+  --color-selected: var(--color-gray-05-alpha);
+  --color-switch: var(--color-gray-05);
+  /* The switch's knob: white in both schemes, on the track and on the fill. */
+  --color-switch-thumb: var(--color-white);
+
+  /* ── Focus ring ──────────────────────────────────────────────────────
+     Applied globally via `:focus-visible` in `ui/styles/base.css`. */
+  --focus-ring-color: var(--color-gray-10-alpha);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-clip-margin: 4px;
+
+  /* ── States ──────────────────────────────────────────────────────────
+     Each semantic state has two tokens. The base (`--color-error` etc.) is
+     the Radix scale **step 09** — the "saturated solid" step, designed for
+     fills, borders, outlines, and 3:1-OK non-text indicators (Switch on-state,
+     Input invalid border, toast accent). The `-text` variant is **step 11** —
+     the "low-contrast text" step, designed to meet WCAG AA 4.5:1 as foreground
+     text against the surface colour. Pick by use:
+       - `background-color: var(--color-error)` → fill (step 09)
+       - `border-color: var(--color-error)` → border (step 09; 3:1 OK)
+       - `color: var(--color-error-text)` → text (step 11; AA-passing) */
+  --color-success: var(--color-green-09);
+  --color-error: var(--color-red-09);
+  --color-warning: var(--color-amber-09);
+  --color-success-text: var(--color-green-11);
+  --color-error-text: var(--color-red-11);
+  --color-warning-text: var(--color-amber-11);
+  /* The ground of a warning or an error note (`ui/components/Note`); its `-text` holds 4.5:1 on it. */
+  --color-warning-surface: var(--color-amber-03);
+  --color-error-surface: var(--color-red-03);
+
+  /* ── Brand ───────────────────────────────────────────────────────────
+     Defaults to blue. Override in your app's styles/variables.css
+     by remapping to any palette scale from colors.css.
+     Components use --color-brand-* for accent/interactive colors. */
+  --color-brand-01: var(--color-blue-01);
+  --color-brand-02: var(--color-blue-02);
+  --color-brand-03: var(--color-blue-03);
+  --color-brand-04: var(--color-blue-04);
+  --color-brand-05: var(--color-blue-05);
+  --color-brand-06: var(--color-blue-06);
+  --color-brand-07: var(--color-blue-07);
+  --color-brand-08: var(--color-blue-08);
+  --color-brand-09: var(--color-blue-09);
+  --color-brand-10: var(--color-blue-10);
+  --color-brand-11: var(--color-blue-11);
+  --color-brand-12: var(--color-blue-12);
+
+  /* The fill under a white label — a filled button, a selected chip, a tick.
+     Step 09 is the scale's solid, but a scale lightens its solid in dark mode
+     and a white label on it can drop under 4.5:1 there. An app whose step 09
+     does not clear that in both schemes overrides these two with a deeper
+     value; the label stays white either way. */
+  --color-brand-fill: var(--color-brand-09);
+  --color-brand-fill-hover: var(--color-brand-10);
+  --color-on-brand-fill: var(--color-white);
+  /* The far end of a filled control's gradient. The label must clear 4.5:1 on both ends;
+     here they are one colour, so the neutral default has no gradient at all. */
+  --color-brand-fill-end: var(--color-brand-fill);
+  --gradient-brand-fill: linear-gradient(135deg, var(--color-brand-fill), var(--color-brand-fill-end));
+
+  /* The bright accent, for what carries no small text: rings, bars, a pattern, a display
+     word. Three stops; the neutral default is one colour. */
+  --color-accent-start: var(--color-brand-09);
+  --color-accent-mid: var(--color-brand-09);
+  --color-accent-end: var(--color-brand-09);
+  --gradient-accent: linear-gradient(135deg, var(--color-accent-start), var(--color-accent-mid), var(--color-accent-end));
+
+  /* Progress rings, one colour per measure in a fixed order, on a track. Each clears 3:1
+     against the track and against the card it sits on. */
+  --color-ring-1: var(--color-brand-09);
+  --color-ring-2: var(--color-green-09);
+  --color-ring-3: var(--color-amber-11);
+  --color-ring-4: var(--color-red-11);
+  --color-ring-track: var(--color-gray-04);
+
+  /* A highlighted tile (the one figure a screen leads with) and the text on it. */
+  --color-highlight-fill: var(--color-amber-09);
+  --color-on-highlight-fill: var(--color-gray-12);
+  /* The same for a destructive button. Red 11 clears 4.5:1 with white in
+     light; in dark the scale's 11 is a pastel, so the deeper 08 carries it. */
+  --color-error-fill: light-dark(var(--color-red-11), var(--color-red-08));
+  --color-on-error-fill: var(--color-white);
+}
+
+/*
+  Glass, overlay, and shadows require explicit per-mode values
+  since they cannot be derived from the gray scale alone.
+*/
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-glass: hsla(0, 0%, 100%, 0.85);
+    --color-overlay: rgba(0, 0, 0, 0.4);
+
+    --shadow-s: 0 1px 2px var(--color-gray-07-alpha);
+    --shadow-m: 0 4px 16px var(--color-gray-08-alpha);
+    --shadow-l: 0 8px 32px var(--color-gray-09-alpha);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-glass: hsla(0, 0%, 11%, 0.85);
+    --color-overlay: rgba(0, 0, 0, 0.6);
+
+    --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-m: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-l: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* The springs, drawn as springs where the browser can (`linear()`: Chrome 113,
+   Safari 17.2, Firefox 112). Each is sampled from a damped spring over its
+   settle time — gentle ζ 1 ω 12, lively ζ 0.55 ω 14, firm ζ 0.75 ω 18. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring-gentle: linear(0, 0.099, 0.285, 0.471, 0.624, 0.741, 0.825, 0.884, 0.924, 0.951, 0.968, 0.98, 0.987, 0.992, 0.995, 0.997, 1);
+    --spring-lively: linear(
+      0,
+      0.094,
+      0.306,
+      0.552,
+      0.775,
+      0.946,
+      1.057,
+      1.113,
+      1.126,
+      1.113,
+      1.085,
+      1.054,
+      1.026,
+      1.005,
+      0.992,
+      0.985,
+      0.984,
+      0.986,
+      0.99,
+      0.994,
+      0.997,
+      1,
+      1.001,
+      1.002,
+      1
+    );
+    --spring-firm: linear(0, 0.074, 0.237, 0.424, 0.6, 0.745, 0.856, 0.933, 0.983, 1.011, 1.025, 1.028, 1.027, 1.022, 1.017, 1.012, 1.007, 1.004, 1);
+  }
+}

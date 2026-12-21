@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Good fixture — Profile settings</title>
+  <link rel="stylesheet" href="../../assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="container section surface-grouped">
+    <div class="reading stack--8">
+      <div class="stack--4">
+        <p class="text-eyebrow">Account</p>
+        <h1 class="text-large-title">Profile settings</h1>
+        <p class="text-secondary">Manage the information associated with your account.</p>
+      </div>
+      <form class="stack--6" action="#" method="post" novalidate>
+        <div class="field">
+          <label class="field__label" for="name">Name</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-hint">
+          <p class="field__hint" id="name-hint">Shown on invoices and in client emails.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="bio">Bio <span class="field__optional">(optional)</span></label>
+          <textarea class="textarea" id="bio" name="bio"></textarea>
+        </div>
+        <div class="cluster">
+          <button class="button button--primary" type="submit">Save changes</button>
+          <a class="button button--secondary" href="/account">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/*
+ * Text styles, named after HIG Dynamic Type styles so a designer's spec maps 1:1.
+ * Headings carry no size by default: always apply a text style, so hierarchy is a decision, not an accident.
+ */
+.text-large-title { font-size: var(--text-large-title); line-height: var(--leading-large-title); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-title); }
+.text-title-1     { font-size: var(--text-title-1);     line-height: var(--leading-title-1);     font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-title); }
+.text-title-2     { font-size: var(--text-title-2);     line-height: var(--leading-title-2);     font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-title); }
+.text-title-3     { font-size: var(--text-title-3);     line-height: var(--leading-title-3);     font-weight: var(--font-weight-semibold); }
+.text-headline    { font-size: var(--text-headline);    line-height: var(--leading-headline);    font-weight: var(--font-weight-semibold); }
+.text-body        { font-size: var(--text-body);        line-height: var(--leading-body); }
+.text-callout     { font-size: var(--text-callout);     line-height: var(--leading-callout); }
+.text-subhead     { font-size: var(--text-subhead);     line-height: var(--leading-subhead); }
+.text-footnote    { font-size: var(--text-footnote);    line-height: var(--leading-footnote); }
+.text-caption-1   { font-size: var(--text-caption-1);   line-height: var(--leading-caption-1);   letter-spacing: var(--tracking-caption); }
+.text-caption-2   { font-size: var(--text-caption-2);   line-height: var(--leading-caption-2);   letter-spacing: var(--tracking-caption); }
+
+/* Editorial display sizes for the web (heroes). One per page. */
+.text-display, .text-display-lg {
+  line-height: var(--leading-display);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.text-display    { font-size: var(--text-display); }
+.text-display-lg { font-size: var(--text-display-lg); }
+
+.text-large-title, .text-title-1, .text-title-2, .text-title-3 { text-wrap: balance; }
+
+/* Eyebrow: short uppercase label above a title */
+.text-eyebrow {
+  font-size: var(--text-footnote);
+  line-height: var(--leading-footnote);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary  { color: var(--color-text-tertiary); }
+.text-accent    { color: var(--color-accent); }
+.text-numeric   { font-variant-numeric: tabular-nums; }
+.text-pretty    { text-wrap: pretty; }
+.text-regular   { font-weight: var(--font-weight-regular); }
+.text-semibold  { font-weight: var(--font-weight-semibold); }

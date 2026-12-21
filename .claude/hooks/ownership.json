@@ -1,0 +1,54 @@
+{
+  "backend": {
+    "owns": [],
+    "except": []
+  },
+  "frontend": {
+    "owns": [],
+    "except": []
+  },
+  "mobile": {
+    "owns": [],
+    "except": []
+  },
+  "tests": {
+    "owns": [],
+    "except": []
+  },
+  "seo": {
+    "owns": [],
+    "except": []
+  },
+  "accessibility": {
+    "owns": [],
+    "except": []
+  },
+  "invariant-reviewer": {
+    "owns": [],
+    "except": []
+  },
+  "migration-reviewer": {
+    "owns": [],
+    "except": []
+  },
+  "domain-evaluator": {
+    "owns": [],
+    "except": []
+  },
+  "legal": {
+    "owns": ["docs/legal/"],
+    "except": []
+  },
+  "architect": {
+    "owns": ["docs/reference/architecture/"],
+    "except": []
+  },
+  "marketing": {
+    "owns": ["docs/reference/marketing/"],
+    "except": []
+  },
+  "quality-reviewer": {
+    "owns": [],
+    "except": []
+  }
+}

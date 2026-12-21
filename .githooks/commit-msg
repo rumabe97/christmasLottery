@@ -1,0 +1,4 @@
+#!/bin/sh
+# A commit message is part of the repository, and the repository is written in English.
+# Enable: pnpm hooks:install
+exec node "$(git rev-parse --show-toplevel)/scripts/check-english.mjs" --message "$1"

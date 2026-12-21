@@ -1,0 +1,23 @@
+{
+  "skill_name": "apple-web-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build me a pricing page for my SaaS with three plans. I want it to feel clean and premium, like Apple's site but not a copy. Plain HTML and CSS.",
+      "expected_output": "Complete HTML page linking assets/css/index.css, one h1 at display size, one primary CTA (on the recommended plan only), cards used only for the three plans, semantic nav/main/section, a table or list for feature comparison inside .table-wrap, responsive 3→2→1 grid, no glass on cards, no arbitrary spacing values.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this component and tell me what's wrong from a design and accessibility standpoint.",
+      "expected_output": "A review using the exact template from references/review-protocol.md, with evidence per finding, severities P0–P3 assigned consistently with the anti-pattern table, a PASS/WARN/FAIL verdict, and no rewrite of the code.",
+      "files": ["playground/intentionally-bad/index.html"]
+    },
+    {
+      "id": 3,
+      "prompt": "Our React modal is a div with a click handler on the overlay and it breaks on mobile. Fix it.",
+      "expected_output": "FIX mode: identifies root cause (custom div modal instead of native dialog), replaces with <dialog class=\"dialog\"> + showModal(), keeps behaviour, notes bottom-sheet recomposition under 640px, focus return and Esc, and validates states rather than rewriting the surrounding component.",
+      "files": []
+    }
+  ]
+}

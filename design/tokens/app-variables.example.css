@@ -1,0 +1,141 @@
+/* Example brand layer, from the workspace this seed came from.
+   Base tokens (surfaces, text, borders, shadows, spacing, type scale) come from
+   ui/styles/variables. Only the decisions specific to this product live here.
+
+   Direction (project 024, the origin's decision record): warm paper rather than white, a heavy
+   grotesque for headings over a quiet sans, one accent that runs from tomato to
+   saffron, olive and plum beside it — in five themes, `styles/themes.css`. */
+
+:root {
+  /* ── Colour ───────────────────────────────────────────────────────────
+     Every colour this product paints — the accent, the surfaces, the card's
+     highlight and shadow, the ambient light and grain — is a value of a theme, and lives in
+     styles/themes.css, selected by `data-theme` on <html>. This file
+     keeps what does not change with the theme. */
+
+  /* ── Editorial type scale ─────────────────────────────────────────────
+     Extends (never replaces) the ui scale, which tops out at 60px. Marketing
+     headlines need to breathe; product screens keep using the base scale. */
+  --font-size-display: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
+  /* Capped near a Large Title (34px): the hero is the one display size on the
+     page, and a section title that grew to 52px competed with it. */
+  --font-size-headline: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --font-size-lede: clamp(1.0625rem, 0.98rem + 0.5vw, 1.375rem);
+
+  /* Tight tracking is what stops large type reading as a system dialog. Four
+     steps and no others: display, headline, a title inside a screen, and the
+     small caps of a label — every `letter-spacing` in the app is one of these. */
+  --tracking-display: -0.035em;
+  --tracking-headline: -0.025em;
+  --tracking-title: -0.015em;
+  --tracking-caps: 0.04em;
+
+  /* ── Layout rhythm ──────────────────────────────────────────────────────
+     The owner's words for the first build were "empty", "bland" and "bunched
+     up", and the third of those is what these tokens exist to fix. Crowding was
+     never a shortage of space overall — it was every component deciding its own
+     gaps, so nothing lined up and no gap meant anything.
+
+     Three rules, and screens use only these:
+
+       --gap-heading   a heading to the content it introduces
+       --gap-block     one block to the next inside a region
+       --gap-region    one region of a screen to the next
+
+     A gap that is none of those three is a gap that needs a reason. Marketing
+     sections keep their own much larger `--section-gap`, because a landing page
+     and a dashboard are not the same density problem. */
+  --gap-heading: var(--space-03);
+  --gap-block: var(--space-06);
+  --gap-region: var(--space-09);
+  --section-gap: clamp(4rem, 2.5rem + 7vw, 9rem);
+
+  /* Card padding, once. Three tiers: the default, a roomier one for a card
+     that is the whole point of the screen it sits on, and a tighter one for a
+     tile that holds a single figure. `components/Card` is the only place
+     these are read. */
+  --card-padding: var(--space-05) var(--gutter-card);
+  --card-padding-lg: var(--space-07) min(var(--space-07), 10vw);
+  --card-padding-sm: var(--space-04) var(--gutter-page);
+
+  /* Side gutters that grow with the text only while the screen has room.
+     Each `vw` is its space at 320px, so at normal text nothing moves; with the
+     text at 200% on a phone the gutters stay the size they were instead of
+     taking half the width. Only the inline side: vertical space can grow. */
+  --gutter-page: min(var(--space-05), 6.25vw);
+  --gutter-card: min(var(--space-06), 7.5vw);
+
+  --content-max: 68rem;
+  --prose-max: 34rem;
+  /* The side rail on wide screens. Wide enough for a macro summary and a short
+     paragraph, narrow enough that the main column stays the main column. */
+  --rail-width: 20rem;
+  /* The day picker's rail. Narrower than `--rail-width` because it holds chips
+     rather than prose, and a token rather than a number so the plan screen's
+     split is a decision someone can find. */
+  --rail-width-narrow: 13rem;
+  /* The label column in every label/value grid, so the profile screen and the
+     targets panel line up with each other rather than each picking a width. */
+  --label-column: 12rem;
+  /* Below this the product is one column; above it, screens with a rail split. */
+  --breakpoint-wide: 64rem;
+
+  /* ── Corners ─────────────────────────────────────────────────────────
+     As round as the approved sheets (project 024, the origin's decision record; the owner's own exception
+     to the skill's restraint, PRD criterion 9): a card is a soft slab, a sheet more so,
+     and every button is a pill. Inputs and chips keep a control's corner, a little
+     rounder than ui's default, so a field never reads as a button. */
+  --radius-control: 12px;
+  --radius-card: 24px;
+  --radius-sheet: 28px;
+  --radius-button: var(--radius-full);
+
+  /* The card's shadow and the grain's strength are colours of a theme, so they live
+     in styles/themes.css (`--card-shadow`, `--grain-opacity`, and the header's hatched
+     pattern, `--pattern-opacity`: none in Alto contraste or under forced colours). */
+
+  /* ── The shell (project 024 phase 3) ────────────────────────────────────
+     The signed-in app's header, its floating bar below 48rem and its rail from
+     48rem (`components/AppNav`). Everything that has to keep clear of them reads
+     these — the page's last row, the assistant's box, scroll padding — and never
+     a number of its own: the bar's height used to be typed in three files.
+
+     The header's row: a minimum, the row wraps at large text. */
+  --app-header-block: 3.5rem;
+  /* The floating bar: a 44px target, the pill's padding round it, and the gap it
+     floats above the screen's bottom edge — plus the home indicator's inset where the
+     browser reports one. */
+  --app-bar-padding: var(--space-01);
+  --app-bar-block: calc(var(--target-min) + 2 * var(--app-bar-padding));
+  --app-bar-offset: calc(var(--space-03) + env(safe-area-inset-bottom));
+  /* What the content keeps free at the foot of the screen so nothing is ever under
+     the bar: the bar, the gap below it and a breath above it. 0 from 48rem, where
+     the bar is a rail, so a reader of this token needs no media query. */
+  --app-bar-clearance: calc(var(--app-bar-block) + var(--app-bar-offset) + var(--space-03));
+  /* The breath at the foot of a signed-in page, under its last row and above the
+     clearance. A token so that a screen whose foot must meet the keyboard (the
+     assistant's box) can let it go while its field has focus. */
+  --app-foot-space: var(--space-09);
+  /* The rail: the column the destinations stand in from 48rem. */
+  --app-rail-inline: 6rem;
+  --app-rail-offset: 0rem;
+  /* The pattern's slow drift, once round its loop (the owner's exception, PRD 024
+     criterion 9): ambient, so far slower than any entrance. */
+  --duration-drift: 48s;
+  /* A drift has no spring: the same pace all the way round, so the loop has no seam. */
+  --ease-drift: linear;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --app-bar-clearance: 0rem;
+    --app-rail-offset: var(--app-rail-inline);
+  }
+}
+
+/* While the questionnaire is being answered the shell has no destinations (`AppNav`), so
+   the page keeps no room for them: neither under its foot nor beside it. */
+:root:has([data-questionnaire]) {
+  --app-bar-clearance: 0rem;
+  --app-rail-offset: 0rem;
+}

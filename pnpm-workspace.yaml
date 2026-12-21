@@ -1,0 +1,6 @@
+# The members of the workspace. /kickoff-workspace creates the directories it needs;
+# a glob that matches nothing is not an error.
+packages:
+  - apps/*
+  - packages/*
+  - configurations/*

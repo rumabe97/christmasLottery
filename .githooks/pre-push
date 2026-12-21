@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuses a push the gate has not agreed to.
+#
+# A branch rule on GitHub is the real brake — and on a private repository owned by a
+# personal account on the Free plan it can be created and is simply never applied. A hook
+# is a worse brake: it runs on the machine it is meant to restrain, and a no-verify push
+# walks straight past it. It still catches the failure worth catching for a repository with
+# one developer — a red commit reaching `main` because the last change looked too small to
+# check.
+#
+# Enable:  pnpm hooks:install
+# Disable: git config --unset core.hooksPath
+set -e
+
+printf '\n[pre-push] the quick gate — turbo caches, so an unchanged package is free.\n\n'
+node .claude/skills/release/scripts/gate.mjs
+
+printf '\n[pre-push] green. The full gate and the end-to-end suites run in CI on the pull request.\n\n'

@@ -1,0 +1,34 @@
+{
+  "name": "workspace-seed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "check:english": "node scripts/check-english.mjs",
+    "check:leaks": "sh scripts/check-leaks.sh",
+    "check:workspace": "node scripts/check-workspace.mjs",
+    "deps:audit": "pnpm audit --audit-level low",
+    "deps:latest": "pnpm up --latest --recursive && pnpm dedupe",
+    "dev": "node scripts/dev.mjs",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "gate": "node .claude/skills/release/scripts/gate.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "seed:update": "node scripts/seed-update.mjs",
+    "speckit:update": "sh scripts/speckit-update.sh",
+    "start": "node scripts/dev.mjs",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "ts:check": "turbo run ts:check"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17"
+  }
+}

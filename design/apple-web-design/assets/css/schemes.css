@@ -1,0 +1,28 @@
+/*
+ * Appearance overrides.
+ *
+ * The scheme itself is chosen by color-scheme: the OS preference by default,
+ * or forced with data-theme="light|dark" on <html>. Colors switch inside the
+ * light-dark() calls in tokens.css, so nothing is duplicated here.
+ *
+ * Increase Contrast swaps in the HIG "accessible" color variants.
+ * Reduce Transparency is handled in surfaces.css.
+ */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-secondary: light-dark(rgba(60, 60, 67, .78), rgba(235, 235, 245, .78));
+    --color-border:         light-dark(rgba(60, 60, 67, .55), rgba(84, 84, 88, .90));
+    --color-border-strong:  light-dark(rgba(60, 60, 67, .70), rgba(235, 235, 245, .60));
+    --color-accent:         light-dark(#0040dd, #409cff);
+    --color-accent-hover:   light-dark(#0036bd, #5aaaff);
+    --color-accent-active:  light-dark(#002d9e, #2b8cff);
+    --color-accent-fill:    light-dark(#0040dd, #0040dd);
+    --color-danger-fill:    light-dark(#d70015, #d70015);
+    --color-success:        light-dark(#248a3d, #30db5b);
+    --color-warning:        light-dark(#b25000, #ffb340);
+    --color-danger:         light-dark(#d70015, #ff6961);
+  }
+}

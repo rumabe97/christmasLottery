@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bad fixture</title>
+  <link rel="stylesheet" href="../../assets/css/index.css">
+  <style>
+    .hero { width: 1100px; padding: 37px; }
+    .fake-btn { cursor: pointer; color: #9aa; }
+  </style>
+</head>
+<body>
+  <main class="container section">
+    <section class="surface-material stack hero" style="padding:var(--space-12)">
+      <h1 class="text-display-lg">EVERYTHING IS IMPORTANT</h1>
+      <h2 class="text-display">And this too</h2>
+      <div class="cluster">
+        <button class="button button--primary">Buy now</button>
+        <button class="button button--primary">Start free</button>
+        <button class="button button--primary">Learn now</button>
+        <div class="fake-btn" onclick="alert('hi')">Contact sales</div>
+      </div>
+      <input class="input" placeholder="Your email">
+      <div class="grid grid--3">
+        <article class="surface-material card stack">
+          <h2 class="text-title-1">Card</h2><p>Decorative glass everywhere.</p>
+        </article>
+        <article class="surface-material card stack">
+          <h2 class="text-title-1">Card</h2><p>More visual competition.</p>
+        </article>
+        <article class="surface-material card stack">
+          <div class="surface-material card"><h2 class="text-title-1">Card</h2><p>Nested glass.</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

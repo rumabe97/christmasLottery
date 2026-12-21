@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel · Invoicing for small studios</title>
+  <link rel="stylesheet" href="../assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="site-header__brand" href="/">Kestrel</a>
+      <button class="button button--icon button--tertiary nav__toggle" type="button"
+              aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"
+              onclick="const n=document.getElementById('primary-nav');const o=n.classList.toggle('nav--open');this.setAttribute('aria-expanded',o)">
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#icon-line-3-horizontal"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="/product" aria-current="page">Product</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/changelog">Changelog</a>
+        <a class="button button--primary button--sm" href="/signup">Start free</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section section--large">
+      <div class="container reading stack--8">
+        <div class="stack--4">
+          <p class="text-eyebrow">Invoicing</p>
+          <h1 class="text-display">Get paid without chasing.</h1>
+          <p class="text-title-3 text-regular text-secondary">Send an invoice in under a minute. Reminders go out on their own, and you see who has opened what.</p>
+        </div>
+        <div class="cluster">
+          <a class="button button--primary" href="/signup">Start free</a>
+          <a class="button button--secondary" href="/pricing">See pricing</a>
+        </div>
+        <p class="text-footnote text-secondary">Free for your first 5 invoices a month. No card needed.</p>
+      </div>
+    </section>
+
+    <section class="section section--secondary">
+      <div class="container grid grid--2 grid--center">
+        <div class="stack--4">
+          <h2 class="text-title-1" id="reminders-title">Reminders that don't sound like reminders.</h2>
+          <p class="text-secondary">Three days before the due date, then on the day, then a week after. Each one is a short note from you, not a template from us. Turn any of them off per client.</p>
+          <a class="link" href="/product/reminders">How reminders work <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#icon-chevron-right"/></svg></a>
+        </div>
+        <ul class="list" aria-labelledby="reminders-title">
+          <li class="list__item">
+            <span class="list__label"><span>Before due date</span><span class="text-footnote text-secondary">3 days</span></span>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Before due date"></button>
+          </li>
+          <li class="list__item">
+            <span class="list__label"><span>On due date</span></span>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="On due date"></button>
+          </li>
+          <li class="list__item">
+            <span class="list__label"><span>After due date</span><span class="text-footnote text-secondary">7 days</span></span>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="After due date"></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container stack--6">
+        <div class="stack--2">
+          <h2 class="text-title-1">Plans</h2>
+          <p class="text-secondary">Prices in EUR, billed monthly. Cancel from Settings at any time.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">Plan comparison</caption>
+            <thead>
+              <tr><th scope="col">Plan</th><th scope="col">Invoices</th><th scope="col">Clients</th><th scope="col">Reminders</th><th scope="col" class="numeric">Per month</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Free</th><td>5 / month</td><td>3</td><td>Manual</td><td class="numeric">€0</td></tr>
+              <tr><th scope="row">Studio</th><td>Unlimited</td><td>Unlimited</td><td>Automatic</td><td class="numeric">€9</td></tr>
+              <tr><th scope="row">Studio + accountant</th><td>Unlimited</td><td>Unlimited</td><td>Automatic, with exports</td><td class="numeric">€19</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container reading stack--6">
+        <h2 class="text-title-2">Try it with a real invoice</h2>
+        <form class="stack--6" action="/signup" method="post" novalidate>
+          <div class="field">
+            <label class="field__label" for="email">Work email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+            <p class="field__hint" id="email-hint">We'll send a sign-in link. No password to remember.</p>
+          </div>
+          <label class="choice">
+            <input type="checkbox" name="digest">
+            <span class="choice__text"><span>Send me the monthly changelog</span><span class="text-footnote text-secondary">One email a month, written by the team.</span></span>
+          </label>
+          <div class="cluster">
+            <button class="button button--primary" type="submit">Create account</button>
+            <button class="button button--tertiary" type="button" onclick="dlg.showModal()">What happens next?</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section--compact">
+    <div class="container cluster cluster--between text-footnote text-secondary">
+      <span>© 2026 Kestrel Software</span>
+      <nav aria-label="Legal" class="cluster"><a class="link--quiet" href="/privacy">Privacy</a><a class="link--quiet" href="/terms">Terms</a></nav>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="dlg" aria-labelledby="dlg-title">
+    <form method="dialog" class="stack--4">
+      <h2 class="dialog__title" id="dlg-title">What happens next</h2>
+      <p class="text-secondary">You'll get a sign-in link by email. Inside, we start you with a sample client and one draft invoice so you can see the flow before adding your own.</p>
+      <div class="dialog__actions">
+        <button class="button button--primary" type="submit" value="ok" autofocus>Got it</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

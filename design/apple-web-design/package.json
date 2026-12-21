@@ -1,0 +1,42 @@
+{
+  "name": "apple-web-design",
+  "version": "2.2.0",
+  "description": "CSS-first web design system built from Apple's Human Interface Guidelines, with an AI-agent skill for creating and reviewing interfaces.",
+  "license": "MIT",
+  "author": "Nextel Advisors",
+  "type": "module",
+  "style": "assets/css/index.css",
+  "files": [
+    "assets",
+    "references",
+    "examples",
+    "tokens",
+    "SKILL.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "stylelint \"assets/css/**/*.css\"",
+    "tokens": "node scripts/export-tokens.mjs",
+    "contrast": "node scripts/check-contrast.mjs",
+    "validate": "html-validate \"examples/**/*.html\" \"playground/good/*.html\"",
+    "check": "npm run lint && npm run tokens && npm run contrast && npm run validate"
+  },
+  "devDependencies": {
+    "html-validate": "^8.29.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^36.0.0"
+  },
+  "keywords": [
+    "design-system",
+    "css",
+    "human-interface-guidelines",
+    "accessibility",
+    "design-tokens",
+    "claude-skill"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

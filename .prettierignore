@@ -1,0 +1,15 @@
+pnpm-lock.yaml
+design/apple-web-design/
+.specify/
+.claude/skills/speckit-*/
+.claude/agents/*-low.md
+.claude/agents/*-high.md
+**/dist/
+**/.next/
+**/build/
+coverage/
+# Prose and agent definitions are written by hand and by generators; a formatter that
+# re-aligns a table or re-quotes a rule's frontmatter changes what a hook reads.
+**/*.md
+kits/
+design/

@@ -1,0 +1,133 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "rules": {
+    "declaration-no-important": true,
+    "color-no-hex": [
+      true,
+      {
+        "message": "Use a --color-* token instead of a raw hex value."
+      }
+    ],
+    "color-named": "never",
+    "function-disallowed-list": [
+      [
+        "rgb",
+        "rgba",
+        "hsl",
+        "hsla",
+        "light-dark"
+      ],
+      {
+        "message": "Raw colors belong in tokens.css only."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)/": [
+          "/^\\d*\\.?\\d+(px|rem|em)$/"
+        ],
+        "/^border-radius/": [
+          "/^\\d*\\.?\\d+(px|rem|em)$/"
+        ],
+        "/^(font-size|line-height|letter-spacing)$/": [
+          "/^\\d*\\.?\\d+(px|rem|em)$/"
+        ],
+        "/^(transition|animation)(-duration)?$/": [
+          "/\\d+m?s/"
+        ],
+        "/^z-index$/": [
+          "/^\\d+$/"
+        ],
+        "/^box-shadow$/": [
+          "/^\\d/"
+        ]
+      },
+      {
+        "message": "Use a token (--space-*, --radius-*, --text-*, --duration-*, --z-*, --shadow-*) instead of a raw value."
+      }
+    ],
+    "selector-max-id": 0,
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Class names are BEM: block, block__element, block--modifier."
+      }
+    ],
+    "custom-property-pattern": "^(color|font|text|leading|tracking|space|content|reading|page|control|card|list|radius|shadow|duration|ease|motion|z|material)-[a-z0-9-]+$",
+    "property-no-vendor-prefix": null,
+    "value-keyword-case": null,
+    "declaration-block-single-line-max-declarations": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "rule-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "no-descending-specificity": null,
+    "media-feature-range-notation": null,
+    "alpha-value-notation": null,
+    "color-function-notation": null,
+    "length-zero-no-unit": true,
+    "at-rule-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "custom-property-empty-line-before": null,
+    "color-hex-length": null,
+    "property-no-unknown": [
+      true,
+      {
+        "ignoreProperties": [
+          "corner-shape"
+        ]
+      }
+    ],
+    "import-notation": null
+  },
+  "overrides": [
+    {
+      "files": [
+        "assets/css/tokens.css",
+        "assets/css/schemes.css"
+      ],
+      "rules": {
+        "color-no-hex": null,
+        "function-disallowed-list": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": [
+        "assets/css/reset.css",
+        "assets/css/accessibility.css",
+        "assets/css/motion.css",
+        "assets/css/components.css",
+        "assets/css/surfaces.css"
+      ],
+      "rules": {
+        "declaration-no-important": null,
+        "declaration-property-value-disallowed-list": [
+          {
+            "/^(margin|padding|gap|inset)$/": [
+              "/^\\d*\\.?\\d+(px|rem|em)$/"
+            ],
+            "/^border-radius/": [
+              "/^\\d*\\.?\\d+(px|rem|em)$/"
+            ],
+            "/^(font-size|line-height)$/": [
+              "/^\\d*\\.?\\d+(px|rem|em)$/"
+            ]
+          },
+          {
+            "message": "Use a token instead of a raw value."
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "assets/css/utilities.css"
+      ],
+      "rules": {
+        "declaration-no-important": null
+      }
+    }
+  ]
+}

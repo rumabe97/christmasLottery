@@ -1,0 +1,13 @@
+/* Global reduced-motion guard. Components animate opacity/transform only, using --motion-* tokens. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@keyframes awd-spin { to { transform: rotate(360deg); } }
+@keyframes awd-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes awd-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

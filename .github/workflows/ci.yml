@@ -1,0 +1,178 @@
+# The gate, run by a machine instead of by memory.
+#
+# Nothing here deploys: the host builds whatever lands on `main` on its own, and that is
+# the point — a red run is the record that a commit should not have gone out, and it
+# arrives in minutes rather than in a bug report.
+#
+# Two jobs, because they fail for different reasons and cost different amounts of time.
+# `checks` is the gate a developer runs (`pnpm gate --full`), on every push and every pull
+# request: its steps are `gate.full` in workspace.config.json, so this file and a
+# developer's machine cannot disagree about what "green" means. `end-to-end` boots the real
+# application against a database that exists for the length of the job, on pull requests.
+#
+# /kickoff-workspace adds the toolchains its stacks need where marked, and nothing else.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A second push to the same branch cancels the first: the older answer is about code
+# nobody has any more.
+concurrency:
+  cancel-in-progress: true
+  group: ci-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # These job names are the required status checks on `main`, matched by name, and
+    # `ci.required` in workspace.config.json says the same from the other side. Renaming
+    # one means updating the ruleset and that file in the same breath, or the rule waits
+    # forever on a check that no longer reports.
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      # The whole history: a migration check measures this change against the branch it
+      # is going into, and a shallow clone has no such branch.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # The versions the repository pins, read from package.json rather than written
+      # here, so this file cannot drift from what a developer runs.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          node-version-file: package.json
+
+      # kickoff: other toolchains (setup-java, setup-python, flutter-action, setup-dotnet,
+      # setup-go) go here, each reading its version from the surface's own version file.
+
+      - run: pnpm install --frozen-lockfile
+
+      # Everything, in the order that fails fastest: the workspace's own consistency, the
+      # agents' effort variants, the configured steps (lint, types, tests WITH coverage,
+      # builds, migration and static-page checks), format, the dependency audit and the
+      # built-in leak check. One step so that the log reads like the developer's own.
+      - name: The gate
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'origin/main' }}
+        run: node .claude/skills/release/scripts/gate.mjs --full "$RUNNER_TEMP/gate"
+
+  e2e:
+    name: end-to-end
+    runs-on: ubuntu-latest
+    # Set well above the measured time: a suite cut off mid-run reports as "cancelled",
+    # which reads like somebody pressed a button rather than like a limit that needs
+    # raising. When the run creeps past half of this, split the suites across two jobs.
+    timeout-minutes: 60
+
+    # Pull requests only: once `main` is reached only through a green pull request, a
+    # push run would repeat the suites that had just passed on the commit being merged.
+    if: github.event_name == 'pull_request'
+
+    env:
+      NODE_ENV: test
+      # kickoff: the variables the application needs to boot under test — every paid or
+      # outgoing provider set to its stub, every mail setting empty. Never a secret: what
+      # a run needs is generated in a step and dies with the job.
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          node-version-file: package.json
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: What this workspace runs end to end
+        id: plan
+        run: |
+          node -e "
+            const c = require('./workspace.config.json');
+            const out = require('fs').appendFileSync.bind(null, process.env.GITHUB_OUTPUT);
+            out('command=' + (c.ci?.e2e ?? '') + '\n');
+            out('engine=' + (c.database?.engine ?? '') + '\n');
+            out('database=' + (c.ci?.e2eDatabase ?? 'workspace_e2e') + '\n');
+            out('version=' + (c.database?.version ?? 'latest') + '\n');
+          "
+
+      - name: Nothing to run yet
+        if: steps.plan.outputs.command == ''
+        run: echo "ci.e2e is empty in workspace.config.json — no end-to-end suites yet. /kickoff-workspace sets it with the first route."
+
+      # Thrown away with the job. The suites create and delete accounts, so they must
+      # never see a database anybody else can reach.
+      #
+      # Started here and not as a `services:` container, because a service is pulled
+      # before any step runs and a failed pull ends the job — public registries rate-limit
+      # the shared addresses of hosted runners. So: three registries in turn, and if all
+      # of them are out, the PostgreSQL the runner already has installed, which needs no
+      # network at all (possibly a major version behind: a run on it is worth more than a
+      # run that never happened, and the line printed says which database you are reading).
+      - name: A Postgres for this run
+        if: steps.plan.outputs.command != '' && steps.plan.outputs.engine == 'postgresql'
+        env:
+          DB: ${{ steps.plan.outputs.database }}
+          # The major production runs, from workspace.config.json § database.version.
+          PG: ${{ steps.plan.outputs.version }}
+        run: |
+          set -u
+          started=
+          for registry in mirror.gcr.io/library public.ecr.aws/docker/library docker.io/library; do
+            if docker run -d --name e2e-pg -e POSTGRES_DB="$DB" -e POSTGRES_PASSWORD=postgres \
+              -p 5432:5432 "$registry/postgres:$PG" >/dev/null 2>&1; then
+              started="$registry/postgres:$PG"
+              break
+            fi
+            echo "[e2e] $registry answered no; trying the next"
+            docker rm -f e2e-pg >/dev/null 2>&1 || true
+          done
+
+          if [ -z "$started" ]; then
+            sudo systemctl start postgresql
+            sudo -u postgres psql -c "alter user postgres password 'postgres'"
+            sudo -u postgres createdb "$DB"
+            started="the runner's own $(psql --version)"
+          fi
+
+          echo "[e2e] database: $started"
+          echo "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/$DB" >> "$GITHUB_ENV"
+
+          for _ in $(seq 1 60); do
+            if pg_isready -h localhost -p 5432 -q; then exit 0; fi
+            sleep 2
+          done
+
+          echo "[e2e] the database never became ready" >&2
+          docker logs e2e-pg 2>&1 | tail -20 || true
+          exit 1
+
+      # kickoff: another engine's container goes here, the same way; and, when a change
+      # brings a migration, the rehearsal — build the schema as `main` has it, with
+      # reference data, by `main`'s own code, then apply only what is new on top of rows.
+
+      # Lives as long as the job: nothing signed with it outlives the run.
+      - name: A session secret for this run only
+        if: steps.plan.outputs.command != ''
+        run: echo "E2E_SESSION_SECRET=$(openssl rand -base64 48)" >> "$GITHUB_ENV"
+
+      - name: Build what the suites import built
+        if: steps.plan.outputs.command != ''
+        run: node -e "for (const c of require('./workspace.config.json').prebuild ?? []) console.log(c)" | while IFS= read -r command; do echo "+ $command"; sh -c "$command"; done
+
+      - name: The end-to-end suites
+        if: steps.plan.outputs.command != ''
+        run: ${{ steps.plan.outputs.command }}

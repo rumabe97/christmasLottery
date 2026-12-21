@@ -1,0 +1,35 @@
+{
+  "$comment": "The one description of this workspace that scripts read: scripts/dev.mjs, the gate, the team's worktree script, the deploy watcher. Written by /kickoff-workspace; edit it in the same change that adds or removes a surface. Schema and meaning: docs/reference/workspace-config.md.",
+  "name": "workspace-seed",
+  "kickedOff": false,
+  "language": {
+    "repository": "en",
+    "product": [],
+    "productPaths": []
+  },
+  "surfaces": [],
+  "prebuild": [],
+  "gate": {
+    "quick": [],
+    "full": []
+  },
+  "ci": {
+    "required": ["checks", "end-to-end"],
+    "e2e": ""
+  },
+  "production": {
+    "deployments": 0,
+    "health": "",
+    "pages": "",
+    "signInPath": ""
+  },
+  "database": {
+    "engine": "",
+    "local": "",
+    "productionEnv": ""
+  },
+  "design": {
+    "system": "design/",
+    "themes": ""
+  }
+}
