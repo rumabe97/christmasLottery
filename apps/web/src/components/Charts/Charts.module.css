@@ -217,7 +217,8 @@
 .ringCentre {
   display: grid;
   justify-items: center;
-  max-inline-size: 60cqi;
+  /* The hole inside the inner ring is 55 % of the drawing: kept inside it with a margin. */
+  max-inline-size: 50cqi;
   text-align: center;
 }
 
@@ -443,6 +444,13 @@
 
   .swatch {
     forced-color-adjust: none;
+  }
+
+  /* Backgrounds are repainted as Canvas here: the pressed or open state needs a line of its own. */
+  .toggle[aria-pressed='true'],
+  .pick[aria-expanded='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }
 

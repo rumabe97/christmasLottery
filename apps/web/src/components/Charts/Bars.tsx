@@ -1,8 +1,7 @@
+import { MIN_SHARE } from '@/lib/chart-data';
 import type { Series } from './ChartLegend';
 import styles from './Charts.module.css';
 
-/** A mark too small to see still shows a sliver, so a 20 € bar beside a 400,000 € one is not lost. */
-const MIN_SHARE = 0.01;
 const ROW = 4;
 const GAP = 2;
 

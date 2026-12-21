@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useEffectEvent, useSyncExternalStore } from 'react';
 import { HISTORY_STORAGE_KEY, parseHistory, pointsOf, recordPoint, serializeHistory } from './draw-history';
 import type { DrawHistory, HistoryPoint, HistoryTotals } from './draw-history';
 import { storageSubscription } from './storage-subscription';
@@ -38,23 +38,27 @@ function record(year: number, totals: HistoryTotals): void {
 /** The moment to record: the draw's year and the totals as shown; undefined while nothing is known. */
 export interface HistoryEntry extends HistoryTotals {
   year: number;
+  /** Changes only when the draw does; a point is recorded then, never for a ticket added or removed. */
+  revision: string;
 }
 
 /**
  * The totals over this morning, recorded on this device while the page is open (FR-007): one
- * point each time the totals shown change. Nothing on the server and in the first paint.
+ * point each time the draw changes and the totals with it. Nothing on the server and in the first paint.
  */
 export function useDrawHistory(entry: HistoryEntry | undefined): readonly HistoryPoint[] {
   const history = useSyncExternalStore(store.subscribe, snapshot, () => null);
   const year = entry?.year;
-  const grossCents = entry?.grossCents;
-  const netCents = entry?.netCents;
+  const revision = entry?.revision;
+  // The totals are read when the draw changes, not followed: they move with the tickets too.
+  const recordNow = useEffectEvent(() => {
+    if (entry) record(entry.year, { grossCents: entry.grossCents, netCents: entry.netCents });
+  });
 
   // Writing to the device's storage is the external system this effect keeps in step.
   useEffect(() => {
-    if (year === undefined || grossCents === undefined || netCents === undefined) return;
-    record(year, { grossCents, netCents });
-  }, [year, grossCents, netCents]);
+    if (year !== undefined && revision !== undefined) recordNow();
+  }, [year, revision]);
 
   return year === undefined ? NONE : pointsOf(history, year);
 }

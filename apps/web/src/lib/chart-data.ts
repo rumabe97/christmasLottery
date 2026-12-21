@@ -57,6 +57,9 @@ export function typeRows(tickets: readonly Ticket[], results: readonly TicketRes
   return rows.map(row => ({ ...row, share: total === 0 ? 0 : row.cents / total })).sort((a, b) => b.cents - a.cents);
 }
 
+/** A mark too small to see still shows a sliver, so a 20 € bar beside a 400,000 € one is not lost. */
+export const MIN_SHARE = 0.01;
+
 /** How much of a mark's full length a value fills: 0…1, nothing when there is no scale. */
 export function fraction(value: number, max: number): number {
   return max <= 0 ? 0 : Math.min(Math.max(value / max, 0), 1);

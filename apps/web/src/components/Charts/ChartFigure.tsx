@@ -10,7 +10,7 @@ interface ChartTable {
 
 interface ChartFigureProps {
   /** Which chart this is, for the end-to-end suites: `ring`, `tickets`, `types`, `history`. */
-  chart: string;
+  chart: 'ring' | 'tickets' | 'types' | 'history';
   title: string;
   /** The words of the toggle that shows the table on screen. */
   showTable: string;

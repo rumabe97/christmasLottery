@@ -30,7 +30,7 @@ describe('byPrizeType', () => {
   });
 
   it('counts nothing for a result whose ticket is missing', () => {
-    const split = byPrizeType([], [results[0] ?? checkTicket(tickets[1] ?? { number: '00000', wagerCents: 0 }, draw)]);
+    const split = byPrizeType([], [checkTicket({ number: '12345', wagerCents: 2000 }, draw)]);
     expect(roundCents(split.direct)).toBe(0);
   });
 

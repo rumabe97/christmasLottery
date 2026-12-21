@@ -54,14 +54,14 @@ high.
 
 - [x] T010 [US3] `packages/lottery-engine/src/prize-types.ts` + tests: the six groups sum
   exactly to the gross total.
-- [ ] T011 [US3] `lib/draw-history.ts` with its tests, and `use-draw-history.ts`: record a
+- [x] T011 [US3] `lib/draw-history.ts` with its tests, and `use-draw-history.ts`: record a
   point when the totals change, per year, capped (data-model).
-- [ ] T012 [US3] `components/Charts/ChartFigure`: a `<figure>` with a heading, an SVG
+- [x] T012 [US3] `components/Charts/ChartFigure`: a `<figure>` with a heading, an SVG
   marked `aria-hidden`, and a text table that a screen reader reads and a person can show.
-- [ ] T013 [US3] `BalanceRing` (played against won, share recovered), `TicketBars` (cost
+- [x] T013 [US3] `BalanceRing` (played against won, share recovered), `TicketBars` (cost
   against won, sorted, each bar a button with its detail), `PrizeTypes`, and `HistoryLine`
   (accumulated gross and net over time, the draw's hours on the axis).
-- [ ] T014 [US3] The empty and not-yet states of each chart; forced colours (system colours
+- [x] T014 [US3] The empty and not-yet states of each chart; forced colours (system colours
   on strokes); dictionaries.
 - [ ] T015 [US3] `e2e/`: chart values equal the balance and the tickets'; picking a bar by
   keyboard shows its detail; the history keeps its points after a reload.

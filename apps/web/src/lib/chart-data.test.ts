@@ -45,6 +45,16 @@ describe('typeRows', () => {
     expect(rows.reduce((sum, row) => sum + row.share, 0)).toBeCloseTo(1);
   });
 
+  it('adds up to the rounded gross total when a share leaves half a cent', () => {
+    // An approximation to the second prize on 3,33 € is 62.5 % of a cent short of whole cents.
+    const second = emptySnapshotFor('in_progress', { slots: { ...notYet.slots, second: '22222' } });
+    const odd = [{ id: 'odd', number: '22223', wagerCents: 333 }];
+    const oddResults = odd.map(ticket => checkTicket(ticket, second));
+    const rows = typeRows(odd, oddResults);
+    expect(rows.find(row => row.type === 'approximations')?.cents).toBeGreaterThan(0);
+    expect(rows.reduce((sum, row) => sum + row.cents, 0)).toBe(roundCents(totals(oddResults, 'in_progress').grossCents));
+  });
+
   it('keeps the programme order and no share when nothing was won', () => {
     const none = tickets.map(ticket => checkTicket(ticket, notYet));
     expect(typeRows(tickets, none).map(row => [row.type, row.share])).toEqual([

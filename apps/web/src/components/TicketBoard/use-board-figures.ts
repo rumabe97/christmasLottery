@@ -4,6 +4,14 @@ import type { CheckedTicket } from '@/lib/announcements';
 import type { HistoryPoint } from '@/lib/draw-history';
 import { useDrawHistory } from '@/lib/use-draw-history';
 
+/**
+ * What changes only when the draw does: a ticket added or removed mid-draw changes the totals but
+ * not this, so the morning's history keeps what the draw paid (spec, edge cases).
+ */
+function drawRevision(snapshot: DrawSnapshot): string {
+  return JSON.stringify([snapshot.status, snapshot.updatedAt, snapshot.slots, snapshot.pedrea.length]);
+}
+
 interface BoardFigures {
   /** Every ticket checked against the draw by the engine; undefined until there is a draw. */
   checked: CheckedTicket[] | undefined;
@@ -30,7 +38,14 @@ export function useBoardFigures(tickets: readonly Ticket[], snapshot: DrawSnapsh
   const figures = balance(tickets, results, status);
   const recording = snapshot !== undefined && figures.known && tickets.length > 0;
   const history = useDrawHistory(
-    recording ? { year: snapshot.year, grossCents: roundCents(figures.grossCents), netCents: roundCents(figures.netCents) } : undefined
+    recording
+      ? {
+          year: snapshot.year,
+          revision: drawRevision(snapshot),
+          grossCents: roundCents(figures.grossCents),
+          netCents: roundCents(figures.netCents)
+        }
+      : undefined
   );
 
   return { checked, results, status, balance: figures, history };

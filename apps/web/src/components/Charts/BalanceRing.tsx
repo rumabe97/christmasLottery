@@ -3,7 +3,7 @@ import { roundCents } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { formatEuros, formatPercent } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
-import { fraction } from '@/lib/chart-data';
+import { MIN_SHARE, fraction } from '@/lib/chart-data';
 import { ChartFigure } from './ChartFigure';
 import { ChartLegend } from './ChartLegend';
 import styles from './Charts.module.css';
@@ -17,12 +17,14 @@ interface BalanceRingProps {
 const CENTRE = 60;
 const OUTER = 52;
 const INNER = 38;
-// Longer than this ("2.000.000 %"), the share would cross the inner ring at its full size.
-const LONG_SHARE = 6;
+// From 1.000 % up the share would cross the inner ring at its full size, in every language.
+const LONG_RECOVERED = 10;
 
 /** One ring's arc, from twelve o'clock clockwise; nothing at all for an empty share. */
 function Arc({ radius, share, className }: { radius: number; share: number; className: string | undefined }) {
   if (share <= 0) return null;
+  // A share too small to see (20 € against 400,000 €) still shows a sliver.
+  const shown = Math.max(share, MIN_SHARE);
   return (
     <circle
       className={className}
@@ -30,7 +32,7 @@ function Arc({ radius, share, className }: { radius: number; share: number; clas
       cy={CENTRE}
       r={radius}
       pathLength={100}
-      strokeDasharray={`${share * 100} 100`}
+      strokeDasharray={`${shown * 100} 100`}
       transform={`rotate(-90 ${CENTRE} ${CENTRE})`}
     />
   );
@@ -71,7 +73,7 @@ export function BalanceRing({ balance, locale, text }: BalanceRingProps) {
             <Arc radius={OUTER} share={fraction(played, max)} className={styles.arcPlayed} />
             <Arc radius={INNER} share={fraction(gross, max)} className={styles.arcWon} />
           </svg>
-          <p className={styles.ringCentre} data-long={share.length > LONG_SHARE ? '' : undefined}>
+          <p className={styles.ringCentre} data-long={balance.recovered >= LONG_RECOVERED ? '' : undefined}>
             <span className={styles.ringValue} data-recovered>
               {share}
             </span>
