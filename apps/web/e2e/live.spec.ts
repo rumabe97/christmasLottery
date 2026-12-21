@@ -76,8 +76,12 @@ test.describe('the live draw', () => {
     await expect(page.getByText('Resultados provisionales, no oficiales.')).toBeVisible();
     await expect(page.getByText('Puede subir mientras siga el sorteo.')).toHaveCount(0);
     // Only the first prize pays: the totals are that ticket's gross and net.
-    await expect(page.locator('dt', { hasText: /^Premios$/u }).locator('xpath=following-sibling::dd')).toHaveText('400.000,00 €');
-    await expect(page.locator('dt', { hasText: /^Neto$/u }).locator('xpath=following-sibling::dd')).toHaveText('328.000,00 €');
+    await expect(page.locator('dt', { hasText: /^Premios antes de impuestos$/u }).locator('xpath=following-sibling::dd')).toHaveText(
+      '400.000,00 €'
+    );
+    await expect(page.locator('dt', { hasText: /^Premios tras impuestos$/u }).locator('xpath=following-sibling::dd')).toHaveText(
+      '328.000,00 €'
+    );
     await expect(page.getByText('1 número premiado')).toBeVisible();
 
     const before = drawRequests(seen);
