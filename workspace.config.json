@@ -1,21 +1,106 @@
 {
   "$comment": "The one description of this workspace that scripts read: scripts/dev.mjs, the gate, the team's worktree script, the deploy watcher. Written by /kickoff-workspace; edit it in the same change that adds or removes a surface. Schema and meaning: docs/reference/workspace-config.md.",
-  "name": "workspace-seed",
-  "kickedOff": false,
+  "name": "christmas-lottery",
+  "kickedOff": true,
   "language": {
     "repository": "en",
-    "product": [],
-    "productPaths": []
+    "product": ["es", "en", "ca", "gl", "eu"],
+    "productPaths": ["apps/web/src/i18n/dictionaries/", "apps/web/src/app/[lang]/not-found.tsx", "apps/web/e2e/checker.spec.ts"]
   },
-  "surfaces": [],
+  "surfaces": [
+    {
+      "name": "web",
+      "kind": "web",
+      "path": "apps/web",
+      "stack": "next",
+      "owner": "frontend",
+      "dev": {
+        "command": "pnpm dev",
+        "port": 3000
+      }
+    },
+    {
+      "name": "lottery-engine",
+      "kind": "package",
+      "path": "packages/lottery-engine",
+      "stack": "typescript",
+      "owner": "backend"
+    }
+  ],
   "prebuild": [],
   "gate": {
-    "quick": [],
-    "full": []
+    "quick": [
+      {
+        "name": "lint",
+        "run": "pnpm turbo run lint"
+      },
+      {
+        "name": "types",
+        "run": "pnpm turbo run ts:check"
+      },
+      {
+        "name": "test",
+        "run": "pnpm turbo run test"
+      },
+      {
+        "name": "tokens",
+        "run": "node scripts/check-tokens.mjs"
+      },
+      {
+        "name": "contrast",
+        "run": "node scripts/check-contrast.mjs"
+      }
+    ],
+    "full": [
+      {
+        "name": "lint",
+        "run": "pnpm turbo run lint"
+      },
+      {
+        "name": "types",
+        "run": "pnpm turbo run ts:check"
+      },
+      {
+        "name": "coverage",
+        "run": "pnpm turbo run test:coverage"
+      },
+      {
+        "name": "unused",
+        "run": "pnpm -w run check:unused"
+      },
+      {
+        "name": "duplication",
+        "run": "pnpm -w run check:duplication"
+      },
+      {
+        "name": "tokens",
+        "run": "node scripts/check-tokens.mjs"
+      },
+      {
+        "name": "contrast",
+        "run": "node scripts/check-contrast.mjs"
+      },
+      {
+        "name": "build",
+        "run": "pnpm turbo run build"
+      },
+      {
+        "name": "static",
+        "run": "node scripts/check-static-pages.mjs"
+      },
+      {
+        "name": "budget",
+        "run": "node scripts/check-bundle-budget.mjs"
+      },
+      {
+        "name": "e2e",
+        "run": "pnpm --filter @christmas-lottery/web test:e2e"
+      }
+    ]
   },
   "ci": {
     "required": ["checks", "end-to-end"],
-    "e2e": ""
+    "e2e": "pnpm --filter @christmas-lottery/web build && pnpm --filter @christmas-lottery/web test:e2e"
   },
   "production": {
     "deployments": 0,
@@ -29,7 +114,9 @@
     "productionEnv": ""
   },
   "design": {
-    "system": "design/",
-    "themes": ""
+    "source": "",
+    "system": "apps/web/src/styles/",
+    "themes": "",
+    "themeKey": ""
   }
 }

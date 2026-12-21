@@ -1,0 +1,42 @@
+.page {
+  display: grid;
+  gap: var(--gap-region);
+  margin-inline: auto;
+  max-inline-size: var(--content-max);
+  padding: var(--space-08) var(--gutter-page) var(--space-09);
+}
+
+.header {
+  display: grid;
+  gap: var(--gap-heading);
+  max-inline-size: var(--prose-max);
+}
+
+.eyebrow {
+  color: var(--color-brand-11);
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(var(--font-size-08), 5vw + 1rem, var(--font-size-10));
+  line-height: var(--line-height-01);
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: var(--font-size-05);
+  text-wrap: pretty;
+}
+
+.main {
+  min-inline-size: 0;
+}
+
+.footer {
+  border-block-start: 1px solid var(--border-01);
+  font-size: var(--font-size-03);
+  padding-block-start: var(--space-05);
+}

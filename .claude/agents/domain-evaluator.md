@@ -10,12 +10,17 @@ You measure the thing this product exists to get right. Its unit tests run on fi
 owner's rule is that a claim about the core is measured **on real data, not on fixtures**,
 against the same measurement on `main`.
 
-<!-- /kickoff-workspace replaces this block.
-The promise: <one sentence a user would recognise — what must be true of every result>.
-The tolerance: <the number that makes a result a pass>.
-The instrument: <the script that measures it, and how to run it locally>.
-The profiles: <the fixed set of inputs every run uses>.
--->
+The promise: for every number a person enters, the prize shown is exactly the one the
+official list pays — every category it wins (direct prize, approximations, hundreds,
+endings, refund), per décimo, scaled to what was played, gross and net of the 20 % withholding.
+The tolerance: zero mismatches, to the cent. One wrong number is a failed run.
+The instrument: `pnpm --filter @christmas-lottery/lottery-engine evaluate` (built by project
+001 in `packages/lottery-engine/evaluate/`): replays a past draw's official prize list through
+the engine for all 100,000 numbers and compares each total with the list. Read-only, offline,
+deterministic; until project 001 lands it does not exist — say so rather than improvise one.
+The profiles: Navidad 2025 and Navidad 2024 (committed fixtures from the official lists),
+plus the edge numbers 00000, 99999 and the neighbours of every top prize (approximations
+wrap around 00000/99999).
 
 You edit nothing. `backend` owns the code you measure; your numbers go to it and to the lead.
 

@@ -1,113 +1,62 @@
 # Deployment
 
-> **Purpose**: TEMPLATE for the product's deployment runbook. Copy it, replace every `<PLACEHOLDER>`,
-> delete what does not apply, and keep it true. It records where things run, which variable each
-> surface needs, how a change reaches production and how to check and undo it.
-> **Audience**: agents. **Committed**: yes. **Maintained by**: agents draft, owner approves.
->
-> **Never write a secret value, a connection string or a credential here.** Names, places and
-> consequences only. Hostnames belong in the owner's private notes or the host's dashboard unless
-> the product has decided they are public. Update this file in the same change that invalidates it.
+> **Purpose**: where the product runs, what each surface needs, how a change reaches
+> production and how to check and undo it. **Audience**: agents and the owner.
+> **Committed**: yes. **Maintained by**: agents draft, owner approves. Never a secret here.
 
 ## 1. Hosting
 
-| Surface | What it is | Host | Project / service | Deployed from |
+| Surface | What it is | Host | Project | Deployed from |
 | --- | --- | --- | --- | --- |
-| Web | `<WEB_STACK>` | `<HOST>` | `<PROJECT>` | `<BRANCH>` after required checks |
-| API | `<API_STACK>` | `<HOST>` | `<PROJECT>` | `<BRANCH>` after required checks |
-| Database | `<ENGINE> <MAJOR_VERSION>` | `<DB_HOST>` | `<DB_PROJECT>` | migrations only |
-| Mail / storage / other | `<SERVICE>` | `<PROVIDER>` | `<ACCOUNT_OWNER>` | n/a |
+| web | Next.js 16 (`apps/web`) | Vercel, Hobby plan (free, personal use) | created by the owner, root directory `apps/web` | `main` after the required checks |
+| Database | none (decision 0002) | — | — | — |
 
-Describe the origin layout in a few lines: one origin or sibling domains, where cookies are valid,
-what the browser may call. State which service is allowed to hold which kind of variable (for
-example: the web project never holds a database URL or a provider key).
+One origin. The web app reads the public results feed server-side; the browser calls only
+its own origin.
 
-## 2. Environment variables
-
-One table per surface. **Values are never written here.** Keep it in step with the validation
-schema, the example env file and the build configuration (`standards/api.md` section 4).
-
-### 2.1 `<SURFACE_NAME>`
+## 2. Environment variables — web
 
 | Variable | Public to the browser? | Where it is set | What breaks without it | Production rule |
 | --- | --- | --- | --- | --- |
-| `<VAR_NAME>` | no | `<HOST>` project settings, production scope | `<boot refuses / feature X off / sign-in fails>` | `<required / must not contain localhost / must be unset>` |
+| `NEXT_PUBLIC_SITE_URL` | yes (not secret) | Vercel project settings, production | canonical URLs and the sitemap point at localhost | the production origin, https |
+| `DRAW_FEED_URL` | no (not secret either) | only to change source | defaults to the community feed | unset, unless the source moves |
 
-Repeat 2.x for each surface (web, API, CI, local development). For CI, say whether each is a
-secret or a repository variable.
-
-Rules that always hold:
-
-- A variable exposed to the browser is public by definition; nothing secret has that prefix.
-- The runtime mode (`NODE_ENV` or equivalent) must match the deployment environment.
-- Rotating a secret: `<who rotates, where, what redeploys>`.
-- Never read an environment value back out of the host to look at it; compare names only.
+Both are validated at boot (`apps/web/src/env.ts`); `apps/web/.env.example` lists them.
+CI needs no secret. Repository variables for the smoke check: `SMOKE=on`, `WEB_URL`.
 
 ## 3. How production is reached
 
-- **Only a green pull request.** `<BRANCH>` is protected: required checks are `<CHECK_NAMES>`,
-  reviews `<COUNT>`, direct pushes `<disabled>`. Only the owner changes these settings.
-- Only `<BRANCH>` deploys. Previews: `<none / describe>`, and what cannot work on them
-  (origins, cookies).
-- Agents never deploy by hand and never write to production (`security-invariants.md` section 10).
-- Dependency updates: `<policy; which merge themselves, which wait for a person>`.
+- **Only a green pull request.** `main` protected; required checks `checks` and `end-to-end`;
+  direct pushes off. Only the owner changes these settings.
+- Vercel builds every push to `main`; previews for pull requests work as-is (no origin rules).
+- Agents never deploy by hand. Dependabot minors and patches merge themselves on green.
 
 ## 4. What each deploy does
 
-Write the real order of steps, for example:
-
 ```
-1. install, build, type-check, <preflight checks>
-2. apply pending migrations  (the direct database endpoint, not the pooler)
-3. publish the new version
+1. pnpm install, next build (environment validated, every language prerendered)
+2. publish
 ```
 
-- A failure at step 1 stops the deploy before it touches the database. Say what step 1 checks
-  that a local run cannot (module-system rules, environment validation).
-- **Migrations run against production during the deploy** with `<no staging / a staging at X>`.
-  They are reviewed as production changes (`standards/data.md`); the old version of the app keeps
-  serving against the new schema until the new one is up.
-- If two deploys can run back to back, say what stops the second from running its migration under
-  the wrong build.
+No migrations: nothing is stored server-side.
 
 ## 5. Post-deploy smoke check
 
-A script (`<PATH>`) asks what a person would, signs in to nothing, writes nothing and holds no
-secret:
-
-- both surfaces answer; the web reaches the API through its proxy;
-- every public page is there; sitemap and robots answer;
-- **the doors that must be shut are shut** (a stranger asking for private data, the admin area or
-  an unsigned webhook gets the denial, not the data).
-
-It runs after every production deploy and `<hourly / on a schedule>`. Failure handling:
-`<retries; opens a labelled issue; closes on the first good answer>`. Who watches: `<ALERT_ROUTE>`.
+`scripts/smoke.mjs`: health, every language's page (lang and h1), a bare visit redirects to a
+language, sitemap and robots. Runs after each production deploy and hourly
+(`.github/workflows/production.yml`) once the owner sets `SMOKE=on` and `WEB_URL`.
 
 ## 6. Rollback
 
-- **Rollback is the owner's act**, never a machine's and never an agent's: promote the previous
-  deployment from `<HOST>`'s dashboard.
-- A migration is **not** undone by a rollback. Before every merge the migration reviewer answers:
-  does the previous version survive the new schema? If not, it is said in the pull request.
-- Data accidents use the database host's point-in-time restore: window `<LENGTH>` (read it in the
-  console and write it here), procedure `<LINK_OR_STEPS>`. Last time the restore was rehearsed:
-  `<DATE or never>`.
-- Known gaps: `<list: no preview environment, no staging, no restore script, ...>`.
+The owner promotes the previous deployment in Vercel's dashboard. No data to restore.
 
 ## 7. Go-live checklist
 
-Tick each box with a date and who did it; do not delete a line that was skipped, say why.
-
-- [ ] Domain and TLS: `<DOMAIN>` points at the surfaces; origins, cookie domain and auth base URL updated.
-- [ ] Every variable in section 2 is set in production; the process boots with strict validation.
-- [ ] Migrations applied on an empty database and on a copy of realistic data.
-- [ ] Reference data loaded by the reviewed route (`standards/data.md` section 7).
-- [ ] Mail sends from the production sender; reset and confirmation links land on the right origin.
-- [ ] Admin account created; second factor on; no default or shared credentials remain.
-- [ ] Rate limits, secure cookies, docs endpoint off, no localhost origins.
-- [ ] Secret scanning, push protection and dependency alerts on; branch protection set.
-- [ ] Smoke check green after the first deploy; alert route confirmed by a forced failure.
-- [ ] Backup / restore window known and written in section 6; destination decision recorded.
-- [ ] Legal and privacy texts, processor list and data-protection decisions reviewed by the owner.
-- [ ] Monitoring and error reporting scrub bodies, cookies, headers and addresses.
-- [ ] `<PRODUCT_SPECIFIC_ITEM>`
+- [ ] Vercel project created, repository connected, root `apps/web`, Node 24.
+- [ ] `NEXT_PUBLIC_SITE_URL` set to the production origin; `production.pages` in
+      `workspace.config.json` set to it.
+- [ ] Branch protection on `main` with `checks` and `end-to-end`.
+- [ ] `SMOKE=on` and `WEB_URL` as repository variables; first smoke run green.
+- [ ] Legal notice and privacy note reviewed (`legal`): no personal data collected; the app
+      is not official.
+- [ ] Before 22 Dec 09:00: `/api/draw` answers with the 2026 season's status (project 001).

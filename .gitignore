@@ -72,12 +72,7 @@ graphify-out/
 backups/
 gate-*.log
 
-# Mobile and other ecosystems — /kickoff-workspace appends what its stacks need.
-.expo/
-.dart_tool/
-.gradle/
-*.keystore
-*.jks
-__pycache__/
-.venv/
-target/
+# Playwright (apps/web/e2e)
+test-results/
+playwright-report/
+blob-report/

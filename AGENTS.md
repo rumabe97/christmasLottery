@@ -4,9 +4,9 @@ How to work in this workspace. The closest `AGENTS.md` to the file you edit wins
 holds what is true everywhere. `docs/` says **what** the workspace exists to build — never
 mix the two.
 
-> This repository starts as the **workspace seed**: every rule, agent, skill, check and
-> workflow, and no application code. `/kickoff-workspace` asks what to build and with what,
-> scaffolds it, and rewrites the sections marked *(kickoff)* below.
+> **christmas-lottery**: a web app to check Spanish Christmas Lottery tickets live
+> (`docs/PRODUCT.md`). Kicked off from the workspace seed on 2026-12-21; the seed's later
+> improvements arrive with `pnpm seed:update`.
 
 ---
 
@@ -35,7 +35,12 @@ mix the two.
 | `pnpm deps:latest` · `deps:audit` | Every dependency to its latest stable version · no known vulnerability of any severity |
 | `pnpm speckit:update` | Refresh Spec Kit to its current version, keeping the constitution and the overrides |
 
-*(kickoff)* adds the surfaces' own commands here: database, migrations, end-to-end.
+| `pnpm test:e2e` | Playwright against a production build of `apps/web` (build it first) |
+| `pnpm check:contrast` · `check:static` · `check:budget` | Colour pairs in light and dark · every public page prerendered in every language · client JS under budget |
+| `pnpm check:unused` · `check:duplication` | knip · jscpd (budget 1 %, only goes down) |
+| `pnpm smoke` | Asks production what a person would (`WEB_URL`) |
+
+No database, no migrations: tickets live in the browser (`docs/decisions/0002-tickets-on-device.md`).
 
 ## Skills
 
@@ -51,19 +56,19 @@ mix the two.
 | `apple-web-design` | The design skill, in `design/apple-web-design/` (and usually installed globally). **Every change to what somebody sees is reviewed with it and its P0/P1 findings fixed in the same change** — [`design/README.md`](./design/README.md) |
 | `/release` | Gate → commit → pull request → CI → merge → wait until production serves the commit. **Owner-invoked only**: typing it is the go-ahead to merge. (Claude Code's built-in `/ship` stops at a reviewed pull request and never merges; use it when that is all that is wanted) |
 
-## Repo layout *(kickoff)*
+## Repo layout
 
 ```
-apps/            one directory per surface: web, api, mobile, docs…   (none yet)
-packages/        shared code: domain, database, ui…                    (none yet)
-configurations/  shared lint, format and compiler presets              (none yet)
-design/          the design system: tokens, themes, the review skill
-docs/            what the workspace exists to build, and how it is run
-specs/           one directory per project: spec, plan, tasks, log
-kits/            reference scripts per stack — removed by the kickoff
-scripts/         dev.mjs, the workspace and leak checks
-.claude/         agents, skills, hooks and guard rails
-.specify/        Spec Kit: constitution, templates, scripts
+apps/web/                    Next.js 16 — the checker, five languages, route handlers   (frontend)
+packages/lottery-engine/     pure TS: tickets, prize rules, money in cents              (backend)
+configurations/typescript/   the strict tsconfig every package extends
+configurations/eslint/       typescript-eslint strict type-checked + size/complexity limits
+design/                      the design system's source tokens and the review skill
+docs/                        what the workspace exists to build, and how it is run
+specs/                       one directory per project: spec, plan, tasks, log
+scripts/                     dev.mjs; workspace, English, leak, contrast, static-page, budget and smoke checks
+.claude/                     agents, skills, hooks and guard rails
+.specify/                    Spec Kit: constitution, templates, scripts
 ```
 
 `workspace.config.json` is the one description of the surfaces that scripts read
@@ -202,4 +207,6 @@ code, duplication, coverage) is enforced in the gate, and the rest is scored by
 - No dead code, no commented-out code, no speculative abstraction: three uses, then extract.
 - Errors carry a stable code for clients and nothing internal; logs carry no personal data.
 
-*(kickoff)* adds each surface's own conventions to that surface's `AGENTS.md`.
+Each surface's own conventions: [`apps/web/AGENTS.md`](./apps/web/AGENTS.md),
+[`packages/lottery-engine/AGENTS.md`](./packages/lottery-engine/AGENTS.md). Dependency chain:
+`apps/web` → `packages/lottery-engine` → `zod`; both extend `configurations/*`.

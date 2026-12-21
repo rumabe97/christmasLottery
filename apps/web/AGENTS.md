@@ -1,0 +1,82 @@
+# AGENTS.md — apps/web
+
+> **Purpose**: how to work in the web surface. **Audience**: `frontend` and anyone editing
+> here. **Committed**: yes. **Maintained by**: agents; the root `AGENTS.md` holds what is
+> true everywhere.
+
+Next.js 16 App Router, created with `create-next-app` (TypeScript, ESLint, `src/`, React
+Compiler, Cache Components). Owner: `frontend`; `apps/web/e2e/` and `playwright.config.ts`
+are `tests`'.
+
+## Commands (from the root, or `pnpm --filter @christmas-lottery/web <script>`)
+
+| Script | What |
+| --- | --- |
+| `dev` | `next dev` on :3000 (`pnpm dev` at the root starts it) |
+| `build` / `start` | production build / serve it on :3000 |
+| `lint` | ESLint: Next's core-web-vitals + typescript-eslint strict type-checked + size limits, 0 warnings |
+| `ts:check` | `next typegen` then `tsc` (route types: `PageProps<'/[lang]'>`, `LayoutProps`) |
+| `test` / `test:coverage` | Vitest on the pure modules (`src/i18n`, `src/lib`), 90 % thresholds |
+| `test:e2e` | Playwright against a production build (build first) — `e2e/README.md` |
+
+## Layout
+
+```
+src/app/[lang]/        the root layout and the pages, one per language (es en ca gl eu)
+src/app/api/           route handlers: health; the draw (project 001)
+src/app/pages.ts       INDEXABLE_PATHS — every public page, read by the sitemap and the static check
+src/app/sitemap.ts, robots.ts
+src/proxy.ts           sends a path without a language to the browser's preferred one
+src/i18n/              locales, dictionaries (product text: es is the shape, others must match), format
+src/lib/               device storage of tickets, money parsing
+src/components/        Ticket (the décimo), TicketForm, TicketBoard — one per directory, CSS module beside
+src/styles/            the seed's tokens (colors, variables, base) + app.css (brand, décimo tokens)
+src/env.ts             environment, validated at boot
+```
+
+## Rules as they apply here
+
+- **Pages**: every page lives under `[lang]` and is prerendered for each language
+  (`generateStaticParams`). Nothing on a public page reads a cookie, a header or the time —
+  `scripts/check-static-pages.mjs` fails the gate when one stops being static. A new public
+  page goes in `INDEXABLE_PATHS` the same day.
+- **Text**: every string a person reads is a dictionary key in all five languages; `es.ts`
+  defines the shape and a missing key fails `ts:check`. Server components call
+  `getDictionary(locale)`; a client component receives the slice it needs as a prop.
+- **Prizes and rules come from `@christmas-lottery/lottery-engine`**, never computed here.
+  Money is integer cents; `formatEuros` is the only place cents become text.
+- **Tickets never leave the device** (`docs/ARCHITECTURE.md` § Invariants): no route accepts one.
+- **Styling**: CSS Modules reading the semantic tokens only — no literal colour, size or
+  duration. New colour pairs go into `scripts/check-contrast.mjs` in the same change. No theme
+  switch: the scheme follows the device. Reduced motion is handled by `base.css`.
+- **Client boundary at the leaf**: `'use client'` only on components that hold state or touch
+  the browser (`TicketBoard`, `TicketForm`, `use-tickets`).
+- Every screen change: `apple-web-design` review, then `/local-probe` (servers:
+  `.claude/skills/local-probe/scripts/servers.sh`) at 320/390/1280, light and dark, all five languages.
+
+## Official documentation — fetch before writing code that touches these
+
+The installed version's docs are in `node_modules/next/dist/docs/` (read them first: this
+Next.js differs from training data). Online: https://nextjs.org/docs —
+internationalization (`app/guides/internationalization`), route handlers with Cache
+Components (`app/getting-started/route-handlers`), `use cache` / `cacheLife`, metadata,
+sitemap, proxy. React: https://react.dev (`useSyncExternalStore`, You Might Not Need an Effect).
+Playwright: https://playwright.dev/docs/intro. Vitest: https://vitest.dev/guide/.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
