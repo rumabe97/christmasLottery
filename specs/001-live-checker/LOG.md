@@ -177,3 +177,7 @@
     now size the totals and the décimo's breakdown so the digits stay together.
 - The lead measured every `dd` holding an amount, character by character, at 320 px with
   200 % text, in all five languages: no break inside a number, and no element past its card.
+- Quality's final score found one more (P2, introduced by the fix above): after clearing a hand
+  entry, the old win was announced again once the "cleared" notice expired. The live region's
+  logic now lives in `lib/announcements.ts` (`nextHeard`) with unit tests for the save, the
+  first load and the clear, and an e2e line checks the clear.
