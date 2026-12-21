@@ -1,18 +1,26 @@
 'use client';
 
-import type { DrawSnapshot } from '@christmas-lottery/lottery-engine';
-import { drawSnapshotSchema } from '@christmas-lottery/lottery-engine';
-import { useEffect, useState } from 'react';
+import type { DrawSnapshot, SlotId } from '@christmas-lottery/lottery-engine';
+import { drawSnapshotSchema, mergeManual } from '@christmas-lottery/lottery-engine';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { madridYear } from './draw-feed';
 import { nextPollDelay } from './poll-policy';
+import { useManualDraw } from './use-manual-draw';
 
-export interface DrawState {
+/** What the feed has said, as the last requests left it. */
+interface FeedState {
   /** The last good answer; kept when a later one fails. Undefined until the first arrives. */
   snapshot: DrawSnapshot | undefined;
   /** The last request failed (503, network, or an answer that is not a snapshot). */
   unavailable: boolean;
 }
 
-const INITIAL: DrawState = { snapshot: undefined, unavailable: false };
+export interface DrawState extends FeedState {
+  /** The prizes typed by hand that the feed's results then replaced, to say so. */
+  replaced: SlotId[];
+}
+
+const INITIAL: FeedState = { snapshot: undefined, unavailable: false };
 
 /** One request to the draw route: a validated snapshot, or undefined for any failure. */
 async function requestDraw(): Promise<DrawSnapshot | undefined> {
@@ -29,12 +37,12 @@ async function requestDraw(): Promise<DrawSnapshot | undefined> {
 }
 
 /**
- * The draw, kept fresh while it can change and someone is looking (research § 4): asked on
- * mount, again when the tab comes back into view, and on the schedule of poll-policy while it
- * stays visible. Never after the list is final. The request carries nothing about the tickets.
+ * The feed's draw, kept fresh while it can change and someone is looking (research § 4): asked
+ * on mount, again when the tab comes back into view, and on the schedule of poll-policy while
+ * it stays visible. Never after the list is final. The request carries nothing about the tickets.
  */
-export function useDraw(): DrawState {
-  const [state, setState] = useState<DrawState>(INITIAL);
+function useFeed(): FeedState {
+  const [state, setState] = useState<FeedState>(INITIAL);
 
   useEffect(() => {
     let latest = INITIAL;
@@ -75,4 +83,30 @@ export function useDraw(): DrawState {
   }, []);
 
   return state;
+}
+
+const noSubscription = (): (() => void) => () => undefined;
+
+/** The year of the draw, read in the browser only: the server has no clock a static page may read. */
+function useDrawYear(): number | undefined {
+  return useSyncExternalStore(
+    noSubscription,
+    () => madridYear(new Date()),
+    () => undefined
+  );
+}
+
+/**
+ * The draw a ticket is checked against: the feed's, with the prizes typed by hand where the
+ * feed lacks them (spec US3). The feed wins wherever it has spoken; with neither, nothing.
+ */
+export function useDraw(): DrawState {
+  const feed = useFeed();
+  const { manual } = useManualDraw();
+  const year = useDrawYear();
+
+  return useMemo(() => {
+    const merged = year === undefined ? null : mergeManual(feed.snapshot ?? null, manual, year);
+    return { snapshot: merged?.snapshot ?? feed.snapshot, unavailable: feed.unavailable, replaced: merged?.replaced ?? [] };
+  }, [feed, manual, year]);
 }

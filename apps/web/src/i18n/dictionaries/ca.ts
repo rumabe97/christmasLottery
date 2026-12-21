@@ -54,7 +54,28 @@ export const ca: Dictionary = {
     updated: 'Actualitzat a les {time}',
     provisional: 'Resultats provisionals, no oficials. Comprova’ls amb la llista oficial de Loterías y Apuestas del Estado.',
     unavailable: 'Ara mateix no podem llegir els resultats. Ho continuem intentant.',
-    won: 'El {number} ha guanyat {amount}'
+    won: 'El {number} ha guanyat {amount}',
+    enterByHand: 'Apunta els premis a mà'
+  },
+  manual: {
+    legend: 'Premis apuntats a mà',
+    intro:
+      'Si el sorteig va per davant dels nostres resultats, apunta aquí els premis que ja han sortit. Quan arribin els resultats, manen ells.',
+    hint: 'Cinc xifres a cada premi. Deixa buit el que encara no ha sortit.',
+    groups: { top: 'Premis principals', fourth: 'Quarts premis', fifth: 'Cinquens premis' },
+    labels: {
+      first: 'Primer premi',
+      second: 'Segon premi',
+      third: 'Tercer premi',
+      fourth: 'Quart premi {n}',
+      fifth: 'Cinquè premi {n}'
+    },
+    save: 'Desa',
+    clear: 'Esborra el que has apuntat',
+    enteredByHand: 'Apuntat a mà',
+    replaced: 'Els resultats han substituït el que vas apuntar a: {slots}.',
+    errorFormat: 'Escriu un número de cinc xifres, de 00000 a 99999, o deixa-ho buit.',
+    errorDuplicate: 'Aquest número ja és en un altre premi. Cada número surt una sola vegada.'
   },
   prize: {
     first: 'Primer premi',

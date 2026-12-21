@@ -14,6 +14,10 @@ interface DrawStatusProps {
   announcement: string;
   /** The band's one action, at its end: entering the prizes by hand (project 001, phase 3). */
   action?: ReactNode;
+  /** Said when the results shown include prizes typed by hand. */
+  byHand?: string | undefined;
+  /** Said when the official results replaced a prize that was typed by hand. */
+  replaced?: string | undefined;
 }
 
 function statusText(snapshot: DrawSnapshot, locale: Locale, text: Dictionary['draw']): string {
@@ -44,12 +48,22 @@ function Summary({ snapshot, locale, text }: { snapshot: DrawSnapshot | undefine
   );
 }
 
+/** What hand entry adds to the band: that some prizes were typed, and that the results then replaced some. */
+function Notes({ byHand, replaced }: { byHand: string | undefined; replaced: string | undefined }) {
+  return (
+    <>
+      {byHand ? <p className={styles.note}>{byHand}</p> : null}
+      {replaced ? <p className={styles.note}>{replaced}</p> : null}
+    </>
+  );
+}
+
 /**
  * Where the draw stands, at the top of the board: its status, when the results were last
  * updated, the reminder that they are not official whenever any is shown, and a note when the
  * feed cannot be read (the last good results stay on screen).
  */
-export function DrawStatus({ locale, draw, text, announcement, action }: DrawStatusProps) {
+export function DrawStatus({ locale, draw, text, announcement, action, byHand, replaced }: DrawStatusProps) {
   const { snapshot, unavailable } = draw;
   const showsResults = snapshot !== undefined && snapshot.status !== 'not_started';
   const waiting = snapshot === undefined && !unavailable;
@@ -59,6 +73,7 @@ export function DrawStatus({ locale, draw, text, announcement, action }: DrawSta
       {snapshot || waiting ? <Summary snapshot={snapshot} locale={locale} text={text} /> : null}
       {showsResults ? <p className={styles.provisional}>{text.provisional}</p> : null}
       {unavailable ? <p className={styles.unavailable}>{text.unavailable}</p> : null}
+      <Notes byHand={byHand} replaced={replaced} />
       {action}
       {/* Not role="status": the board's undo notice is the page's status; this only says what was won. */}
       <p className={styles.announcer} aria-live="polite">

@@ -4,7 +4,8 @@ import styles from './TicketForm.module.css';
 interface FormFieldProps extends Pick<InputHTMLAttributes<HTMLInputElement>, 'inputMode' | 'maxLength' | 'className' | 'pattern'> {
   id: string;
   label: string;
-  hint: string;
+  /** Left out where one hint serves a whole group of fields. */
+  hint?: string;
   /** Shown, and the field marked invalid, only when set. */
   error: string | undefined;
   value: string;
@@ -13,7 +14,9 @@ interface FormFieldProps extends Pick<InputHTMLAttributes<HTMLInputElement>, 'in
 
 /** A labelled text field with its hint and, after a failed submit, its error — both announced with it. */
 export function FormField({ id, label, hint, error, value, onValue, ...input }: FormFieldProps) {
-  const describedBy = error === undefined ? `${id}-hint` : `${id}-hint ${id}-error`;
+  const ids = [hint === undefined ? undefined : `${id}-hint`, error === undefined ? undefined : `${id}-error`].filter(
+    part => part !== undefined
+  );
 
   return (
     <div className={styles.field}>
@@ -24,14 +27,16 @@ export function FormField({ id, label, hint, error, value, onValue, ...input }: 
         autoComplete="off"
         value={value}
         aria-invalid={error !== undefined || undefined}
-        aria-describedby={describedBy}
+        aria-describedby={ids.length > 0 ? ids.join(' ') : undefined}
         onChange={event => {
           onValue(event.target.value);
         }}
       />
-      <p id={`${id}-hint`} className={styles.hint}>
-        {hint}
-      </p>
+      {hint === undefined ? null : (
+        <p id={`${id}-hint`} className={styles.hint}>
+          {hint}
+        </p>
+      )}
       {error === undefined ? null : (
         <p id={`${id}-error`} className={styles.error}>
           {error}

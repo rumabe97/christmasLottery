@@ -33,8 +33,9 @@
   text-wrap: pretty;
 }
 
-/* The feed is down: said in the page's ink, marked by the warning colour at its edge. */
-.unavailable {
+/* The feed is down, or hand entries are in play: said in the page's ink, marked by the warning colour at its edge. */
+.unavailable,
+.note {
   border-inline-start: var(--space-01) solid var(--color-warning);
   color: var(--foreground-01);
   font-weight: var(--font-weight-medium);

@@ -54,7 +54,28 @@ export const gl: Dictionary = {
     updated: 'Actualizado ás {time}',
     provisional: 'Resultados provisionais, non oficiais. Compróbaos coa lista oficial de Loterías y Apuestas del Estado.',
     unavailable: 'Agora mesmo non podemos ler os resultados. Seguimos a intentalo.',
-    won: 'O {number} gañou {amount}'
+    won: 'O {number} gañou {amount}',
+    enterByHand: 'Apuntar premios a man'
+  },
+  manual: {
+    legend: 'Premios apuntados a man',
+    intro:
+      'Se o sorteo vai por diante dos nosos resultados, apunta aquí os premios que xa saíron. Cando cheguen os resultados, mandan eles.',
+    hint: 'Cinco cifras en cada premio. Deixa baleiro o que aínda non saíu.',
+    groups: { top: 'Premios principais', fourth: 'Cuartos premios', fifth: 'Quintos premios' },
+    labels: {
+      first: 'Primeiro premio',
+      second: 'Segundo premio',
+      third: 'Terceiro premio',
+      fourth: 'Cuarto premio {n}',
+      fifth: 'Quinto premio {n}'
+    },
+    save: 'Gardar',
+    clear: 'Borrar o apuntado',
+    enteredByHand: 'Apuntado a man',
+    replaced: 'Os resultados substituíron o que apuntaches en: {slots}.',
+    errorFormat: 'Escribe un número de cinco cifras, de 00000 a 99999, ou déixao baleiro.',
+    errorDuplicate: 'Este número xa está noutro premio. Cada número sae unha soa vez.'
   },
   prize: {
     first: 'Primeiro premio',

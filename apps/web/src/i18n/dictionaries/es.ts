@@ -56,7 +56,28 @@ export const es = {
     updated: 'Actualizado a las {time}',
     provisional: 'Resultados provisionales, no oficiales. Compruébalos con la lista oficial de Loterías y Apuestas del Estado.',
     unavailable: 'Ahora mismo no podemos leer los resultados. Lo seguimos intentando.',
-    won: 'El {number} ha ganado {amount}'
+    won: 'El {number} ha ganado {amount}',
+    enterByHand: 'Apuntar premios a mano'
+  },
+  manual: {
+    legend: 'Premios apuntados a mano',
+    intro:
+      'Si el sorteo va por delante de nuestros resultados, apunta aquí los premios que ya han salido. En cuanto lleguen los resultados, mandan ellos.',
+    hint: 'Cinco cifras en cada premio. Deja vacío el que aún no ha salido.',
+    groups: { top: 'Premios principales', fourth: 'Cuartos premios', fifth: 'Quintos premios' },
+    labels: {
+      first: 'Primer premio',
+      second: 'Segundo premio',
+      third: 'Tercer premio',
+      fourth: 'Cuarto premio {n}',
+      fifth: 'Quinto premio {n}'
+    },
+    save: 'Guardar',
+    clear: 'Borrar lo apuntado',
+    enteredByHand: 'Apuntado a mano',
+    replaced: 'Los resultados han sustituido lo que apuntaste en: {slots}.',
+    errorFormat: 'Escribe un número de cinco cifras, de 00000 a 99999, o déjalo vacío.',
+    errorDuplicate: 'Este número ya está en otro premio. Cada número sale una sola vez.'
   },
   prize: {
     first: 'Primer premio',

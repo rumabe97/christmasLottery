@@ -54,7 +54,28 @@ export const eu: Dictionary = {
     updated: 'Eguneratuta: {time}',
     provisional: 'Behin-behineko emaitzak, ez ofizialak. Egiaztatu Loterías y Apuestas del Estadoren zerrenda ofizialarekin.',
     unavailable: 'Une honetan ezin ditugu emaitzak irakurri. Saiatzen jarraitzen dugu.',
-    won: '{number} zenbakiak {amount} irabazi ditu'
+    won: '{number} zenbakiak {amount} irabazi ditu',
+    enterByHand: 'Idatzi sariak eskuz'
+  },
+  manual: {
+    legend: 'Eskuz idatzitako sariak',
+    intro:
+      'Zozketa gure emaitzak baino aurrerago badoa, idatzi hemen jada atera diren sariak. Emaitzak iristen direnean, horiek nagusitzen dira.',
+    hint: 'Bost zifra sari bakoitzean. Utzi hutsik oraindik atera ez dena.',
+    groups: { top: 'Sari nagusiak', fourth: 'Laugarren sariak', fifth: 'Bosgarren sariak' },
+    labels: {
+      first: 'Lehen saria',
+      second: 'Bigarren saria',
+      third: 'Hirugarren saria',
+      fourth: 'Laugarren saria {n}',
+      fifth: 'Bosgarren saria {n}'
+    },
+    save: 'Gorde',
+    clear: 'Ezabatu idatzitakoa',
+    enteredByHand: 'Eskuz idatzia',
+    replaced: 'Emaitzek ordezkatu dute hemen idatzi zenuena: {slots}.',
+    errorFormat: 'Idatzi bost zifrako zenbaki bat, 00000 eta 99999 artekoa, edo utzi hutsik.',
+    errorDuplicate: 'Zenbaki hau beste sari batean dago jada. Zenbaki bakoitza behin ateratzen da.'
   },
   prize: {
     first: 'Lehen saria',

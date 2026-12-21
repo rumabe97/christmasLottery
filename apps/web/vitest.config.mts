@@ -15,6 +15,7 @@ export default defineConfig({
         'src/i18n/dictionaries.ts',
         'src/lib/use-tickets.ts',
         'src/lib/use-draw.ts',
+        'src/lib/use-manual-draw.ts',
         'src/lib/draw-source.ts'
       ],
       thresholds: { branches: 90, functions: 90, lines: 90, statements: 90 }

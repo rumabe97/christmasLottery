@@ -74,6 +74,15 @@
   list-style: none;
 }
 
+/* Marks a result that was typed by hand, in the page's ink, with the warning colour at its edge. */
+.byHand {
+  border-inline-start: var(--space-01) solid var(--color-warning);
+  color: var(--foreground-01);
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-medium);
+  padding-inline-start: var(--space-03);
+}
+
 .remove {
   background: transparent;
   border: 0;

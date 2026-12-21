@@ -12,13 +12,15 @@ interface BoardTicketProps {
   /** What the engine found for it; undefined until there is a draw. */
   result: TicketResult | undefined;
   status: DrawStatus | undefined;
+  /** Said under the prizes when the draw they come from was partly typed by hand. */
+  byHand: string | undefined;
   locale: Locale;
   text: Pick<Dictionary, 'board' | 'ticket' | 'prize'>;
   onRemove: () => void;
 }
 
 /** One stored ticket on the board: the décimo, what it has won, and its one action. */
-export function BoardTicket({ ticket, result, status, locale, text, onRemove }: BoardTicketProps) {
+export function BoardTicket({ ticket, result, status, byHand, locale, text, onRemove }: BoardTicketProps) {
   return (
     <Ticket
       digits={ticket.number}
@@ -27,7 +29,12 @@ export function BoardTicket({ ticket, result, status, locale, text, onRemove }: 
       labels={text.ticket}
       state={result?.state}
       outcome={
-        result && status ? <TicketOutcome result={result} status={status} locale={locale} text={text.ticket} prizes={text.prize} /> : null
+        result && status ? (
+          <>
+            <TicketOutcome result={result} status={status} locale={locale} text={text.ticket} prizes={text.prize} />
+            {byHand ? <p className={styles.byHand}>{byHand}</p> : null}
+          </>
+        ) : null
       }
       action={
         <button type="button" className={styles.remove} onClick={onRemove}>
