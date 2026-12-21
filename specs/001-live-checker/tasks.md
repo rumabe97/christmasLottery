@@ -12,7 +12,7 @@ for the draw. Phase 3 is the safety net, and Phase 4 is the go-live.
 
 ## Phase 1 — The prize engine and the feed parser (US1 core, FR-001/002/003/008/009)
 
-- [ ] in review — PR #1
+- [x] done — PR #1
 
 **Dispatch**: backend · opus @ medium · /execute-project 001 phase 1. Then domain-evaluator
 (sonnet) runs the replay, and quality-reviewer (opus @ high) scores it.
@@ -45,7 +45,7 @@ for the draw. Phase 3 is the safety net, and Phase 4 is the go-live.
 
 ## Phase 2 — Live results on every décimo (US1 display, US2, US4; FR-003–006, 010–012)
 
-- [ ] in review — PR #2
+- [x] done — PR #3 (PR #2 was merged into the phase 1 branch after #1 had landed; #3 carried it to `main`)
 
 **Dispatch**: /team — frontend · opus @ medium (route, hook, components, dictionaries) ∥
 tests · sonnet (stub and e2e, from the contract). Then accessibility (sonnet) and
@@ -87,7 +87,7 @@ against the 2025 stub.
 
 ## Phase 3 — Enter the top prizes by hand (US3; FR-007)
 
-- [ ] in review — PR #3
+- [x] done — PR #3
 
 **Dispatch**: frontend · sonnet @ medium (the contract and `mergeManual` are complete) ∥
 tests · sonnet. Then quality-reviewer (opus @ high). /execute-project 001 phase 3.
@@ -108,15 +108,15 @@ tests · sonnet. Then quality-reviewer (opus @ high). /execute-project 001 phase
 
 ## Phase 4 — Go live (SC-005)
 
-- [ ] pending
+- [ ] in review — PR #4 (the phone check before 09:00 is the owner's)
 
 **Dispatch**: lead only, haiku-level work (docs and checks) · /execute-project 001 phase 4.
 
-- [ ] T030 `docs/reference/deployment.md` and `workspace.config.json` `production.pages`:
+- [x] T030 `docs/reference/deployment.md` and `workspace.config.json` `production.pages`:
   the production URL the owner gives.
-- [ ] T031 `WEB_URL=<url> pnpm smoke`, plus `curl <url>/api/draw` → 200 with
+- [x] T031 `WEB_URL=<url> pnpm smoke`, plus `curl <url>/api/draw` → 200 with
   `status: "not_started"` and `year: 2026`.
-- [ ] T032 `docs/ROADMAP.md` and `docs/PRODUCT.md` updated; the project's LOG closed.
+- [x] T032 `docs/ROADMAP.md` and `docs/PRODUCT.md` updated; the project's LOG closed.
 
 **Gates**:
 - owner-gated: create the Vercel project, set `NEXT_PUBLIC_SITE_URL`, merge each phase.

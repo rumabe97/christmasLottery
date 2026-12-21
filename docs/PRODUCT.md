@@ -12,6 +12,8 @@ A person writes down the numbers they hold and what they played on each — a wh
 each number has won, broken down prize by prize, gross and net of tax. Each number is drawn
 as a décimo, the ticket people know.
 
+It runs at https://christmaslottery.vercel.app (since 2026-12-21, project 001).
+
 ## Who it is for, and the job it does for them
 
 One person (the owner, then anyone they share it with) holding several numbers — their own,

@@ -8,7 +8,7 @@
 
 | Surface | What it is | Host | Project | Deployed from |
 | --- | --- | --- | --- | --- |
-| web | Next.js 16 (`apps/web`) | Vercel, Hobby plan (free, personal use) | created by the owner, root directory `apps/web` | `main` after the required checks |
+| web | Next.js 16 (`apps/web`) | Vercel, Hobby plan (free, personal use) — https://christmaslottery.vercel.app | created by the owner, root directory `apps/web` | `main` after the required checks |
 | Database | none (decision 0002) | — | — | — |
 
 One origin. The web app reads the public results feed server-side; the browser calls only
@@ -52,11 +52,12 @@ The owner promotes the previous deployment in Vercel's dashboard. No data to res
 
 ## 7. Go-live checklist
 
-- [ ] Vercel project created, repository connected, root `apps/web`, Node 24.
-- [ ] `NEXT_PUBLIC_SITE_URL` set to the production origin; `production.pages` in
-      `workspace.config.json` set to it.
+- [x] Vercel project created, repository connected, root `apps/web`, Node 24 (2026-12-21).
+- [x] `NEXT_PUBLIC_SITE_URL` set to the production origin (the canonical and the sitemap say
+      https://christmaslottery.vercel.app); `production.pages` in `workspace.config.json` set to it.
 - [ ] Branch protection on `main` with `checks` and `end-to-end`.
 - [ ] `SMOKE=on` and `WEB_URL` as repository variables; first smoke run green.
 - [ ] Legal notice and privacy note reviewed (`legal`): no personal data collected; the app
       is not official.
-- [ ] Before 22 Dec 09:00: `/api/draw` answers with the 2026 season's status (project 001).
+- [x] Before 22 Dec 09:00: `/api/draw` answers with the 2026 season's status (project 001):
+      200, `year: 2026`, `status: "not_started"` on 2026-12-21.
