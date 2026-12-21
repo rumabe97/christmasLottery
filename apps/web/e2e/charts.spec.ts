@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { JUST_BEFORE_THE_DRAW, feedIs, holding, untilShown } from './support';
+import { JUST_BEFORE_THE_DRAW, POLL_MS, feedIs, holding, untilShown } from './support';
 import type { Held, StubState } from './support';
 
 // The four charts (project 002, US3). The recorded draw gives 79432 the first prize, 00002 the
@@ -207,6 +207,32 @@ test.describe('the charts: the morning history', () => {
     await page.reload();
     expect((await storedHistory(page))?.points).toEqual(stored?.points);
     await expect(tableOf(chart(page, 'history')).locator('tbody tr')).toHaveCount(2);
+  });
+
+  test('removing and restoring a ticket records no point: only a change of the draw does', async ({ page }) => {
+    await feedIs(page, 'not-started');
+    await holding(page, [
+      { number: '79432', wagerCents: 2000 },
+      { number: '11111', wagerCents: 2000 }
+    ]);
+    await page.clock.install({ time: JUST_BEFORE_THE_DRAW });
+    await page.goto('/es');
+    await feedIs(page, 'partial');
+    await untilShown(page, () => expect(section(page)).toHaveAttribute('data-charts', 'known', { timeout: 500 }));
+    await expect.poll(async () => (await storedHistory(page))?.points.length ?? 0).toBe(1);
+    const recorded = (await storedHistory(page))?.points;
+
+    await page.getByRole('button', { name: 'Quitar el número 79432' }).click();
+    await page.getByRole('button', { name: 'Deshacer' }).click();
+    await expect(page.locator('button[data-ticket="79432"]')).toBeVisible();
+    await page.getByRole('button', { name: 'Quitar el número 79432' }).click();
+    await expect(page.locator('button[data-ticket="79432"]')).toHaveCount(0);
+
+    // Let the page's effects and a poll run before looking: a point written late is still a point.
+    await page.clock.runFor(POLL_MS);
+    await expect(page.locator('[data-status]')).toHaveAttribute('data-status', 'in_progress');
+    expect((await storedHistory(page))?.points).toEqual(recorded);
+    await expect(tableOf(chart(page, 'history'))).toHaveCount(0);
   });
 
   test("another year's stored history is replaced, not extended", async ({ page }) => {
