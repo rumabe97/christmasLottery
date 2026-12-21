@@ -1,0 +1,68 @@
+/* The product's own layer over the seed's tokens (design/README.md § Branding): the brand
+   remapped to the draw's red, the décimo's paper and foil, the fonts, and the shell's few
+   global rules. Imported after colors, variables and base. No theme switch: the scheme
+   follows the device (light-dark() in the palette). */
+
+:root {
+  --main-font: var(--font-geist-sans);
+  --mono-font: var(--font-geist-mono);
+
+  /* Brand: the draw's red. Step 09 of red cannot carry a white label at 4.5:1 in either
+     scheme, so the fill is the deeper step in each (the same move as --color-error-fill). */
+  --color-brand-01: var(--color-red-01);
+  --color-brand-02: var(--color-red-02);
+  --color-brand-03: var(--color-red-03);
+  --color-brand-04: var(--color-red-04);
+  --color-brand-05: var(--color-red-05);
+  --color-brand-06: var(--color-red-06);
+  --color-brand-07: var(--color-red-07);
+  --color-brand-08: var(--color-red-08);
+  --color-brand-09: var(--color-red-09);
+  --color-brand-10: var(--color-red-10);
+  --color-brand-11: var(--color-red-11);
+  --color-brand-12: var(--color-red-12);
+  --color-brand-fill: light-dark(var(--color-red-11), var(--color-red-08));
+  --color-brand-fill-hover: light-dark(var(--color-red-12), var(--color-red-07));
+  --color-brand-fill-end: var(--color-brand-fill);
+
+  /* The décimo: warm paper, a gold band, ink the colour of the paper's own darkest step. */
+  --ticket-paper: var(--color-amber-02);
+  --ticket-paper-sunken: var(--color-amber-03);
+  --ticket-edge: var(--color-amber-07);
+  --ticket-ink: var(--color-amber-12);
+  --ticket-ink-soft: var(--color-amber-11);
+  --ticket-foil: linear-gradient(135deg, var(--color-amber-09), var(--color-amber-10));
+  --ticket-foil-solid: var(--color-amber-09);
+  /* The foil stays bright gold in both schemes, so its words stay dark in both: the palette's
+     step 12 turns pale in dark mode, its step 01 is the dark end there. */
+  --ticket-on-foil: light-dark(var(--color-amber-12), var(--color-amber-01));
+}
+
+/* Layout rhythm, from the seed's app layer (design/tokens/app-variables.example.css): three
+   gaps and nothing else, side gutters that do not grow with 200 % text on a phone. */
+:root {
+  --gap-heading: var(--space-03);
+  --gap-block: var(--space-06);
+  --gap-region: var(--space-09);
+  --gutter-page: min(var(--space-05), 6.25vw);
+  --gutter-card: min(var(--space-06), 7.5vw);
+  --card-padding: var(--space-05) var(--gutter-card);
+  --content-max: 68rem;
+  --prose-max: 34rem;
+}
+
+.skip-link {
+  background: var(--background-01);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-m);
+  inset-block-start: var(--space-03);
+  inset-inline-start: var(--space-03);
+  padding: var(--space-03) var(--space-05);
+  position: fixed;
+  transform: translateY(calc(-100% - var(--space-06)));
+  z-index: var(--z-toast);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}

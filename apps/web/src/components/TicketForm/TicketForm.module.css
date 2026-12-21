@@ -1,0 +1,92 @@
+.form {
+  align-items: start;
+  background: var(--background-02);
+  border: 1px solid var(--border-01);
+  border-radius: var(--radius-sheet);
+  display: grid;
+  gap: var(--gap-block);
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--card-padding);
+}
+
+@media (width >= 48rem) {
+  .form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.fields {
+  border: 0;
+  display: grid;
+  gap: var(--space-05);
+  min-inline-size: 0;
+}
+
+.legend {
+  font-size: var(--font-size-06);
+  font-weight: var(--font-weight-semibold);
+  margin-block-end: var(--space-03);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-02);
+}
+
+.field label {
+  font-weight: var(--font-weight-medium);
+}
+
+.field input {
+  background: var(--background-01);
+  border: var(--border-width-interactive) solid var(--border-interactive);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-05);
+  inline-size: 100%;
+  max-inline-size: 16rem;
+  /* Never under a finger's target (--target-min), whatever the control scale says. */
+  min-block-size: max(var(--height-l), var(--target-min));
+  padding-inline: var(--space-04);
+}
+
+.field input[aria-invalid] {
+  border-color: var(--color-error);
+}
+
+.field .number {
+  font-family: var(--mono-font), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+}
+
+.hint {
+  font-size: var(--font-size-03);
+}
+
+.error {
+  color: var(--color-error-text);
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-medium);
+}
+
+.submit {
+  background: var(--gradient-brand-fill);
+  border: 0;
+  border-radius: var(--radius-button);
+  color: var(--color-on-brand-fill);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  justify-self: start;
+  /* Never under a finger's target (--target-min), whatever the control scale says. */
+  min-block-size: max(var(--height-l), var(--target-min));
+  padding-inline: var(--space-06);
+  transition: background var(--duration-fast) var(--ease-default);
+}
+
+.submit:hover {
+  background: var(--color-brand-fill-hover);
+}
+
+.preview {
+  min-inline-size: 0;
+}

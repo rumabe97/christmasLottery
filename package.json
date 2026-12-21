@@ -1,11 +1,17 @@
 {
-  "name": "workspace-seed",
+  "name": "christmas-lottery",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "turbo run build",
+    "check:budget": "node scripts/check-bundle-budget.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:duplication": "jscpd",
     "check:english": "node scripts/check-english.mjs",
     "check:leaks": "sh scripts/check-leaks.sh",
+    "check:static": "node scripts/check-static-pages.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:unused": "knip",
     "check:workspace": "node scripts/check-workspace.mjs",
     "deps:audit": "pnpm audit --audit-level low",
     "deps:latest": "pnpm up --latest --recursive && pnpm dedupe",
@@ -17,10 +23,12 @@
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "seed:update": "node scripts/seed-update.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "speckit:update": "sh scripts/speckit-update.sh",
     "start": "node scripts/dev.mjs",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
+    "test:e2e": "pnpm --filter @christmas-lottery/web test:e2e",
     "ts:check": "turbo run ts:check"
   },
   "engines": {
@@ -28,6 +36,8 @@
   },
   "packageManager": "pnpm@12.30.1",
   "devDependencies": {
+    "jscpd": "^5.4.4",
+    "knip": "^6.57.0",
     "prettier": "^3.10.3",
     "turbo": "^2.11.17"
   }

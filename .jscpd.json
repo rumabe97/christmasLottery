@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/jscpd",
+  "path": ["apps", "packages", "configurations", "scripts"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/coverage/**",
+    "**/i18n/dictionaries/**",
+    "**/styles/colors.css",
+    "**/styles/variables.css",
+    "**/styles/base.css"
+  ],
+  "format": ["typescript", "tsx", "javascript", "css"],
+  "minTokens": 50,
+  "threshold": 1,
+  "reporters": ["console"],
+  "gitignore": true
+}

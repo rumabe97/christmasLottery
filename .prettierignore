@@ -6,10 +6,13 @@ design/apple-web-design/
 .claude/agents/*-high.md
 **/dist/
 **/.next/
+# Written by next build / next typegen, gitignored.
+**/next-env.d.ts
+**/test-results/
+**/playwright-report/
 **/build/
 coverage/
 # Prose and agent definitions are written by hand and by generators; a formatter that
 # re-aligns a table or re-quotes a rule's frontmatter changes what a hook reads.
 **/*.md
-kits/
 design/

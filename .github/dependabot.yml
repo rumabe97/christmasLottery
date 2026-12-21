@@ -9,8 +9,7 @@
 # Minor and patch updates come as ONE pull request per ecosystem, because thirty of them a
 # week is how these get ignored. A major version comes on its own, to be read.
 #
-# /kickoff-workspace adds one entry per ecosystem the workspace has (gradle, maven, pip, uv,
-# pub, nuget, gomod, swift, docker…) and the families that are released in lockstep.
+# This workspace is npm only, plus the workflows' actions.
 version: 2
 
 updates:
@@ -26,11 +25,15 @@ updates:
     # catch-all. They exist for majors only: packages released in lockstep break when one
     # moves alone — a test runner arriving without its coverage plugin is refused by the
     # runner itself, and a green update sits red for a day looking like a broken major.
-    # kickoff: the framework's family goes here, e.g.
-    #   framework:
-    #     patterns: ['<framework>', '@<framework>/*']
-    #     update-types: [major]
     groups:
+      framework:
+        patterns:
+          ['next', '@next/*', 'eslint-config-next', 'react', 'react-dom', '@types/react', '@types/react-dom', 'babel-plugin-react-compiler']
+        update-types: [major]
+      # TypeScript is held at 6.0 until this family accepts 7 (docs/decisions/0005).
+      lint:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', '@typescript-eslint/*', 'typescript']
+        update-types: [major]
       test-runner:
         patterns: ['vitest', '@vitest/*', 'jest', '@jest/*', 'ts-jest', '@types/jest', '@playwright/*', 'playwright*']
         update-types: [major]

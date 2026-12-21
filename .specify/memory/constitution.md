@@ -91,7 +91,14 @@ check in the gate refuses what is not. Only what users read is in their language
 
 <!-- /kickoff-workspace writes these: what this product must never do, in its own domain. -->
 
-None yet — this workspace has not been kicked off.
+1. **Every prize shown is computed by `packages/lottery-engine` from the official list** — never
+   by a screen, never estimated. An amount the engine cannot compute is shown as unknown.
+2. **A person's tickets never leave their device.** No route accepts a ticket; the server only
+   reads public results.
+3. **Money is integer cents**; a share of a décimo is an exact fraction, rounded once, where shown.
+4. **The app never presents itself as official**: results are labelled provisional until the
+   official list is final.
+5. **External results are validated at the edge**; an answer that fails the schema is no answer.
 
 ## Development Workflow
 

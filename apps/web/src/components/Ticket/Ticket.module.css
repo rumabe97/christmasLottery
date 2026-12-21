@@ -1,0 +1,108 @@
+.ticket {
+  /* The perforated edge a décimo is torn along: a column of half-circles cut from the inline
+     start. A mask only reads alpha, so its colour words are not colours on screen. */
+  --perforation: 0.375rem;
+
+  background: var(--ticket-paper);
+  border: 1px solid var(--ticket-edge);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-s);
+  color: var(--ticket-ink);
+  container-type: inline-size;
+  display: grid;
+  mask: radial-gradient(circle at 0 50%, transparent var(--perforation), black calc(var(--perforation) + 0.5px)) 0 0 / 100%
+    calc(var(--perforation) * 3);
+  min-inline-size: 0;
+  overflow: clip;
+  animation: rise var(--duration-enter) var(--ease-default) both;
+}
+
+.band {
+  align-items: baseline;
+  background: var(--ticket-foil);
+  color: var(--ticket-on-foil);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-size-02);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-01) var(--space-03);
+  justify-content: space-between;
+  letter-spacing: 0.02em;
+  padding: var(--space-03) var(--space-05);
+}
+
+.date {
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-03);
+  padding: var(--space-05);
+}
+
+.numberLabel {
+  color: var(--ticket-ink-soft);
+  font-size: var(--font-size-02);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+.number {
+  /* A <p>: the reset paints paragraphs in the secondary text colour; the digits are the ink. */
+  color: var(--ticket-ink);
+  display: grid;
+  gap: var(--space-02);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-inline-size: 22rem;
+}
+
+.digit {
+  aspect-ratio: 3 / 4;
+  background: var(--ticket-paper-sunken);
+  border: 1px solid var(--ticket-edge);
+  border-radius: var(--radius-02);
+  display: grid;
+  font-family: var(--mono-font), ui-monospace, monospace;
+  font-size: clamp(var(--font-size-06), 9cqi, var(--font-size-09));
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  place-items: center;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.digit[data-empty] {
+  background: transparent;
+  border-style: dashed;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-02) var(--space-06);
+}
+
+.facts dt {
+  color: var(--ticket-ink-soft);
+  font-size: var(--font-size-02);
+}
+
+.facts dd {
+  font-size: var(--font-size-04);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.foot {
+  border-block-start: 1px dashed var(--ticket-edge);
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-02) var(--space-04);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-03));
+  }
+}

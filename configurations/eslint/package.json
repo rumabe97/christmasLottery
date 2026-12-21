@@ -1,0 +1,13 @@
+{
+  "name": "@christmas-lottery/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "peerDependencies": {
+    "eslint": ">=9",
+    "typescript-eslint": ">=8"
+  }
+}

@@ -1,18 +1,14 @@
 {
   "backend": {
-    "owns": [],
+    "owns": ["packages/"],
     "except": []
   },
   "frontend": {
-    "owns": [],
-    "except": []
-  },
-  "mobile": {
-    "owns": [],
-    "except": []
+    "owns": ["apps/web/"],
+    "except": ["apps/web/e2e/", "apps/web/playwright.config.ts"]
   },
   "tests": {
-    "owns": [],
+    "owns": ["apps/web/e2e/", "apps/web/playwright.config.ts"],
     "except": []
   },
   "seo": {
@@ -27,10 +23,6 @@
     "owns": [],
     "except": []
   },
-  "migration-reviewer": {
-    "owns": [],
-    "except": []
-  },
   "domain-evaluator": {
     "owns": [],
     "except": []
@@ -41,10 +33,6 @@
   },
   "architect": {
     "owns": ["docs/reference/architecture/"],
-    "except": []
-  },
-  "marketing": {
-    "owns": ["docs/reference/marketing/"],
     "except": []
   },
   "quality-reviewer": {

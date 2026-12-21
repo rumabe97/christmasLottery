@@ -1,0 +1,4 @@
+{
+  "extends": "@christmas-lottery/typescript-config/base.json",
+  "include": ["src", "*.ts", "*.js"]
+}
