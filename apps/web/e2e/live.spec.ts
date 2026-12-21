@@ -98,7 +98,7 @@ test.describe('the live draw', () => {
 
     const near = page.locator('article', { hasText: '79433' });
     await expect(near).toHaveAttribute('data-state', 'won');
-    // A quarter of a décimo: 500,00 € of the approximation (2.000 € a décimo) plus 25,00 € of the centena.
+    // A quarter of a `décimo`: 500,00 € of the approximation (2.000 € a `décimo`) plus 25,00 € of the centena.
     await expect(near).toContainText('Aproximación al primer premio');
     await expect(near).toContainText('Te corresponde');
     await expect(near).toContainText('525,00 €');

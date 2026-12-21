@@ -17,7 +17,9 @@ const INITIAL: DrawState = { snapshot: undefined, unavailable: false };
 /** One request to the draw route: a validated snapshot, or undefined for any failure. */
 async function requestDraw(): Promise<DrawSnapshot | undefined> {
   try {
-    const response = await fetch('/api/draw', { headers: { accept: 'application/json' } });
+    // no-store: the browser must not answer a poll from its own cache (stale-while-revalidate would
+    // show the previous snapshot); the CDN still serves one cached answer to every visitor.
+    const response = await fetch('/api/draw', { cache: 'no-store', headers: { accept: 'application/json' } });
     if (!response.ok) return undefined;
     const parsed = drawSnapshotSchema.safeParse(await response.json());
     return parsed.success ? parsed.data : undefined;
