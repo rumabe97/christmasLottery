@@ -11,13 +11,13 @@ during the draw on 22 December (owner, 2026-12-21).
 
 ## Phase 1 — Balance, language and theme (US1, US2; FR-001–005)
 
-- [ ] pending
+- [ ] in progress
 
 **Dispatch**: team — backend · sonnet (engine `balance`, complete contract) ∥ frontend · opus @
 medium (header, menus, theme system) → tests · sonnet (e2e) → accessibility · sonnet (probe) →
 quality-reviewer · opus @ high.
 
-- [ ] T001 [US1] `packages/lottery-engine/src/balance.ts` + tests: `balance()` per
+- [x] T001 [US1] `packages/lottery-engine/src/balance.ts` + tests: `balance()` per
   data-model; the first prize on a 20 € décimo gives 400,000 € before tax and 328,000 € after,
   with balances of 399,980 € and 327,980 €.
 - [ ] T002 [US1] `components/Balance/`: the band. It shows played, won before and after tax,
