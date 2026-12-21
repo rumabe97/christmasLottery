@@ -16,3 +16,4 @@
 - 2026-12-21 — (lead) No theme switch: the scheme follows the device (light-dark tokens); brand remapped to the draw's red, the décimo in amber.
 - 2026-12-21 — (lead) @types/node pinned to 24, the Node line the host runs and the engines floor.
 - 2026-12-21 — 0006: prizes derived by the engine, pedrea taken from the feed, totals as a cross-check (project 001 planning).
+- 2026-12-21 — 0007: the theme is a choice kept on the device, applied before the first paint; replaces "No theme switch" (project 002 planning).

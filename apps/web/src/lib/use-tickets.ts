@@ -2,10 +2,11 @@
 
 import type { NewTicket, Ticket } from '@christmas-lottery/lottery-engine';
 import { useSyncExternalStore } from 'react';
+import { storageSubscription } from './storage-subscription';
 import { STORAGE_KEY, parseTickets, serializeTickets } from './ticket-storage';
 
 const EMPTY: readonly Ticket[] = [];
-const listeners = new Set<() => void>();
+const store = storageSubscription(STORAGE_KEY);
 let cache: { raw: string | null; tickets: readonly Ticket[] } = { raw: null, tickets: EMPTY };
 
 // The same parsed list is returned while the stored string is unchanged: React compares
@@ -16,22 +17,9 @@ function snapshot(): readonly Ticket[] {
   return cache.tickets;
 }
 
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  // Another tab changing the list is a change here too.
-  const onStorage = (event: StorageEvent): void => {
-    if (event.key === STORAGE_KEY) listener();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener('storage', onStorage);
-  };
-}
-
 function save(tickets: readonly Ticket[]): void {
   window.localStorage.setItem(STORAGE_KEY, serializeTickets(tickets));
-  for (const listener of listeners) listener();
+  store.notify();
 }
 
 /** The tickets kept on this device; empty on the server and in the first paint. */
@@ -42,7 +30,7 @@ export function useTickets(): {
   /** Puts a removed ticket back where it was. */
   restore: (ticket: Ticket, index: number) => void;
 } {
-  const tickets = useSyncExternalStore(subscribe, snapshot, () => EMPTY);
+  const tickets = useSyncExternalStore(store.subscribe, snapshot, () => EMPTY);
 
   return {
     tickets,

@@ -29,10 +29,13 @@ src/app/sitemap.ts, robots.ts
 src/proxy.ts           sends a path without a language to the browser's preferred one
 src/i18n/              locales, dictionaries (product text: es is the shape, others must match), format
 src/lib/               device storage of tickets and of prizes typed by hand (manual-draw-storage, use-manual-draw,
-                       manual-entry), money parsing, the draw feed (server-only) and its polling
-src/components/        Ticket (the décimo), TicketForm, TicketBoard (with BoardStatus), DrawStatus, ManualDraw
-                       — one per directory, CSS module beside
-src/styles/            the seed's tokens (colors, variables, base) + app.css (brand, décimo tokens)
+                       manual-entry) and its shared listeners (storage-subscription), the theme choice (theme: the
+                       inline script and the attributes; use-theme), money parsing, the draw feed (server-only) and its polling
+src/components/        Ticket (the décimo), TicketForm, TicketBoard (with BoardStatus), DrawStatus, ManualDraw,
+                       Balance (played against won, before and after tax), Header (LanguageMenu, ThemeMenu, the
+                       popover they share) — one per directory, CSS module beside
+src/styles/            the seed's tokens (colors, variables, base) + app.css (brand, décimo tokens) + themes.css
+                       (Christmas, light and dark)
 src/env.ts             environment, validated at boot
 ```
 
@@ -49,10 +52,15 @@ src/env.ts             environment, validated at boot
   Money is integer cents; `formatEuros` is the only place cents become text.
 - **Tickets never leave the device** (`docs/ARCHITECTURE.md` § Invariants): no route accepts one.
 - **Styling**: CSS Modules reading the semantic tokens only — no literal colour, size or
-  duration. New colour pairs go into `scripts/check-contrast.mjs` in the same change. No theme
-  switch: the scheme follows the device. Reduced motion is handled by `base.css`.
+  duration. New colour pairs go into `scripts/check-contrast.mjs` in the same change.
+- **Themes** (decision 0007): automatic, light, dark or Christmas, kept on the device under
+  `christmas-lottery:theme:v1`. The inline script in the root layout sets `data-scheme` (the CSS
+  `color-scheme`, which every `light-dark()` follows) and `data-theme` on `<html>` before the
+  first paint; `lib/theme.ts` holds the rules both it and `use-theme` read. A new colour token is
+  defined in `themes.css` too, or the contrast check fails. Reduced motion is handled by `base.css`.
 - **Client boundary at the leaf**: `'use client'` only on components that hold state or touch
-  the browser (`TicketBoard`, `TicketForm`, `ManualDraw`, `use-tickets`, `use-draw`, `use-manual-draw`).
+  the browser (`TicketBoard`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id), `use-tickets`, `use-draw`,
+  `use-manual-draw`, `use-theme`).
 - Every screen change: `apple-web-design` review, then `/local-probe` (servers:
   `.claude/skills/local-probe/scripts/servers.sh`) at 320/390/1280, light and dark, all five languages.
 

@@ -14,6 +14,8 @@ export type { PrizeLine } from './check';
 export { checkTicket } from './result';
 export type { TicketResult, TicketState } from './result';
 export { totals } from './totals';
+export { balance } from './balance';
+export type { Balance } from './balance';
 export type { Totals } from './totals';
 export { netShare } from './tax';
 export { ZERO_CENTS, addCents, roundCents } from './money';

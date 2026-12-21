@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, isLocale, negotiateLocale } from './locales';
+import { DEFAULT_LOCALE, LOCALES, isLocale, nativeName, negotiateLocale } from './locales';
 
 describe('negotiateLocale', () => {
   it('falls back to the default without a header or without a supported language', () => {
@@ -15,6 +15,12 @@ describe('negotiateLocale', () => {
   it('keeps the header order between equal weights and skips q=0', () => {
     expect(negotiateLocale('gl, en')).toBe('gl');
     expect(negotiateLocale('en;q=0, es')).toBe('es');
+  });
+});
+
+describe('nativeName', () => {
+  it('names every language in itself, capitalised as a menu item', () => {
+    expect(LOCALES.map(nativeName)).toEqual(['Español', 'English', 'Català', 'Galego', 'Euskara']);
   });
 });
 

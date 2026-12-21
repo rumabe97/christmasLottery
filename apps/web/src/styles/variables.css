@@ -299,31 +299,26 @@
   --color-on-error-fill: var(--color-white);
 }
 
-/*
-  Glass, overlay, and shadows require explicit per-mode values
-  since they cannot be derived from the gray scale alone.
-*/
+/* Glass, overlay and shadows cannot be derived from the gray scale alone, so each holds its
+   light and its dark value. They are light-dark() rather than a prefers-color-scheme block so
+   that a scheme the person chose (data-scheme, below) moves them too, not only the device's. */
+:root {
+  --color-glass: light-dark(hsla(0, 0%, 100%, 0.85), hsla(0, 0%, 11%, 0.85));
+  --color-overlay: light-dark(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --color-glass: hsla(0, 0%, 100%, 0.85);
-    --color-overlay: rgba(0, 0, 0, 0.4);
-
-    --shadow-s: 0 1px 2px var(--color-gray-07-alpha);
-    --shadow-m: 0 4px 16px var(--color-gray-08-alpha);
-    --shadow-l: 0 8px 32px var(--color-gray-09-alpha);
-  }
+  --shadow-s: 0 1px 2px light-dark(var(--color-gray-07-alpha), rgba(0, 0, 0, 0.3));
+  --shadow-m: 0 4px 16px light-dark(var(--color-gray-08-alpha), rgba(0, 0, 0, 0.4));
+  --shadow-l: 0 8px 32px light-dark(var(--color-gray-09-alpha), rgba(0, 0, 0, 0.5));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-glass: hsla(0, 0%, 11%, 0.85);
-    --color-overlay: rgba(0, 0, 0, 0.6);
+/* The scheme a person chose in the theme menu (decision 0007), set on <html> before the first
+   paint. Every light-dark() follows color-scheme; without the attribute the device decides. */
+:root[data-scheme='light'] {
+  color-scheme: light;
+}
 
-    --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-m: 0 4px 16px rgba(0, 0, 0, 0.4);
-    --shadow-l: 0 8px 32px rgba(0, 0, 0, 0.5);
-  }
+:root[data-scheme='dark'] {
+  color-scheme: dark;
 }
 
 /* The springs, drawn as springs where the browser can (`linear()`: Chrome 113,

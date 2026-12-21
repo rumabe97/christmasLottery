@@ -1,0 +1,205 @@
+/* The header's two menus: a quiet button each, and a floating panel under it. */
+
+.trigger {
+  align-items: center;
+  background: transparent;
+  border: var(--border-width-interactive) solid var(--border-interactive);
+  border-radius: var(--radius-full);
+  color: var(--foreground-01);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-medium);
+  gap: var(--space-02);
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-04) var(--space-03);
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default);
+}
+
+.trigger:hover {
+  background: var(--color-hover);
+  border-color: var(--border-interactive);
+}
+
+.trigger:active {
+  background: var(--color-highlighted);
+}
+
+.icon,
+.chevron,
+.check {
+  block-size: 1.25em;
+  fill: none;
+  flex: none;
+  inline-size: 1.25em;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.iconFill {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.chevron {
+  block-size: 1em;
+  color: var(--foreground-02);
+  inline-size: 1em;
+  transition: transform var(--motion-answer);
+}
+
+/* The button says its panel is open: the chevron turns. */
+.trigger:has(+ .panel:popover-open) .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  background: var(--background-01);
+  border: 1px solid var(--border-01);
+  border-radius: var(--radius-card);
+  color: var(--foreground-01);
+  padding: var(--space-02);
+}
+
+/* Where popovers exist the panel floats: without anchor positioning it opens at the top of the
+   screen, on the side the menus sit, never wider or taller than the screen. A browser without
+   popovers shows the list in the page instead, where a fixed panel would cover it for good. */
+@supports selector(:popover-open) {
+  .panel {
+    box-shadow: var(--shadow-l);
+    inset: auto;
+    inset-block-start: var(--space-03);
+    inset-inline-end: var(--gutter-page);
+    margin: 0;
+    max-block-size: calc(100dvh - 2 * var(--space-03));
+    max-inline-size: calc(100vw - 2 * var(--gutter-page));
+    min-inline-size: min(12rem, calc(100vw - 2 * var(--gutter-page)));
+    overflow: auto;
+    position: fixed;
+  }
+}
+
+.panel:popover-open {
+  animation: menu-in var(--motion-enter-short);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-02)));
+  }
+}
+
+@supports (anchor-name: --a) and selector(:popover-open) {
+  .trigger[data-anchor='language'] {
+    anchor-name: --language-menu;
+  }
+
+  .trigger[data-anchor='theme'] {
+    anchor-name: --theme-menu;
+  }
+
+  .panel[data-anchor='language'] {
+    position-anchor: --language-menu;
+  }
+
+  .panel[data-anchor='theme'] {
+    position-anchor: --theme-menu;
+  }
+
+  .panel {
+    inset-block-start: auto;
+    inset-inline-end: auto;
+    margin-block-start: var(--space-02);
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline;
+  }
+}
+
+.options,
+.choices {
+  border: 0;
+  display: grid;
+  gap: var(--space-01);
+  list-style: none;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.option {
+  align-items: center;
+  border-radius: var(--radius-control);
+  color: var(--foreground-01);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--font-size-04);
+  gap: var(--space-03);
+  justify-content: space-between;
+  min-block-size: var(--target-min);
+  overflow-wrap: anywhere;
+  padding-inline: var(--space-03);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.option:hover {
+  background: var(--color-hover);
+}
+
+.option:active {
+  background: var(--color-highlighted);
+}
+
+.option[aria-current='page'],
+.option:has(:checked) {
+  font-weight: var(--font-weight-semibold);
+}
+
+.check {
+  color: var(--color-brand-11);
+}
+
+/* A radio's label comes after its dot, so its row reads start to end like the links'. */
+.choices .option {
+  justify-content: flex-start;
+}
+
+.radio {
+  accent-color: var(--color-brand-fill);
+  block-size: 1.125em;
+  flex: none;
+  inline-size: 1.125em;
+  margin: 0;
+}
+
+/* A phone at 200 % text (under 20rem): the rows give their padding to the words, so a long
+   label such as `Automatikoa` stays whole. */
+@media (width < 20rem) {
+  .option {
+    gap: var(--space-02);
+    padding-inline: var(--space-02);
+  }
+}
+
+/* A header under 12rem (a phone at 150 % text or more) would stack the two buttons: they keep their
+   icons and give up the visible word, which a screen reader still hears, so both stay on one row.
+   A container query, so it follows the root's text size however it was enlarged. */
+@container page-header (inline-size < 12rem) {
+  .trigger {
+    padding-inline: var(--space-03);
+  }
+
+  .triggerLabel {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+}

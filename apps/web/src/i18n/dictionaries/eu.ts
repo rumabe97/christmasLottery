@@ -9,7 +9,9 @@ export const eu: Dictionary = {
   header: {
     eyebrow: 'Gabonetako Zozketa Berezia · abenduak 22',
     title: 'Zure txartelak, zuzenean egiaztatuta',
-    lead: 'Idatzi zenbaki bakoitza eta bertan jokatzen duzuna. Zure txartelak gailu honetan bakarrik gordetzen dira.'
+    lead: 'Idatzi zenbaki bakoitza eta bertan jokatzen duzuna. Zure txartelak gailu honetan bakarrik gordetzen dira.',
+    language: 'Hizkuntza',
+    theme: 'Gaia'
   },
   form: {
     legend: 'Gehitu zenbaki bat',
@@ -98,13 +100,32 @@ export const eu: Dictionary = {
     ending_third: 'Hirugarren sariaren azken bi zifrak',
     refund: 'Itzulketa'
   },
-  totals: {
-    gross: 'Sariak',
-    net: 'Garbia',
+  theme: {
+    auto: 'Automatikoa',
+    light: 'Argia',
+    dark: 'Iluna',
+    christmas: 'Gabonak'
+  },
+  balance: {
+    heading: 'Zure balantzea',
+    played: 'Jokatuta',
+    gross: 'Sariak zergen aurretik',
+    net: 'Sariak zergen ondoren',
+    grossBalance: 'Balantzea zergen aurretik',
+    netBalance: 'Balantzea zergen ondoren',
+    recovered: 'Berreskuratuta',
+    recoveredValue: 'jokatutakoaren {percent}',
+    gain: 'Irabazten duzu',
+    loss: 'Galtzen duzu',
+    even: 'Ez duzu ez irabazten ez galtzen',
     won: { one: '{count} zenbaki saridun', other: '{count} zenbaki saridun' },
-    mayGrow: 'Gehiago izan daiteke zozketak dirauen bitartean.'
+    provisional: 'Behin-behinekoa',
+    mayGrow: 'Gehiago izan daiteke zozketak dirauen bitartean.',
+    notKnownTag: 'Oraindik ez da ezagutzen',
+    notKnown: 'Sariak oraindik ez dira ezagutzen: zozketa hasten denean, hemen ikusiko duzu irabazten edo galtzen duzun.'
   },
   footer: {
-    privacy: 'Zure zenbakiak ez dira gailu honetatik ateratzen.'
+    privacy: 'Zure zenbakiak ez dira gailu honetatik ateratzen.',
+    device: 'Aukeratutako gaia gailu honetan bakarrik gordetzen da.'
   }
 };

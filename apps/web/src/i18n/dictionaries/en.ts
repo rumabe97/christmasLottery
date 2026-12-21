@@ -9,7 +9,9 @@ export const en: Dictionary = {
   header: {
     eyebrow: 'Christmas Extraordinary Draw · 22 December',
     title: 'Your tickets, checked live',
-    lead: 'Add each number and what you play on it. Your tickets are kept on this device only.'
+    lead: 'Add each number and what you play on it. Your tickets are kept on this device only.',
+    language: 'Language',
+    theme: 'Theme'
   },
   form: {
     legend: 'Add a number',
@@ -97,13 +99,32 @@ export const en: Dictionary = {
     ending_third: 'Last two digits of the third prize',
     refund: 'Refund'
   },
-  totals: {
-    gross: 'Prizes',
-    net: 'Net',
+  theme: {
+    auto: 'Automatic',
+    light: 'Light',
+    dark: 'Dark',
+    christmas: 'Christmas'
+  },
+  balance: {
+    heading: 'Your balance',
+    played: 'Played',
+    gross: 'Prizes before tax',
+    net: 'Prizes after tax',
+    grossBalance: 'Balance before tax',
+    netBalance: 'Balance after tax',
+    recovered: 'Recovered',
+    recoveredValue: '{percent} of what you played',
+    gain: 'You win',
+    loss: 'You lose',
+    even: 'You break even',
     won: { one: '{count} number won', other: '{count} numbers won' },
-    mayGrow: 'May still grow while the draw goes on.'
+    provisional: 'Provisional',
+    mayGrow: 'May still grow while the draw goes on.',
+    notKnownTag: 'Not known yet',
+    notKnown: 'The prizes are not known yet: once the draw starts, you will see here whether you win or lose.'
   },
   footer: {
-    privacy: 'Your numbers never leave this device.'
+    privacy: 'Your numbers never leave this device.',
+    device: 'Your theme is kept on this device only.'
   }
 };

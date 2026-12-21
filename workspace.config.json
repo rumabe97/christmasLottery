@@ -10,7 +10,9 @@
       "apps/web/src/app/[lang]/not-found.tsx",
       "apps/web/e2e/checker.spec.ts",
       "apps/web/e2e/live.spec.ts",
-      "apps/web/e2e/manual.spec.ts"
+      "apps/web/e2e/manual.spec.ts",
+      "apps/web/e2e/balance.spec.ts",
+      "apps/web/e2e/header.spec.ts"
     ]
   },
   "surfaces": [

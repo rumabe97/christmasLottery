@@ -11,7 +11,9 @@ export const es = {
   header: {
     eyebrow: 'Sorteo Extraordinario de Navidad · 22 de diciembre',
     title: 'Tus décimos, comprobados en directo',
-    lead: 'Apunta cada número y lo que juegas en él. Tus décimos se guardan solo en este dispositivo.'
+    lead: 'Apunta cada número y lo que juegas en él. Tus décimos se guardan solo en este dispositivo.',
+    language: 'Idioma',
+    theme: 'Tema'
   },
   form: {
     legend: 'Añadir un número',
@@ -100,14 +102,33 @@ export const es = {
     ending_third: 'Dos últimas cifras del tercer premio',
     refund: 'Reintegro'
   } satisfies Record<PrizeCategory, string>,
-  totals: {
-    gross: 'Premios',
-    net: 'Neto',
+  theme: {
+    auto: 'Automático',
+    light: 'Claro',
+    dark: 'Oscuro',
+    christmas: 'Navidad'
+  },
+  balance: {
+    heading: 'Tu balance',
+    played: 'Jugado',
+    gross: 'Premios antes de impuestos',
+    net: 'Premios tras impuestos',
+    grossBalance: 'Balance antes de impuestos',
+    netBalance: 'Balance tras impuestos',
+    recovered: 'Recuperado',
+    recoveredValue: '{percent} de lo jugado',
+    gain: 'Ganas',
+    loss: 'Pierdes',
+    even: 'Ni ganas ni pierdes',
     won: { one: '{count} número premiado', other: '{count} números premiados' },
-    mayGrow: 'Puede subir mientras siga el sorteo.'
+    provisional: 'Provisional',
+    mayGrow: 'Puede subir mientras siga el sorteo.',
+    notKnownTag: 'Aún no se conoce',
+    notKnown: 'Los premios aún no se conocen: cuando empiece el sorteo verás aquí si ganas o pierdes.'
   },
   footer: {
-    privacy: 'Tus números no salen de este dispositivo.'
+    privacy: 'Tus números no salen de este dispositivo.',
+    device: 'El tema elegido se guarda solo en este dispositivo.'
   }
 };
 

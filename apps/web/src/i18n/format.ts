@@ -25,6 +25,17 @@ export function formatEuros(cents: number, locale: Locale): string {
   return new Intl.NumberFormat(locale, { currency: 'EUR', style: 'currency' }).format(cents / 100);
 }
 
+/** A balance in cents with its sign: "+399.980,00 €", "-20,00 €", and zero with none. */
+export function formatSignedEuros(cents: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale, { currency: 'EUR', signDisplay: 'exceptZero', style: 'currency' }).format(cents / 100);
+}
+
+/** A share as the language writes a percentage: 0.5 is "50 %" in Spanish, "50%" in English. */
+export function formatPercent(share: number, locale: Locale): string {
+  // A decimal helps under 100 %; above it, "888.888,9 %" is only noise.
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: share >= 1 ? 0 : 1, style: 'percent' }).format(share);
+}
+
 /** A moment's date as the language writes it, in Madrid: "22 de diciembre". */
 export function formatDrawDate(iso: string, locale: Locale): string {
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: DRAW_TIME_ZONE }).format(new Date(iso));

@@ -21,4 +21,6 @@
 | `support.ts` | Not a suite: the helpers the draw suites share (stub state, held tickets, requests, the page's clock) |
 | `checker.spec.ts` | Languages, and a ticket added, kept across a reload and removed |
 | `manual.spec.ts` | Prizes entered by hand with the feed down: the way in stays reachable, a typed first prize pays a held ticket and is marked, the feed replaces it and says so, a duplicate or malformed number is refused with focus, and clearing removes the mark |
+| `balance.spec.ts` | The overall balance: a first prize at 20 € shows 400.000,00 € / 328.000,00 € and balances of +399.980,00 € / +327.980,00 € (partial and final feed), a losing set shows a loss of what was played, before the draw shows played and "not known yet" with no loss, and the provisional tag lasts only while the draw runs |
+| `header.spec.ts` | The header menus: Galego goes to `/gl` with the held tickets, the language links navigate with JavaScript off, a chosen Dark is on `<html>` after a reload with the app's scripts blocked, Christmas keeps following the device scheme, Automatic clears the choice and follows the device |
 | `live.spec.ts` | The live draw: waiting band, winners appearing without a reload, the final list and polling that stops, a feed that is down keeping the last good results, the provisional notice, and no request carrying a ticket number or a body |

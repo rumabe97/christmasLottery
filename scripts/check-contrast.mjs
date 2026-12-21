@@ -7,10 +7,18 @@
 // the WCAG 2 contrast ratio of each pair below. Floors: 4.5:1 for text, 3:1 for a control's
 // edge. A translucent colour is composited on what it sits on first, the way the screen does.
 // A pair naming a token that is not defined, or a value this cannot read, is a failure too:
-// a blind check is not a passing one. Adapted from the seed's kit for a themeless app.
+// a blind check is not a passing one.
+//
+// Two palettes (decision 0007): the default, and each `:root[data-theme='…']` block of
+// themes.css laid over it. Every pair is measured in both, in light and dark, and a theme that
+// leaves out a colour token of the default palette fails: it would show the default's colour
+// where the theme meant its own.
 import { readFileSync } from 'node:fs';
 
-const FILES = ['colors.css', 'variables.css', 'app.css'].map(name => new URL(`../apps/web/src/styles/${name}`, import.meta.url));
+const read = name => readFileSync(new URL(`../apps/web/src/styles/${name}`, import.meta.url), 'utf8');
+const PALETTE = read('colors.css');
+const SEMANTIC = ['variables.css', 'app.css'].map(read);
+const THEMES = read('themes.css');
 const FLOORS = { edge: 3, text: 4.5 };
 const SURFACES = ['--background-01', '--background-02', '--surface-sunken'];
 
@@ -19,29 +27,63 @@ const PAIRS = [
   ...['--foreground-01', '--foreground-02', '--foreground-03'].flatMap(fg => SURFACES.map(bg => ({ bg, fg, kind: 'text' }))),
   ...SURFACES.map(bg => ({ bg, fg: '--color-brand-11', kind: 'text' })),
   ...SURFACES.map(bg => ({ bg, fg: '--color-error-text', kind: 'text' })),
+  ...SURFACES.map(bg => ({ bg, fg: '--color-warning-text', kind: 'text' })),
+  // The focus ring round whatever has the keyboard, on every ground it is drawn on.
+  ...SURFACES.map(bg => ({ bg, fg: '--focus-ring-color', kind: 'edge' })),
+  // A gain in the balance (components/Balance), in its words and its edge, on the result's ground and the page.
+  ...SURFACES.map(bg => ({ bg, fg: '--color-success-text', kind: 'text' })),
   { bg: '--color-brand-fill', fg: '--color-on-brand-fill', kind: 'text' },
   { bg: '--color-brand-fill-hover', fg: '--color-on-brand-fill', kind: 'text' },
   // The décimo (components/Ticket): ink on the paper and in a digit's box, and the band's words
   // on both ends of the foil gradient.
-  ...['--ticket-ink', '--ticket-ink-soft'].flatMap(fg => ['--ticket-paper', '--ticket-paper-sunken'].map(bg => ({ bg, fg, kind: 'text' }))),
-  ...['--color-amber-09', '--color-amber-10'].map(bg => ({ bg, fg: '--ticket-on-foil', kind: 'text' })),
+  ...['--ticket-ink', '--ticket-ink-soft'].flatMap(fg =>
+    ['--ticket-paper', '--ticket-paper-sunken'].map(bg => ({
+      bg,
+      fg,
+      kind: 'text'
+    }))
+  ),
+  ...['--color-amber-09', '--color-amber-10'].map(bg => ({
+    bg,
+    fg: '--ticket-on-foil',
+    kind: 'text'
+  })),
   // The ring round a winning décimo, against its paper and the page.
-  ...['--ticket-paper', '--background-01'].map(bg => ({ bg, fg: '--ticket-ring', kind: 'edge' })),
+  ...['--ticket-paper', '--background-01'].map(bg => ({
+    bg,
+    fg: '--ticket-ring',
+    kind: 'edge'
+  })),
   // The edge that says where a field is.
-  ...['--background-01', '--background-02'].map(bg => ({ bg, fg: '--border-interactive', kind: 'edge' }))
+  ...['--background-01', '--background-02'].map(bg => ({
+    bg,
+    fg: '--border-interactive',
+    kind: 'edge'
+  }))
 ];
 
-/** Every custom property declared in a top-level :root block (media blocks are not colours here). */
-function tokens(css) {
+/** The custom properties declared in a block's body. */
+function declarations(body) {
   const values = {};
-  const flat = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  for (const block of flat.matchAll(/(^|\})\s*:root\s*\{([^}]*)\}/g)) {
-    for (const declaration of block[2].split(';')) {
-      const match = declaration.match(/^\s*(--[\w-]+)\s*:\s*([\s\S]+?)\s*$/);
-      if (match) values[match[1]] = match[2].replace(/\s+/g, ' ');
-    }
+  for (const declaration of body.split(';')) {
+    const match = declaration.match(/^\s*(--[\w-]+)\s*:\s*([\s\S]+?)\s*$/);
+    if (match) values[match[1]] = match[2].replace(/\s+/g, ' ');
   }
   return values;
+}
+
+const uncomment = css => css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+/** Every custom property declared in a top-level :root block (media and attribute blocks are not this palette). */
+function tokens(css) {
+  return Object.assign({}, ...[...uncomment(css).matchAll(/(^|\})\s*:root\s*\{([^}]*)\}/g)].map(block => declarations(block[2])));
+}
+
+/** Each theme block of themes.css, by name: `:root[data-theme='christmas'] { … }`. */
+function themes(css) {
+  return Object.fromEntries(
+    [...uncomment(css).matchAll(/:root\[data-theme='([\w-]+)'\]\s*\{([^}]*)\}/g)].map(block => [block[1], declarations(block[2])])
+  );
 }
 
 /** Splits on the commas at depth 0. */
@@ -112,22 +154,46 @@ const ratio = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-const values = Object.assign({}, ...FILES.map(path => tokens(readFileSync(path, 'utf8'))));
+const base = Object.assign(tokens(PALETTE), ...SEMANTIC.map(tokens));
+const palettes = {
+  default: base,
+  ...Object.fromEntries(Object.entries(themes(THEMES)).map(([name, own]) => [name, { ...base, ...own }]))
+};
 const problems = [];
 let measured = 0;
 
-for (const scheme of ['light', 'dark']) {
-  const page = colour(resolve('var(--background-01)', values, scheme));
-  for (const { bg, fg, kind } of PAIRS) {
-    try {
-      const ground = over(colour(resolve(`var(${bg})`, values, scheme)), page);
-      const ink = over(colour(resolve(`var(${fg})`, values, scheme)), ground);
-      const measuredRatio = ratio(ink, ground);
-      measured++;
-      if (measuredRatio < FLOORS[kind])
-        problems.push(`${scheme}: ${fg} on ${bg} is ${measuredRatio.toFixed(2)}:1, under ${FLOORS[kind]}:1 (${kind})`);
-    } catch (error) {
-      problems.push(`${scheme}: ${fg} on ${bg} — ${error.message}`);
+if (Object.keys(palettes).length < 2) problems.push('themes.css declares no theme block');
+
+/** True when a token's value is a colour this can read in both schemes: a colour token. */
+function isColour(name, values) {
+  try {
+    for (const scheme of ['light', 'dark']) colour(resolve(`var(${name})`, values, scheme));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// The semantic colour tokens (not the palette's primitives) every theme must give its own value.
+const colourTokens = Object.keys(Object.assign({}, ...SEMANTIC.map(tokens))).filter(name => isColour(name, base));
+for (const [name, own] of Object.entries(themes(THEMES))) {
+  for (const token of colourTokens.filter(token => !(token in own))) problems.push(`${name}: ${token} is not redefined`);
+}
+
+for (const [name, values] of Object.entries(palettes)) {
+  for (const scheme of ['light', 'dark']) {
+    const page = colour(resolve('var(--background-01)', values, scheme));
+    for (const { bg, fg, kind } of PAIRS) {
+      try {
+        const ground = over(colour(resolve(`var(${bg})`, values, scheme)), page);
+        const ink = over(colour(resolve(`var(${fg})`, values, scheme)), ground);
+        const measuredRatio = ratio(ink, ground);
+        measured++;
+        if (measuredRatio < FLOORS[kind])
+          problems.push(`${name} ${scheme}: ${fg} on ${bg} is ${measuredRatio.toFixed(2)}:1, under ${FLOORS[kind]}:1 (${kind})`);
+      } catch (error) {
+        problems.push(`${name} ${scheme}: ${fg} on ${bg} — ${error.message}`);
+      }
     }
   }
 }
@@ -137,4 +203,6 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`[contrast] ${measured} pairs measured in light and dark — every one clears its floor`);
+console.log(
+  `[contrast] ${measured} pairs measured in ${Object.keys(palettes).join(' and ')}, light and dark — every one clears its floor; every theme redefines all ${colourTokens.length} colour tokens`
+);

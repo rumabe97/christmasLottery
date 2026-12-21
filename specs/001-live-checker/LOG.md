@@ -181,3 +181,7 @@
   entry, the old win was announced again once the "cleared" notice expired. The live region's
   logic now lives in `lib/announcements.ts` (`nextHeard`) with unit tests for the save, the
   first load and the clear, and an e2e line checks the clear.
+
+## Human verification (2026-12-21)
+
+- The owner tested the production web on a real phone: confirmed by the owner on 2026-12-21.

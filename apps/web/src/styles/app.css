@@ -1,7 +1,7 @@
 /* The product's own layer over the seed's tokens (design/README.md § Branding): the brand
    remapped to the draw's red, the décimo's paper and foil, the fonts, and the shell's few
-   global rules. Imported after colors, variables and base. No theme switch: the scheme
-   follows the device (light-dark() in the palette). */
+   global rules. Imported after colors, variables and base, before themes.css. The scheme
+   follows the device (light-dark() in the palette) unless the person chose one (decision 0007). */
 
 :root {
   --main-font: var(--font-geist-sans);
@@ -52,6 +52,16 @@
   --card-padding: var(--space-05) var(--gutter-card);
   --content-max: 68rem;
   --prose-max: 34rem;
+}
+
+/* Read by a screen reader, not drawn: the word that names a control whose picture says it. */
+.visually-hidden {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
 }
 
 .skip-link {
