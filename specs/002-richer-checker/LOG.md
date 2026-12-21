@@ -37,3 +37,8 @@
 - **Notes for the next phase**:
   - The engine's `byPrizeType` is ready on `002-richer-checker-phase-2-engine`.
   - When the history ships, the footer sentence names it again.
+- Quality's second pass found the two header buttons stacked at 320 px with 200 % text (P2).
+  Under a 12rem header, measured with a container query so it follows any text size, they keep
+  their icons and hide their words visually. The lead measured es, eu, gl, ca and en at 320 px,
+  at 100 % and 200 %: both buttons sit on one row, and nothing overflows. At 200 % the balance's
+  amounts step down, so the "€" stays with its number.

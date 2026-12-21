@@ -1,8 +1,10 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import styles from './Header.module.css';
+
+const subscribeNothing = (): (() => void) => () => undefined;
 
 interface HeaderMenuProps {
   /** Which menu this is: each anchors its panel to its own button. */
@@ -21,10 +23,17 @@ export function HeaderMenu({ anchor, trigger, children }: HeaderMenuProps) {
   const id = useId();
   // The popover's own state, mirrored so the button can say whether its panel is open.
   const [open, setOpen] = useState(false);
+  // Without script the browser reports the popover's state itself; only a hydrated page, which
+  // follows onToggle, may say it explicitly.
+  const hydrated = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false
+  );
 
   return (
     <>
-      <button type="button" className={styles.trigger} data-anchor={anchor} popoverTarget={id} aria-expanded={open}>
+      <button type="button" className={styles.trigger} data-anchor={anchor} popoverTarget={id} aria-expanded={hydrated ? open : undefined}>
         {trigger}
         <svg className={styles.chevron} viewBox="0 0 20 20" aria-hidden="true">
           <path d="M5 8l5 5 5-5" />

@@ -22,7 +22,9 @@ export function LanguageMenu({ locale, label }: LanguageMenuProps) {
               <path d="M2.5 10h15M10 2.5c2 2.2 3 4.7 3 7.5s-1 5.3-3 7.5c-2-2.2-3-4.7-3-7.5s1-5.3 3-7.5z" />
             </svg>
             <span className="visually-hidden">{label}: </span>
-            <span lang={locale}>{nativeName(locale)}</span>
+            <span lang={locale} className={styles.triggerLabel}>
+              {nativeName(locale)}
+            </span>
           </>
         }
       >

@@ -27,7 +27,7 @@ export function ThemeMenu({ label, text }: ThemeMenuProps) {
             <circle cx="10" cy="10" r="7.5" />
             <path className={styles.iconFill} d="M10 2.5a7.5 7.5 0 0 1 0 15z" />
           </svg>
-          {label}
+          <span className={styles.triggerLabel}>{label}</span>
           {/* The language button says its language; this one says its theme, to a screen reader too. */}
           <span className="visually-hidden">: {text[theme]}</span>
         </>

@@ -185,3 +185,21 @@
     padding-inline: var(--space-02);
   }
 }
+
+/* A header under 12rem (a phone at 150 % text or more) would stack the two buttons: they keep their
+   icons and give up the visible word, which a screen reader still hears, so both stay on one row.
+   A container query, so it follows the root's text size however it was enlarged. */
+@container page-header (inline-size < 12rem) {
+  .trigger {
+    padding-inline: var(--space-03);
+  }
+
+  .triggerLabel {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+}

@@ -140,6 +140,6 @@
 @container (inline-size < 10rem) {
   .amount,
   .figures dd {
-    font-size: var(--font-size-04);
+    font-size: var(--font-size-03);
   }
 }
