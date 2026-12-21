@@ -16,3 +16,4 @@ coverage/
 # re-aligns a table or re-quotes a rule's frontmatter changes what a hook reads.
 **/*.md
 design/
+packages/lottery-engine/fixtures/

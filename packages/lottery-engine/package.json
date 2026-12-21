@@ -11,7 +11,8 @@
     "lint:fix": "eslint --fix .",
     "ts:check": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "evaluate": "vitest run --config vitest.evaluate.config.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"
