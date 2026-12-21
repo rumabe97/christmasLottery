@@ -50,7 +50,11 @@ export function ManualDraw({ text, label, initial, onSave, onClear }: ManualDraw
             setOpen(false);
             toggle.current?.focus();
           }}
-          onClear={onClear}
+          onClear={() => {
+            onClear();
+            // The Clear button goes away with what it cleared: focus waits on the toggle, which stays.
+            toggle.current?.focus();
+          }}
         />
       </div>
     </div>

@@ -177,6 +177,9 @@
 
 .lines dd,
 .share dd {
+  /* An amount may break rather than clip when the card is narrow and the text is large. */
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-semibold);
 }
@@ -189,6 +192,22 @@
 .share div:first-child dd {
   font-size: var(--font-size-06);
   font-weight: var(--font-weight-bold);
+}
+
+/* A card under 20rem (a 320 px phone at 200 % text): less padding, a smaller headline amount,
+   so the breakdown fits instead of being cut by the card's clip. */
+@container (inline-size < 20rem) {
+  .body {
+    padding: var(--space-03);
+  }
+
+  .outcome {
+    padding: var(--space-03);
+  }
+
+  .share div:first-child dd {
+    font-size: var(--font-size-04);
+  }
 }
 
 @keyframes win {

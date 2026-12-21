@@ -143,6 +143,7 @@ test.describe('prizes entered by hand', () => {
     await page.getByRole('button', { name: 'Borrar lo apuntado' }).click();
 
     await expect(page.getByRole('button', { name: BUTTON })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('button', { name: BUTTON })).toBeFocused();
     await expect(page.getByLabel('Primer premio', { exact: true })).toHaveValue('');
     await expect(page.getByText('Apuntado a mano')).toHaveCount(0);
     await expect(ticket).not.toContainText('Primer premio');
