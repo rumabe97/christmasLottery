@@ -110,8 +110,8 @@
   },
   "production": {
     "deployments": 0,
-    "health": "",
-    "pages": "",
+    "health": "https://christmaslottery.vercel.app/api/health",
+    "pages": "https://christmaslottery.vercel.app",
     "signInPath": ""
   },
   "database": {

@@ -7,10 +7,7 @@
 
 ## Now
 
-- **001 — Live checker** (before the draw, 22 Dec 2026 09:00 Europe/Madrid): the prize engine
-  with the official rules, the `DrawSource` adapter and `/api/draw`, polling, the per-number
-  breakdown on each décimo (gross and net), totals, manual entry of drawn prizes, and the
-  evaluator replaying Navidad 2024 and 2025.
+- The 2026 draw itself (22 Dec): watch the feed, and confirm the live results on a real phone.
 
 ## Next
 
@@ -33,3 +30,7 @@
 ## Done
 
 - Kickoff (2026-12-21): the workspace, the web surface, the ticket entry screen.
+- **001 — Live checker** (2026-12-21, `specs/001-live-checker/`): the prize engine with the
+  official rules, `/api/draw` over the community feed, polling during the draw, the per-number
+  breakdown (gross and net) with totals, hand entry of the drawn prizes, and the evaluator
+  replaying Navidad 2024 and 2025. Live at https://christmaslottery.vercel.app.

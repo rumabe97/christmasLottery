@@ -131,3 +131,37 @@
   new (data-model.md § ManualDraw amended).
 - **Notes for the next phase**: the production URL is the owner's; the go-live checks run
   against it.
+
+## Phase 3 — follow-up before the merge (2026-12-21)
+
+- The quality re-score found the hand-entry form starting empty after a reload, so a new save
+  would have overwritten what was typed earlier. Now the form restarts from the stored entry,
+  and an e2e case covers it.
+- The accessibility re-probe found two problems, both fixed:
+  - P0: a won ticket clipped at 200 % text at 320 px. A card under 20rem now trims its padding
+    and its headline amount. The lead measured all five languages in light and dark, and no
+    element passed the card's edge.
+  - P1: focus was lost after clearing. It now moves to the toggle, and an e2e case covers it.
+- The owner merged PR #1 and PR #2 at 21:30. PR #2 landed on the phase 1 branch, not on
+  `main`, so PR #3 was retargeted to `main` and carried phases 2 and 3. The lead merged it
+  at the owner's go-ahead ("merge all three in order"), with checks and end-to-end green.
+
+## Phase 4 — Go live (2026-12-21)
+
+- **Executor**: the lead.
+- **Result**: done; PR #6 holds the documents. The phone check is the owner's.
+- **Evidence** (against https://christmaslottery.vercel.app, about 22:00 Madrid time):
+  - `WEB_URL=https://christmaslottery.vercel.app node scripts/smoke.mjs`: 9 of 9 answers right.
+  - `curl https://christmaslottery.vercel.app/api/draw`: 200, `year: 2026`,
+    `status: "not_started"`, `startsAt: 2026-12-22T09:00:00+01:00`.
+  - The canonical URL and the sitemap point at the production origin.
+  - Production serves the hand-entry button, so phase 3 is live.
+- **Not seen**:
+  - the live 2026 draw itself;
+  - the page on a real phone, which needs the owner before 09:00;
+  - VoiceOver or TalkBack.
+- **Owner's, still open**:
+  - branch protection and the `SMOKE`/`WEB_URL` repository variables
+    (`docs/reference/deployment.md` § 7);
+  - the legal review.
+- **Project 001 is closed**, apart from the phone check on the morning of the draw.
