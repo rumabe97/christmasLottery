@@ -7,12 +7,12 @@
 > **Audience**: the owner and `/execute-project`. **Committed**: yes. **Maintained by**: the
 > executor.
 
-**Deadline**: in production before 2026-12-22 09:00 Europe/Madrid. Phases 1–3 are the minimum
-for the draw. Phase 4 is the safety net, and Phase 5 is the owner's go-live.
+**Deadline**: in production before 2026-12-22 09:00 Europe/Madrid. Phases 1–2 are the minimum
+for the draw. Phase 3 is the safety net, and Phase 4 is the go-live.
 
 ## Phase 1 — The prize engine and the feed parser (US1 core, FR-001/002/003/008/009)
 
-- [ ] in progress
+- [ ] in review — PR #1
 
 **Dispatch**: backend · opus @ medium · /execute-project 001 phase 1. Then domain-evaluator
 (sonnet) runs the replay, and quality-reviewer (opus @ high) scores it.
@@ -45,38 +45,39 @@ for the draw. Phase 4 is the safety net, and Phase 5 is the owner's go-live.
 
 ## Phase 2 — Live results on every décimo (US1 display, US2, US4; FR-003–006, 010–012)
 
-- [ ] pending
+- [ ] in progress
 
 **Dispatch**: /team — frontend · opus @ medium (route, hook, components, dictionaries) ∥
 tests · sonnet (stub and e2e, from the contract). Then accessibility (sonnet) and
 quality-reviewer (opus @ high). /execute-project 001 phase 2.
 
-- [ ] T010 [US2] `apps/web/src/lib/draw-source.ts` (server-only): fetch the four files with
-  `revalidate: 30` and an 8 s timeout, then `parseFeed`.
-- [ ] T011 [US2] `apps/web/src/app/api/draw/route.ts`: GET; 200 or 503 per the contract, with
+- [x] T010 [US2] `apps/web/src/lib/draw-source.ts` (server-only): fetch the four files with
+  `cache: "no-store"` (the route calls `connection()`; the CDN caches 15 s) and an 8 s timeout,
+  then `parseFeed`.
+- [x] T011 [US2] `apps/web/src/app/api/draw/route.ts`: GET; 200 or 503 per the contract, with
   its headers; no input read.
-- [ ] T012 [US2] `src/lib/use-draw.ts`: fetch on mount; poll every 30 s while it may change and
+- [x] T012 [US2] `src/lib/use-draw.ts`: fetch on mount; poll every 30 s while it may change and
   the tab is visible; refetch when the tab becomes visible; stop at `final` (research §4).
-- [ ] T013 [P] [US2] `src/components/DrawStatus/`: status, start time, last update, the
+- [x] T013 [P] [US2] `src/components/DrawStatus/`: status, start time, last update, the
   provisional notice, and one polite live region that announces only changes to a ticket's
   result.
-- [ ] T014 [US1] `src/components/Ticket/`: the prize lines (per décimo), the share gross and
+- [x] T014 [US1] `src/components/Ticket/`: the prize lines (per décimo), the share gross and
   net, the won highlight (motion off under reduced motion), and the nothing, pending and
   unknown states.
-- [ ] T015 [US1] `src/components/TicketBoard/`: totals (gross, net, count won) and "may grow"
+- [x] T015 [US1] `src/components/TicketBoard/`: totals (gross, net, count won) and "may grow"
   while not final.
-- [ ] T016 [P] [US4] Dictionaries: the contract's keys in es, en, ca, gl and eu; `{one, other}`
+- [x] T016 [P] [US4] Dictionaries: the contract's keys in es, en, ca, gl and eu; `{one, other}`
   plurals through `Intl.PluralRules` in `src/i18n/format.ts` (with tests).
-- [ ] T017 [P] [US2] `apps/web/e2e/feed-stub.mjs`: serves a fixture state chosen by the test;
+- [x] T017 [P] [US2] `apps/web/e2e/feed-stub.mjs`: serves a fixture state chosen by the test;
   the Playwright config points `DRAW_FEED_URL` at it.
-- [ ] T018 [US1/US2] `e2e/live.spec.ts`:
+- [x] T018 [US1/US2] `e2e/live.spec.ts`:
   - not started → no prizes;
   - partial → a ticket shows its prize without a reload;
   - final → polling stops;
   - feed down → 503 and the "unavailable" band;
   - the provisional notice is always shown with amounts;
   - no request carries a ticket.
-- [ ] T019 Design review (`apple-web-design`) and `/local-probe` at 320, 390 and 1280 px,
+- [x] T019 Design review (`apple-web-design`) and `/local-probe` at 320, 390 and 1280 px,
   light and dark, five languages; P0 and P1 fixed.
 
 **Verify**: `pnpm gate --full` (includes e2e, budget, static and contrast) · the quickstart's

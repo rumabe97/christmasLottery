@@ -8,6 +8,7 @@
 
 .header {
   display: grid;
+  min-inline-size: 0;
   gap: var(--gap-heading);
   max-inline-size: var(--prose-max);
 }
@@ -18,6 +19,14 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* Long words (Basque, Galician) at 320 px with large text must wrap, never push the page wider. */
+.eyebrow,
+.title,
+.lead {
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .title {

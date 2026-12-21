@@ -25,7 +25,7 @@ export const eu: Dictionary = {
     heading: 'Nire dezimoak',
     empty: 'Oraindik ez duzu zenbakirik idatzi.',
     remove: 'Kendu {number} zenbakia',
-    count: '{count} zenbaki · {total} jokatuta',
+    count: { one: '{count} zenbaki · {total} jokatuta', other: '{count} zenbaki · {total} jokatuta' },
     removed: '{number} zenbakia kendu duzu.',
     undo: 'Desegin'
   },
@@ -34,7 +34,52 @@ export const eu: Dictionary = {
     date: '2026 abe. 22',
     numberLabel: 'Zenbakia',
     priceLabel: 'Dezimoaren prezioa',
-    wagerLabel: 'Jokatuta'
+    wagerLabel: 'Jokatuta',
+    prizesLabel: 'Sariak dezimo bakoitzeko',
+    share: 'Dagokizuna',
+    net: 'Garbia, atxikipenaren ondoren',
+    nothing: 'Saririk ez',
+    pending: 'Oraindik saririk ez',
+    waiting: 'Zozketaren zain',
+    unknown: 'Zenbaki hau egiaztatzen…'
+  },
+  draw: {
+    checking: 'Zozketa kontsultatzen…',
+    status: {
+      notStarted: 'Zozketaren hasiera: {date}, {time}',
+      inProgress: 'Zozketa martxan dago',
+      finished: 'Zozketa amaitu da · behin-behineko zerrenda',
+      final: 'Zozketa amaitu da · zerrenda osoa'
+    },
+    updated: 'Eguneratuta: {time}',
+    provisional: 'Behin-behineko emaitzak, ez ofizialak. Egiaztatu Loterías y Apuestas del Estadoren zerrenda ofizialarekin.',
+    unavailable: 'Une honetan ezin ditugu emaitzak irakurri. Saiatzen jarraitzen dugu.',
+    won: '{number} zenbakiak {amount} irabazi ditu'
+  },
+  prize: {
+    first: 'Lehen saria',
+    second: 'Bigarren saria',
+    third: 'Hirugarren saria',
+    fourth: 'Laugarren saria',
+    fifth: 'Bosgarren saria',
+    pedrea: 'Pedrea',
+    approx_first: 'Lehen sariaren hurbilketa',
+    approx_second: 'Bigarren sariaren hurbilketa',
+    approx_third: 'Hirugarren sariaren hurbilketa',
+    hundred_first: 'Lehen sariaren zentena',
+    hundred_second: 'Bigarren sariaren zentena',
+    hundred_third: 'Hirugarren sariaren zentena',
+    hundred_fourth: 'Laugarren sari baten zentena',
+    ending_first: 'Lehen sariaren azken bi zifrak',
+    ending_second: 'Bigarren sariaren azken bi zifrak',
+    ending_third: 'Hirugarren sariaren azken bi zifrak',
+    refund: 'Itzulketa'
+  },
+  totals: {
+    gross: 'Sariak',
+    net: 'Garbia',
+    won: { one: '{count} zenbaki saridun', other: '{count} zenbaki saridun' },
+    mayGrow: 'Gehiago izan daiteke zozketak dirauen bitartean.'
   },
   footer: {
     privacy: 'Zure zenbakiak ez dira gailu honetatik ateratzen.'

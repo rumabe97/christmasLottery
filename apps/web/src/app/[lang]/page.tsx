@@ -18,7 +18,10 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <p className={styles.lead}>{text.header.lead}</p>
       </header>
       <main id="main" tabIndex={-1} className={styles.main}>
-        <TicketBoard locale={lang} text={{ board: text.board, form: text.form, ticket: text.ticket }} />
+        <TicketBoard
+          locale={lang}
+          text={{ board: text.board, form: text.form, ticket: text.ticket, draw: text.draw, prize: text.prize, totals: text.totals }}
+        />
       </main>
       <footer className={styles.footer}>
         <p>{text.footer.privacy}</p>

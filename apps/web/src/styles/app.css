@@ -33,6 +33,9 @@
   --ticket-ink-soft: var(--color-amber-11);
   --ticket-foil: linear-gradient(135deg, var(--color-amber-09), var(--color-amber-10));
   --ticket-foil-solid: var(--color-amber-09);
+  /* The won ring: amber-09 is 1.7:1 on the light paper, too faint to read as a state. */
+  --ticket-ring: light-dark(var(--color-amber-11), var(--color-amber-09));
+  --ticket-ring-width: 0.1875rem;
   /* The foil stays bright gold in both schemes, so its words stay dark in both: the palette's
      step 12 turns pale in dark mode, its step 01 is the dark end there. */
   --ticket-on-foil: light-dark(var(--color-amber-12), var(--color-amber-01));

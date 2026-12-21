@@ -25,7 +25,7 @@ export const gl: Dictionary = {
     heading: 'Os meus décimos',
     empty: 'Aínda non anotaches ningún número.',
     remove: 'Quitar o número {number}',
-    count: '{count} números · {total} xogados',
+    count: { one: '{count} número · {total} xogados', other: '{count} números · {total} xogados' },
     removed: 'Quitaches o número {number}.',
     undo: 'Desfacer'
   },
@@ -34,7 +34,52 @@ export const gl: Dictionary = {
     date: '22 dec. 2026',
     numberLabel: 'Número',
     priceLabel: 'Prezo do décimo',
-    wagerLabel: 'Xogado'
+    wagerLabel: 'Xogado',
+    prizesLabel: 'Premios por décimo',
+    share: 'Correspóndeche',
+    net: 'Neto, despois da retención',
+    nothing: 'Sen premio',
+    pending: 'Aínda sen premio',
+    waiting: 'Agardando polo sorteo',
+    unknown: 'Comprobando este número…'
+  },
+  draw: {
+    checking: 'Consultando o sorteo…',
+    status: {
+      notStarted: 'O sorteo comeza o {date} ás {time}',
+      inProgress: 'O sorteo está en marcha',
+      finished: 'O sorteo rematou · lista provisional',
+      final: 'O sorteo rematou · lista completa'
+    },
+    updated: 'Actualizado ás {time}',
+    provisional: 'Resultados provisionais, non oficiais. Compróbaos coa lista oficial de Loterías y Apuestas del Estado.',
+    unavailable: 'Agora mesmo non podemos ler os resultados. Seguimos a intentalo.',
+    won: 'O {number} gañou {amount}'
+  },
+  prize: {
+    first: 'Primeiro premio',
+    second: 'Segundo premio',
+    third: 'Terceiro premio',
+    fourth: 'Cuarto premio',
+    fifth: 'Quinto premio',
+    pedrea: 'Pedrea',
+    approx_first: 'Aproximación ao primeiro premio',
+    approx_second: 'Aproximación ao segundo premio',
+    approx_third: 'Aproximación ao terceiro premio',
+    hundred_first: 'Centena do primeiro premio',
+    hundred_second: 'Centena do segundo premio',
+    hundred_third: 'Centena do terceiro premio',
+    hundred_fourth: 'Centena dun cuarto premio',
+    ending_first: 'Dúas últimas cifras do primeiro premio',
+    ending_second: 'Dúas últimas cifras do segundo premio',
+    ending_third: 'Dúas últimas cifras do terceiro premio',
+    refund: 'Reintegro'
+  },
+  totals: {
+    gross: 'Premios',
+    net: 'Neto',
+    won: { one: '{count} número premiado', other: '{count} números premiados' },
+    mayGrow: 'Pode aumentar mentres siga o sorteo.'
   },
   footer: {
     privacy: 'Os teus números non saen deste dispositivo.'

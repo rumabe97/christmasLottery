@@ -25,6 +25,8 @@ const PAIRS = [
   // on both ends of the foil gradient.
   ...['--ticket-ink', '--ticket-ink-soft'].flatMap(fg => ['--ticket-paper', '--ticket-paper-sunken'].map(bg => ({ bg, fg, kind: 'text' }))),
   ...['--color-amber-09', '--color-amber-10'].map(bg => ({ bg, fg: '--ticket-on-foil', kind: 'text' })),
+  // The ring round a winning décimo, against its paper and the page.
+  ...['--ticket-paper', '--background-01'].map(bg => ({ bg, fg: '--ticket-ring', kind: 'edge' })),
   // The edge that says where a field is.
   ...['--background-01', '--background-02'].map(bg => ({ bg, fg: '--border-interactive', kind: 'edge' }))
 ];

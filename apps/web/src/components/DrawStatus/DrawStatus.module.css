@@ -1,0 +1,52 @@
+.band {
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-01);
+  border-radius: var(--radius-card);
+  display: grid;
+  gap: var(--space-03);
+  min-inline-size: 0;
+  padding: var(--card-padding);
+}
+
+.summary {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-01) var(--space-04);
+  justify-content: space-between;
+}
+
+.status {
+  color: var(--foreground-01);
+  font-size: var(--font-size-05);
+  font-weight: var(--font-weight-semibold);
+  text-wrap: balance;
+}
+
+.updated {
+  font-size: var(--font-size-03);
+  font-variant-numeric: tabular-nums;
+}
+
+.provisional {
+  font-size: var(--font-size-03);
+  text-wrap: pretty;
+}
+
+/* The feed is down: said in the page's ink, marked by the warning colour at its edge. */
+.unavailable {
+  border-inline-start: var(--space-01) solid var(--color-warning);
+  color: var(--foreground-01);
+  font-weight: var(--font-weight-medium);
+  padding-inline-start: var(--space-03);
+}
+
+/* Read by a screen reader, not drawn: the ticket itself shows what it won. */
+.announcer {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
