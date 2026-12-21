@@ -149,7 +149,7 @@
 ## Phase 4 — Go live (2026-12-21)
 
 - **Executor**: the lead.
-- **Result**: done; PR #4 holds the documents. The phone check is the owner's.
+- **Result**: done; PR #6 holds the documents. The phone check is the owner's.
 - **Evidence** (against https://christmaslottery.vercel.app, about 22:00 Madrid time):
   - `WEB_URL=https://christmaslottery.vercel.app node scripts/smoke.mjs`: 9 of 9 answers right.
   - `curl https://christmaslottery.vercel.app/api/draw`: 200, `year: 2026`,

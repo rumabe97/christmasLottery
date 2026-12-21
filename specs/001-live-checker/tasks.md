@@ -108,7 +108,7 @@ tests · sonnet. Then quality-reviewer (opus @ high). /execute-project 001 phase
 
 ## Phase 4 — Go live (SC-005)
 
-- [ ] in review — PR #4 (the phone check before 09:00 is the owner's)
+- [ ] in review — PR #6 (the phone check before 09:00 is the owner's)
 
 **Dispatch**: lead only, haiku-level work (docs and checks) · /execute-project 001 phase 4.
 
