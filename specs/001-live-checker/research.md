@@ -70,11 +70,16 @@
 
 ## 4. Refresh
 
-- **Decision**: the route uses `fetch(..., { next: { revalidate: 30 } })` and answers with
-  `Cache-Control: public, s-maxage=30, stale-while-revalidate=30`. The client polls every 30 s
-  only while the status is `not_started` within 15 minutes of the start, or `in_progress`,
-  and only while `document.visibilityState === "visible"`. It refetches at once when the tab
-  becomes visible again. It never polls after `final`.
+- **Decision** (amended in Phase 2):
+  - The route waits for a request with `connection()` and fetches the feed with
+    `cache: "no-store"`. Under Cache Components a `fetch` revalidation would be prerendered into
+    the build.
+  - It answers with `Cache-Control: public, s-maxage=15, stale-while-revalidate=15`, and the
+    CDN does the caching.
+  - The client asks with `cache: "no-store"` every 30 s while the status is `not_started`
+    within 15 minutes of the start, `in_progress` or `finished` (a provisional list can still
+    change), and only while the tab is visible.
+  - It asks again at once when the tab becomes visible, and never after `final`.
 - **Rationale**: upstream changes every 2–5 minutes, so 30 s keeps the delay under 60 s
   (SC-002) while each visitor makes about 120 requests an hour, served from the CDN.
 - **Alternatives considered**: SSE or WebSockets. They gain nothing over a 5-minute upstream,

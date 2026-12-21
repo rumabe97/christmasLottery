@@ -10,6 +10,8 @@
   color: var(--ticket-ink);
   container-type: inline-size;
   display: grid;
+  /* One track that may shrink below its content: a long amount at 200 % text wraps, never clips. */
+  grid-template-columns: minmax(0, 1fr);
   mask: radial-gradient(circle at 0 50%, transparent var(--perforation), black calc(var(--perforation) + 0.5px)) 0 0 / 100%
     calc(var(--perforation) * 3);
   min-inline-size: 0;
@@ -37,6 +39,7 @@
 
 .body {
   display: grid;
+  min-inline-size: 0;
   gap: var(--space-03);
   padding: var(--space-05);
 }
@@ -55,6 +58,15 @@
   gap: var(--space-02);
   grid-template-columns: repeat(5, minmax(0, 1fr));
   max-inline-size: 22rem;
+}
+
+.spoken {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
 }
 
 .digit {
@@ -98,6 +110,111 @@
   display: flex;
   justify-content: flex-end;
   padding: var(--space-02) var(--space-04);
+}
+
+/* A number the draw has passed by: the paper goes quiet; its ink keeps its contrast. */
+.ticket[data-state='nothing'] {
+  background: var(--ticket-paper-sunken);
+  box-shadow: none;
+}
+
+.ticket[data-state='nothing'] .digit {
+  background: var(--ticket-paper);
+}
+
+/* A winner: a gold ring runs round the whole décimo, dark enough to see on the paper. */
+.ticket[data-state='won'] {
+  border-color: var(--ticket-ring);
+  box-shadow:
+    0 0 0 var(--ticket-ring-width) var(--ticket-ring),
+    var(--shadow-m);
+}
+
+.verdict {
+  color: var(--ticket-ink-soft);
+  font-size: var(--font-size-04);
+  font-weight: var(--font-weight-medium);
+}
+
+.outcome {
+  min-inline-size: 0;
+  animation: win var(--duration-enter) var(--ease-spring) both;
+  background: var(--ticket-foil);
+  border-radius: var(--radius-control);
+  color: var(--ticket-on-foil);
+  display: grid;
+  gap: var(--space-03);
+  padding: var(--space-04);
+}
+
+.outcomeLabel {
+  color: var(--ticket-on-foil);
+  font-size: var(--font-size-02);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.lines,
+.share {
+  display: grid;
+  gap: var(--space-02);
+}
+
+.lines div,
+.share div {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-01) var(--space-03);
+  justify-content: space-between;
+}
+
+.lines dt,
+.share dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.lines dd,
+.share dd {
+  /* An amount may break rather than clip when the card is narrow and the text is large. */
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.share {
+  border-block-start: 1px solid var(--ticket-on-foil);
+  padding-block-start: var(--space-03);
+}
+
+.share div:first-child dd {
+  font-size: var(--font-size-06);
+  font-weight: var(--font-weight-bold);
+}
+
+/* A card under 20rem (a 320 px phone at 200 % text): less padding, a smaller headline amount,
+   so the breakdown fits instead of being cut by the card's clip. */
+@container (inline-size < 20rem) {
+  .body {
+    padding: var(--space-03);
+  }
+
+  .outcome {
+    padding: var(--space-03);
+  }
+
+  .share div:first-child dd {
+    font-size: var(--font-size-04);
+  }
+}
+
+@keyframes win {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 @keyframes rise {

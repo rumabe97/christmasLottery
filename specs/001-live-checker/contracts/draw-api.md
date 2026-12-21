@@ -8,7 +8,9 @@
 - Public, by design: it serves only public results.
 - No query, no body, no cookies read. Any method other than GET → 405, from the framework.
 - **200**: `application/json`, a `DrawSnapshot` ([data-model.md](../data-model.md)).
-  `Cache-Control: public, s-maxage=30, stale-while-revalidate=30`.
+  `Cache-Control: public, s-maxage=15, stale-while-revalidate=15`: 15 s at the CDN plus
+  a 30 s poll keeps a published prize under a minute from the screen (SC-002). The page asks with
+  `cache: "no-store"` so the browser never answers a poll from its own cache.
 - **503**: `{ "code": "draw_unavailable" }` when the feed cannot be reached, a file fails
   validation, the reconciliation refuses it, or upstream takes more than 8 s.
   `Cache-Control: no-store`.

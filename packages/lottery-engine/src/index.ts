@@ -3,7 +3,7 @@ export type { NewTicket, Ticket } from './ticket';
 export { grossShare, shareOfDecimo } from './share';
 export { PRIZE_CATEGORIES, prizeCategorySchema } from './prizes';
 export type { PrizeCategory } from './prizes';
-export { EMPTY_SLOTS, SLOT_IDS, drawSlotsSchema, slotRecord } from './slots';
+export { EMPTY_SLOTS, SLOT_IDS, drawSlotsSchema, slotRecord, slotsFromRecord, drawnNumbers } from './slots';
 export type { DrawSlot, DrawSlots, SlotId, SlotRecord } from './slots';
 export { DRAW_STATUSES, MAX_PEDREA, MAX_UNRECONCILED, defaultStartsAt, drawSnapshotSchema, drawStatusSchema } from './draw';
 export type { DrawSnapshot, DrawStatus } from './draw';

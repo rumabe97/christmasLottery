@@ -5,7 +5,13 @@
   "language": {
     "repository": "en",
     "product": ["es", "en", "ca", "gl", "eu"],
-    "productPaths": ["apps/web/src/i18n/dictionaries/", "apps/web/src/app/[lang]/not-found.tsx", "apps/web/e2e/checker.spec.ts"]
+    "productPaths": [
+      "apps/web/src/i18n/dictionaries/",
+      "apps/web/src/app/[lang]/not-found.tsx",
+      "apps/web/e2e/checker.spec.ts",
+      "apps/web/e2e/live.spec.ts",
+      "apps/web/e2e/manual.spec.ts"
+    ]
   },
   "surfaces": [
     {

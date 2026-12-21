@@ -10,5 +10,15 @@
 - No accounts and no database: every test gets a fresh browser context, so the tickets kept
   in `localStorage` start empty. There is no isolation case between people to write until
   there are accounts — the device is the boundary.
-- From project 001 the draw's results are read server-side; tests set `DRAW_SOURCE=fixture`
-  so no run ever depends on the live feed.
+- From project 001 the draw's results are read server-side. Playwright starts `feed-stub.mjs`
+  (:4999, plain node) beside the app and points `DRAW_FEED_URL` at it, so no run ever
+  depends on the live feed. A test selects the stub's state (`not-started`, `partial`,
+  `final`, `down`) with `POST /__state?name=…`; the recorded draws are re-dated to 2026.
+  One worker, because both projects share the stub.
+
+| Suite | What it proves |
+| --- | --- |
+| `support.ts` | Not a suite: the helpers the draw suites share (stub state, held tickets, requests, the page's clock) |
+| `checker.spec.ts` | Languages, and a ticket added, kept across a reload and removed |
+| `manual.spec.ts` | Prizes entered by hand with the feed down: the way in stays reachable, a typed first prize pays a held ticket and is marked, the feed replaces it and says so, a duplicate or malformed number is refused with focus, and clearing removes the mark |
+| `live.spec.ts` | The live draw: waiting band, winners appearing without a reload, the final list and polling that stops, a feed that is down keeping the last good results, the provisional notice, and no request carrying a ticket number or a body |
