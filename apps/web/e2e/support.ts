@@ -1,0 +1,61 @@
+import { expect } from '@playwright/test';
+import type { Page, Request } from '@playwright/test';
+
+// What the suites about the draw share: the feed stub's state, the tickets a device already
+// holds, the requests a page makes, and the page's clock. The stub is e2e/feed-stub.mjs.
+
+export const STUB = 'http://127.0.0.1:4999';
+export const STORAGE_KEY = 'christmas-lottery:tickets:v1';
+export const POLL_MS = 30_000;
+// Ten minutes before the draw, in Madrid: inside the window where the page asks every 30 s.
+// The draw's year is the current one in Madrid, as the app and the stub take it.
+export const YEAR = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', year: 'numeric' }).format(new Date());
+export const JUST_BEFORE_THE_DRAW = new Date(`${YEAR}-12-22T08:50:00+01:00`);
+export const FRESH = 'public, s-maxage=15, stale-while-revalidate=15';
+
+export type StubState = 'not-started' | 'partial' | 'final' | 'down';
+
+export interface Held {
+  number: string;
+  wagerCents: number;
+}
+
+export async function feedIs(page: Page, name: StubState): Promise<void> {
+  const response = await page.request.post(`${STUB}/__state?name=${name}`);
+  expect(response.ok()).toBe(true);
+}
+
+/** Tickets as the device would already hold them, put in place before the page's scripts run. */
+export async function holding(page: Page, tickets: readonly Held[]): Promise<void> {
+  const stored = tickets.map((ticket, index) => ({ id: `held-${String(index)}`, ...ticket }));
+  await page.addInitScript(
+    ([key, value]) => {
+      if (window.localStorage.getItem(key) === null) window.localStorage.setItem(key, value);
+    },
+    [STORAGE_KEY, JSON.stringify(stored)] as const
+  );
+}
+
+/** Every request the page makes, to prove afterwards what it did not send. */
+export function recordRequests(page: Page): Request[] {
+  const seen: Request[] = [];
+  page.on('request', request => seen.push(request));
+  return seen;
+}
+
+export function drawRequests(seen: readonly Request[]): number {
+  return seen.filter(request => new URL(request.url()).pathname === '/api/draw').length;
+}
+
+/**
+ * The page's clock moves, one poll at a time, until what the test expects is on screen: a
+ * deadline, not a fixed number of polls, since a poll's answer lands a moment after its timer
+ * fires. The page asks with `cache: 'no-store'`, so no poll is answered from the browser's cache.
+ */
+export async function untilShown(page: Page, shown: () => Promise<void>, firstWaitMs = POLL_MS): Promise<void> {
+  await page.clock.runFor(firstWaitMs);
+  await expect(async () => {
+    await page.clock.runFor(POLL_MS);
+    await shown();
+  }).toPass({ timeout: 20_000 });
+}

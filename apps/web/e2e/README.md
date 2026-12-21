@@ -18,5 +18,7 @@
 
 | Suite | What it proves |
 | --- | --- |
+| `support.ts` | Not a suite: the helpers the draw suites share (stub state, held tickets, requests, the page's clock) |
 | `checker.spec.ts` | Languages, and a ticket added, kept across a reload and removed |
+| `manual.spec.ts` | Prizes entered by hand with the feed down: the way in stays reachable, a typed first prize pays a held ticket and is marked, the feed replaces it and says so, a duplicate or malformed number is refused with focus, and clearing removes the mark |
 | `live.spec.ts` | The live draw: waiting band, winners appearing without a reload, the final list and polling that stops, a feed that is down keeping the last good results, the provisional notice, and no request carrying a ticket number or a body |

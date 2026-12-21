@@ -1,64 +1,8 @@
 import { expect, test } from '@playwright/test';
-import type { Page, Request } from '@playwright/test';
+import { FRESH, JUST_BEFORE_THE_DRAW, POLL_MS, drawRequests, feedIs, holding, recordRequests, untilShown } from './support';
 
-// The live draw (project 001, US1 and US2). The feed is the stub of e2e/feed-stub.mjs: a test
-// selects the state it needs, and the page's own clock is moved instead of waiting 30 s.
-
-const STUB = 'http://127.0.0.1:4999';
-const STORAGE_KEY = 'christmas-lottery:tickets:v1';
-const POLL_MS = 30_000;
-// Ten minutes before the draw, in Madrid: inside the window where the page asks every 30 s.
-// The draw's year is the current one in Madrid, as the app and the stub take it.
-const YEAR = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', year: 'numeric' }).format(new Date());
-const JUST_BEFORE_THE_DRAW = new Date(`${YEAR}-12-22T08:50:00+01:00`);
-const FRESH = 'public, s-maxage=15, stale-while-revalidate=15';
-
-type StubState = 'not-started' | 'partial' | 'final' | 'down';
-
-interface Held {
-  number: string;
-  wagerCents: number;
-}
-
-async function feedIs(page: Page, name: StubState): Promise<void> {
-  const response = await page.request.post(`${STUB}/__state?name=${name}`);
-  expect(response.ok()).toBe(true);
-}
-
-/** Tickets as the device would already hold them, put in place before the page's scripts run. */
-async function holding(page: Page, tickets: readonly Held[]): Promise<void> {
-  const stored = tickets.map((ticket, index) => ({ id: `held-${String(index)}`, ...ticket }));
-  await page.addInitScript(
-    ([key, value]) => {
-      if (window.localStorage.getItem(key) === null) window.localStorage.setItem(key, value);
-    },
-    [STORAGE_KEY, JSON.stringify(stored)] as const
-  );
-}
-
-/** Every request the page makes, to prove afterwards what it did not send. */
-function recordRequests(page: Page): Request[] {
-  const seen: Request[] = [];
-  page.on('request', request => seen.push(request));
-  return seen;
-}
-
-function drawRequests(seen: readonly Request[]): number {
-  return seen.filter(request => new URL(request.url()).pathname === '/api/draw').length;
-}
-
-/**
- * The page's clock moves, one poll at a time, until what the test expects is on screen: a
- * deadline, not a fixed number of polls, since a poll's answer lands a moment after its timer
- * fires. The page asks with `cache: 'no-store'`, so no poll is answered from the browser's cache.
- */
-async function untilShown(page: Page, shown: () => Promise<void>, firstWaitMs = POLL_MS): Promise<void> {
-  await page.clock.runFor(firstWaitMs);
-  await expect(async () => {
-    await page.clock.runFor(POLL_MS);
-    await shown();
-  }).toPass({ timeout: 20_000 });
-}
+// The live draw (project 001, US1 and US2). Each test selects the stub's state it needs, and the
+// page's own clock is moved instead of waiting 30 s.
 
 test.describe('the live draw', () => {
   test('before the draw: a band with the start, tickets waiting and no prize lines', async ({ page }) => {
