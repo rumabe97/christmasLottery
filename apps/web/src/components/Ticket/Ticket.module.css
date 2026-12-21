@@ -100,6 +100,91 @@
   padding: var(--space-02) var(--space-04);
 }
 
+/* A number the draw has passed by: the paper goes quiet; its ink keeps its contrast. */
+.ticket[data-state='nothing'] {
+  background: var(--ticket-paper-sunken);
+  box-shadow: none;
+}
+
+.ticket[data-state='nothing'] .digit {
+  background: var(--ticket-paper);
+}
+
+/* A winner: the gold of the band runs round the whole décimo. */
+.ticket[data-state='won'] {
+  border-color: var(--ticket-foil-solid);
+  box-shadow:
+    0 0 0 var(--focus-ring-width) var(--ticket-foil-solid),
+    var(--shadow-m);
+}
+
+.verdict {
+  color: var(--ticket-ink-soft);
+  font-size: var(--font-size-04);
+  font-weight: var(--font-weight-medium);
+}
+
+.outcome {
+  animation: win var(--duration-enter) var(--ease-spring) both;
+  background: var(--ticket-foil);
+  border-radius: var(--radius-control);
+  color: var(--ticket-on-foil);
+  display: grid;
+  gap: var(--space-03);
+  padding: var(--space-04);
+}
+
+.outcomeLabel {
+  color: var(--ticket-on-foil);
+  font-size: var(--font-size-02);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.lines,
+.share {
+  display: grid;
+  gap: var(--space-02);
+}
+
+.lines div,
+.share div {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-01) var(--space-03);
+  justify-content: space-between;
+}
+
+.lines dt,
+.share dt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.lines dd,
+.share dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.share {
+  border-block-start: 1px solid var(--ticket-on-foil);
+  padding-block-start: var(--space-03);
+}
+
+.share div:first-child dd {
+  font-size: var(--font-size-06);
+  font-weight: var(--font-weight-bold);
+}
+
+@keyframes win {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

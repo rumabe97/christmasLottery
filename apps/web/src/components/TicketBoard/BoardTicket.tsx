@@ -1,0 +1,39 @@
+import type { DrawStatus, Ticket as StoredTicket, TicketResult } from '@christmas-lottery/lottery-engine';
+import { DECIMO_PRICE_CENTS } from '@christmas-lottery/lottery-engine';
+import type { Dictionary } from '@/i18n/dictionaries/es';
+import { fill, formatEuros } from '@/i18n/format';
+import type { Locale } from '@/i18n/locales';
+import { Ticket } from '../Ticket/Ticket';
+import { TicketOutcome } from '../Ticket/TicketOutcome';
+import styles from './TicketBoard.module.css';
+
+interface BoardTicketProps {
+  ticket: StoredTicket;
+  /** What the engine found for it; undefined until there is a draw. */
+  result: TicketResult | undefined;
+  status: DrawStatus | undefined;
+  locale: Locale;
+  text: Pick<Dictionary, 'board' | 'ticket' | 'prize'>;
+  onRemove: () => void;
+}
+
+/** One stored ticket on the board: the décimo, what it has won, and its one action. */
+export function BoardTicket({ ticket, result, status, locale, text, onRemove }: BoardTicketProps) {
+  return (
+    <Ticket
+      digits={ticket.number}
+      price={formatEuros(DECIMO_PRICE_CENTS, locale)}
+      wager={formatEuros(ticket.wagerCents, locale)}
+      labels={text.ticket}
+      state={result?.state}
+      outcome={
+        result && status ? <TicketOutcome result={result} status={status} locale={locale} text={text.ticket} prizes={text.prize} /> : null
+      }
+      action={
+        <button type="button" className={styles.remove} onClick={onRemove}>
+          {fill(text.board.remove, { number: ticket.number })}
+        </button>
+      }
+    />
+  );
+}
