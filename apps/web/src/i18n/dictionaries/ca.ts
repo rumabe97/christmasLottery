@@ -126,6 +126,6 @@ export const ca: Dictionary = {
   },
   footer: {
     privacy: 'Els teus números no surten d’aquest dispositiu.',
-    device: 'El tema i l’historial es guarden només en aquest dispositiu.'
+    device: 'El tema triat només es desa en aquest dispositiu.'
   }
 };

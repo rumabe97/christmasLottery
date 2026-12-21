@@ -32,7 +32,8 @@ export function formatSignedEuros(cents: number, locale: Locale): string {
 
 /** A share as the language writes a percentage: 0.5 is "50 %" in Spanish, "50%" in English. */
 export function formatPercent(share: number, locale: Locale): string {
-  return new Intl.NumberFormat(locale, { maximumFractionDigits: 1, style: 'percent' }).format(share);
+  // A decimal helps under 100 %; above it, "888.888,9 %" is only noise.
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: share >= 1 ? 0 : 1, style: 'percent' }).format(share);
 }
 
 /** A moment's date as the language writes it, in Madrid: "22 de diciembre". */

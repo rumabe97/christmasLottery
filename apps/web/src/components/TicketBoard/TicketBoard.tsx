@@ -1,7 +1,7 @@
 'use client';
 
 import type { DrawSnapshot, NewTicket, Ticket as StoredTicket } from '@christmas-lottery/lottery-engine';
-import { balance, checkTicket, totals } from '@christmas-lottery/lottery-engine';
+import { balance, checkTicket } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill, formatEuros, plural } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
@@ -43,14 +43,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
   return (
     <div className={styles.board}>
       <BoardStatus locale={locale} text={text} draw={draw} announcement={announcement} onSaved={onSaved} />
-      {tickets.length > 0 ? (
-        <Balance
-          balance={balance(tickets, results, drawStatus)}
-          won={totals(results, drawStatus).won}
-          locale={locale}
-          text={text.balance}
-        />
-      ) : null}
+      {tickets.length > 0 ? <Balance balance={balance(tickets, results, drawStatus)} locale={locale} text={text.balance} /> : null}
       <TicketForm
         locale={locale}
         text={text.form}

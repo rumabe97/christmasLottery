@@ -15,6 +15,8 @@ export interface Balance {
   netBalanceCents: ExactCents;
   /** The share of what was played that came back before tax: 0.5 is half, 2 is double; 0 with nothing played. */
   recovered: number;
+  /** How many tickets won something. */
+  won: number;
   /** False before the draw: nothing is known yet, so there is no loss to show. */
   known: boolean;
   /** True until the list is final: the amounts may still grow. */
@@ -38,6 +40,7 @@ export function balance(tickets: readonly NewTicket[], results: readonly TicketR
     grossBalanceCents: minus(sum.grossCents, playedCents),
     netBalanceCents: minus(sum.netCents, playedCents),
     recovered: playedCents === 0 ? 0 : Number(sum.grossCents.numerator) / Number(sum.grossCents.denominator) / playedCents,
+    won: sum.won,
     known: status !== 'not_started',
     partial: sum.partial
   };

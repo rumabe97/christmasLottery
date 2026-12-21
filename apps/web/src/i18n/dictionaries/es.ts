@@ -128,7 +128,7 @@ export const es = {
   },
   footer: {
     privacy: 'Tus números no salen de este dispositivo.',
-    device: 'El tema y el historial se guardan solo en este dispositivo.'
+    device: 'El tema elegido se guarda solo en este dispositivo.'
   }
 };
 

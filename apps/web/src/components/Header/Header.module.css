@@ -3,7 +3,7 @@
 .trigger {
   align-items: center;
   background: transparent;
-  border: var(--border-width-interactive) solid var(--border-01);
+  border: var(--border-width-interactive) solid var(--border-interactive);
   border-radius: var(--radius-full);
   color: var(--foreground-01);
   cursor: pointer;
@@ -175,4 +175,13 @@
   flex: none;
   inline-size: 1.125em;
   margin: 0;
+}
+
+/* A phone at 200 % text (under 20rem): the rows give their padding to the words, so a long
+   label such as `Automatikoa` stays whole. */
+@media (width < 20rem) {
+  .option {
+    gap: var(--space-02);
+    padding-inline: var(--space-02);
+  }
 }

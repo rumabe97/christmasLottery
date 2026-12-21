@@ -7,13 +7,23 @@ import type { ThemeChoice } from './theme';
 
 const store = storageSubscription(THEME_STORAGE_KEY);
 
+// Storage can refuse (a private window, a full quota): the theme then stays automatic, as the
+// inline script does, instead of breaking the page.
 function stored(): ThemeChoice {
-  return parseTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
+  try {
+    return parseTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
+  } catch {
+    return 'auto';
+  }
 }
 
 function choose(choice: ThemeChoice): void {
-  if (choice === 'auto') window.localStorage.removeItem(THEME_STORAGE_KEY);
-  else window.localStorage.setItem(THEME_STORAGE_KEY, choice);
+  try {
+    if (choice === 'auto') window.localStorage.removeItem(THEME_STORAGE_KEY);
+    else window.localStorage.setItem(THEME_STORAGE_KEY, choice);
+  } catch {
+    // Not kept, but still applied to this page.
+  }
   applyTheme(document.documentElement, choice);
   store.notify();
 }

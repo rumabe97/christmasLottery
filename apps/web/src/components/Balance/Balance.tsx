@@ -9,8 +9,6 @@ import styles from './Balance.module.css';
 
 interface BalanceProps {
   balance: BalanceFigures;
-  /** How many tickets won something. */
-  won: number;
   locale: Locale;
   text: Dictionary['balance'];
 }
@@ -19,7 +17,7 @@ interface BalanceProps {
  * The overall answer: what was played against what was won, before and after tax, as the engine
  * summed it. Before the draw it shows what was played and no loss; during it, that it may grow.
  */
-export function Balance({ balance, won, locale, text }: BalanceProps) {
+export function Balance({ balance, locale, text }: BalanceProps) {
   const headingId = useId();
   const tag = balance.known ? (balance.partial ? text.provisional : undefined) : text.notKnownTag;
   const played = (
@@ -57,7 +55,7 @@ export function Balance({ balance, won, locale, text }: BalanceProps) {
             </div>
           </dl>
           <p className={styles.note}>
-            {plural(text.won, won, locale)}
+            {plural(text.won, balance.won, locale)}
             {balance.partial ? ` · ${text.mayGrow}` : null}
           </p>
         </>

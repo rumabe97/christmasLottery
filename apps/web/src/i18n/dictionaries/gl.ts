@@ -126,6 +126,6 @@ export const gl: Dictionary = {
   },
   footer: {
     privacy: 'Os teus números non saen deste dispositivo.',
-    device: 'O tema e o historial gárdanse só neste dispositivo.'
+    device: 'O tema escollido gárdase só neste dispositivo.'
   }
 };

@@ -126,6 +126,6 @@ export const eu: Dictionary = {
   },
   footer: {
     privacy: 'Zure zenbakiak ez dira gailu honetatik ateratzen.',
-    device: 'Gaia eta historia gailu honetan bakarrik gordetzen dira.'
+    device: 'Aukeratutako gaia gailu honetan bakarrik gordetzen da.'
   }
 };

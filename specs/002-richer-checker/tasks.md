@@ -20,24 +20,24 @@ quality-reviewer · opus @ high.
 - [x] T001 [US1] `packages/lottery-engine/src/balance.ts` + tests: `balance()` per
   data-model; the first prize on a 20 € décimo gives 400,000 € before tax and 328,000 € after,
   with balances of 399,980 € and 327,980 €.
-- [ ] T002 [US1] `components/Balance/`: the band. It shows played, won before and after tax,
+- [x] T002 [US1] `components/Balance/`: the band. It shows played, won before and after tax,
   both balances with the sign and the colour of a gain or a loss (zero is neutral), and the
   share recovered. It says "provisional" during the draw and "not known yet" before it. It
   replaces `BoardTotals`. Dictionaries in all five languages.
-- [ ] T003 [US2] `components/Header/`: `LanguageMenu` (links to `/{lang}`, each language in
+- [x] T003 [US2] `components/Header/`: `LanguageMenu` (links to `/{lang}`, each language in
   its own name, the current one marked with `aria-current`) and `ThemeMenu` (four choices,
   a radio group). Both are in the page's header.
-- [ ] T004 [US2] The theme system:
+- [x] T004 [US2] The theme system:
   - `lib/theme.ts` with its tests and `use-theme.ts`;
   - the inline script in `app/[lang]/layout.tsx`, with `suppressHydrationWarning` on
     `<html>`;
   - `styles/themes.css` with Christmas light and dark;
   - the `@media (prefers-color-scheme)` blocks in `variables.css` moved to `light-dark()`.
-- [ ] T005 [US2] `scripts/check-contrast.mjs`: every pair in the default and Christmas
+- [x] T005 [US2] `scripts/check-contrast.mjs`: every pair in the default and Christmas
   palettes, light and dark.
-- [ ] T006 Decision 0007; `apps/web/AGENTS.md` (themes, the new components); the footer's
+- [x] T006 Decision 0007; `apps/web/AGENTS.md` (themes, the new components); the footer's
   privacy sentence.
-- [ ] T007 [US1][US2] `e2e/`: the balance for a winning and a losing set; the language menu
+- [x] T007 [US1][US2] `e2e/`: the balance for a winning and a losing set; the language menu
   without script; a reload in dark paints dark (no flash: the attribute is present in the first
   HTML response's DOM, before hydration); Christmas in light and dark.
 

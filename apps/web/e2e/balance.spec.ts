@@ -44,6 +44,16 @@ test.describe('the overall balance', () => {
     });
   }
 
+  test('a refund only gives an even balance, and all of what was played comes back', async ({ page }) => {
+    // 00002 ends in the first prize's last digit: the refund, the price of the décimo.
+    const band = await openWith(page, 'final', [{ number: '00002', wagerCents: 2000 }]);
+    await expect(figure(band, 'Premios antes de impuestos')).toHaveText('20,00 €');
+    await expect(figure(band, 'Balance antes de impuestos')).toHaveText('0,00 €');
+    await expect(result(band, 'Balance antes de impuestos')).toHaveAttribute('data-tone', 'even');
+    await expect(result(band, 'Balance antes de impuestos')).toContainText('Ni ganas ni pierdes');
+    await expect(figure(band, 'Recuperado')).toHaveText(/^100\s%\sde lo jugado$/u);
+  });
+
   test('a losing set at the final feed shows a loss of what was played', async ({ page }) => {
     const band = await openWith(page, 'final', [{ number: '00001', wagerCents: 2000 }]);
     await expect(figure(band, 'Jugado')).toHaveText('20,00 €');

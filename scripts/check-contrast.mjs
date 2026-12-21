@@ -27,6 +27,9 @@ const PAIRS = [
   ...['--foreground-01', '--foreground-02', '--foreground-03'].flatMap(fg => SURFACES.map(bg => ({ bg, fg, kind: 'text' }))),
   ...SURFACES.map(bg => ({ bg, fg: '--color-brand-11', kind: 'text' })),
   ...SURFACES.map(bg => ({ bg, fg: '--color-error-text', kind: 'text' })),
+  ...SURFACES.map(bg => ({ bg, fg: '--color-warning-text', kind: 'text' })),
+  // The focus ring round whatever has the keyboard, on every ground it is drawn on.
+  ...SURFACES.map(bg => ({ bg, fg: '--focus-ring-color', kind: 'edge' })),
   // A gain in the balance (components/Balance), in its words and its edge, on the result's ground and the page.
   ...SURFACES.map(bg => ({ bg, fg: '--color-success-text', kind: 'text' })),
   { bg: '--color-brand-fill', fg: '--color-on-brand-fill', kind: 'text' },

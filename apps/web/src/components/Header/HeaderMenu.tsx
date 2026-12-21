@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import styles from './Header.module.css';
 
@@ -15,20 +15,30 @@ interface HeaderMenuProps {
 /**
  * A button that opens a panel, with the platform's popover: it opens, closes on Escape or a tap
  * outside, sits above everything (nothing can clip it) and needs no script, so the language
- * links work in a browser that runs none. A client component only for its id.
+ * links work in a browser that runs none. A client component for its id and its open state.
  */
 export function HeaderMenu({ anchor, trigger, children }: HeaderMenuProps) {
   const id = useId();
+  // The popover's own state, mirrored so the button can say whether its panel is open.
+  const [open, setOpen] = useState(false);
 
   return (
     <>
-      <button type="button" className={styles.trigger} data-anchor={anchor} popoverTarget={id}>
+      <button type="button" className={styles.trigger} data-anchor={anchor} popoverTarget={id} aria-expanded={open}>
         {trigger}
         <svg className={styles.chevron} viewBox="0 0 20 20" aria-hidden="true">
           <path d="M5 8l5 5 5-5" />
         </svg>
       </button>
-      <div id={id} popover="auto" className={styles.panel} data-anchor={anchor}>
+      <div
+        id={id}
+        popover="auto"
+        className={styles.panel}
+        data-anchor={anchor}
+        onToggle={event => {
+          setOpen(event.newState === 'open');
+        }}
+      >
         {children}
       </div>
     </>

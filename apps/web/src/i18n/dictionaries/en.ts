@@ -125,6 +125,6 @@ export const en: Dictionary = {
   },
   footer: {
     privacy: 'Your numbers never leave this device.',
-    device: 'Your theme and history are kept on this device only.'
+    device: 'Your theme is kept on this device only.'
   }
 };
