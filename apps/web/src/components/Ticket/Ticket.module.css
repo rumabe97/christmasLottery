@@ -210,6 +210,21 @@
   }
 }
 
+/* Under 12rem only with large text: tighter still, so even an amount with no space in it
+   (`€400,000.00`) keeps its digits on one line. */
+@container (inline-size < 12rem) {
+  .body,
+  .outcome {
+    padding: var(--space-02);
+  }
+
+  .lines dd,
+  .share dd,
+  .share div:first-child dd {
+    font-size: var(--font-size-03);
+  }
+}
+
 @keyframes win {
   from {
     opacity: 0;

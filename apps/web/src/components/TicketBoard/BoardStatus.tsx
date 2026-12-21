@@ -18,10 +18,12 @@ interface BoardStatusProps {
   text: Pick<Dictionary, 'draw' | 'manual'>;
   draw: DrawState;
   announcement: string;
+  /** Prizes were just saved by hand: what they win is news to announce. */
+  onSaved: () => void;
 }
 
 /** The draw's status band with what hand entry adds to it: its door, its mark and the notice of a replaced entry. */
-export function BoardStatus({ locale, text, draw, announcement }: BoardStatusProps) {
+export function BoardStatus({ locale, text, draw, announcement, onSaved }: BoardStatusProps) {
   const { manual, save, clear } = useManualDraw();
   // Saving or clearing changes tickets far below the button: say so where a screen reader listens.
   const [notice, setNotice] = useState<string>();
@@ -56,6 +58,7 @@ export function BoardStatus({ locale, text, draw, announcement }: BoardStatusPro
           initial={manual?.slots}
           onSave={slots => {
             save(slots);
+            onSaved();
             tell(text.manual.saved);
           }}
           onClear={() => {

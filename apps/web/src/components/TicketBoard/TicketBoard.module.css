@@ -33,6 +33,7 @@
 }
 
 .sums {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-03) var(--space-07);
@@ -122,4 +123,12 @@
 
 .undo:hover {
   background: var(--color-hover);
+}
+
+/* Totals narrower than 10rem (a 320 px phone at 200 % text): the amounts shrink so their digits
+   stay on one line instead of breaking inside the number. */
+@container (inline-size < 10rem) {
+  .sums dd {
+    font-size: var(--font-size-04);
+  }
 }

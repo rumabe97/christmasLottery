@@ -165,3 +165,15 @@
     (`docs/reference/deployment.md` § 7);
   - the legal review.
 - **Project 001 is closed**, apart from the phone check on the morning of the draw.
+
+## Final review of what is live (2026-12-21)
+
+- The accessibility probe ran on `main` at c62c08f: 312 screens (5 languages × 320, 390 and
+  1280 px × light and dark, in every draw and hand-entry state, plus 200 % text). It found no
+  P0 and no P1, and two P2s, both fixed in PR #7:
+  - a win produced by a hand entry was never announced, because there was no check before the
+    save; a save now counts as news, and an e2e case covers it;
+  - at 200 % text, amounts broke inside their digits (`400.000,` / `00 €`); container queries
+    now size the totals and the décimo's breakdown so the digits stay together.
+- The lead measured every `dd` holding an amount, character by character, at 320 px with
+  200 % text, in all five languages: no break inside a number, and no element past its card.

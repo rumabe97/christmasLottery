@@ -61,6 +61,9 @@ test.describe('prizes entered by hand', () => {
     await expect(ticket).toContainText('400.000,00 €');
     await expect(ticket).toContainText('Apuntado a mano');
     await expect(page.locator('[data-status]').getByText('Apuntado a mano')).toBeVisible();
+    await expect(page.locator('[data-announcer]')).toContainText('Premios guardados');
+    await page.clock.runFor(6000);
+    await expect(page.locator('[data-announcer]')).toContainText('79432');
 
     await page.reload();
     await expect(page.locator('article', { hasText: '79432' })).toContainText('Apuntado a mano');
