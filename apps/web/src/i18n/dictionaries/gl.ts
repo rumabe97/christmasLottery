@@ -48,8 +48,8 @@ export const gl: Dictionary = {
     status: {
       notStarted: 'O sorteo comeza o {date} ás {time}',
       inProgress: 'O sorteo está en marcha',
-      finished: 'O sorteo rematou · lista provisional',
-      final: 'O sorteo rematou · lista completa'
+      finished: 'O sorteo rematou · lista provisional',
+      final: 'O sorteo rematou · lista completa'
     },
     updated: 'Actualizado ás {time}',
     provisional: 'Resultados provisionais, non oficiais. Compróbaos coa lista oficial de Loterías y Apuestas del Estado.',
@@ -79,7 +79,7 @@ export const gl: Dictionary = {
     gross: 'Premios',
     net: 'Neto',
     won: { one: '{count} número premiado', other: '{count} números premiados' },
-    mayGrow: 'Pode medrar mentres siga o sorteo.'
+    mayGrow: 'Pode aumentar mentres siga o sorteo.'
   },
   footer: {
     privacy: 'Os teus números non saen deste dispositivo.'

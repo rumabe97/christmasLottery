@@ -35,7 +35,7 @@ export const eu: Dictionary = {
     numberLabel: 'Zenbakia',
     priceLabel: 'Dezimoaren prezioa',
     wagerLabel: 'Jokatuta',
-    prizesLabel: 'Sariak dezimoko',
+    prizesLabel: 'Sariak dezimo bakoitzeko',
     share: 'Dagokizuna',
     net: 'Garbia, atxikipenaren ondoren',
     nothing: 'Saririk ez',
@@ -48,8 +48,8 @@ export const eu: Dictionary = {
     status: {
       notStarted: 'Zozketaren hasiera: {date}, {time}',
       inProgress: 'Zozketa martxan dago',
-      finished: 'Zozketa amaitu da · behin-behineko zerrenda',
-      final: 'Zozketa amaitu da · zerrenda osoa'
+      finished: 'Zozketa amaitu da · behin-behineko zerrenda',
+      final: 'Zozketa amaitu da · zerrenda osoa'
     },
     updated: 'Eguneratuta: {time}',
     provisional: 'Behin-behineko emaitzak, ez ofizialak. Egiaztatu Loterías y Apuestas del Estadoren zerrenda ofizialarekin.',

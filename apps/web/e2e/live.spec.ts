@@ -109,7 +109,7 @@ test.describe('the live draw', () => {
     await expect(near).toContainText('Te corresponde');
     await expect(near).toContainText('525,00 €');
 
-    await expect(page.locator('[aria-live="polite"]')).toContainText('ha ganado');
+    await expect(page.locator('[data-announcer]')).toContainText('ha ganado');
     await expect(page.getByText('Puede subir mientras siga el sorteo.')).toBeVisible();
     await expect(page.getByText('2 números premiados')).toBeVisible();
   });

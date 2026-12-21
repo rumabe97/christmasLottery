@@ -36,6 +36,7 @@ describe('formatDrawDate and formatDrawTime', () => {
   it('give the draw’s date and time in Madrid, whatever the reader’s zone', () => {
     expect(formatDrawDate(start, 'es')).toBe('22 de diciembre');
     expect(formatDrawDate(start, 'en')).toBe('December 22');
+    expect(formatDrawDate(start, 'eu')).toBe('abenduaren 22a');
     expect(formatDrawTime(start, 'es')).toBe('09:00');
     expect(formatDrawTime('2026-12-22T10:18:00Z', 'es')).toBe('11:18');
   });

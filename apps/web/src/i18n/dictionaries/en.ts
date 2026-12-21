@@ -48,8 +48,8 @@ export const en: Dictionary = {
     status: {
       notStarted: 'The draw starts on {date} at {time}',
       inProgress: 'The draw is under way',
-      finished: 'The draw is over · provisional list',
-      final: 'The draw is over · full list'
+      finished: 'The draw is over · provisional list',
+      final: 'The draw is over · full list'
     },
     updated: 'Updated at {time}',
     provisional: 'Provisional, unofficial results. Check them against the official list from Loterías y Apuestas del Estado.',
