@@ -38,7 +38,9 @@ export function Ticket({ digits, price, wager, labels, state, outcome, action }:
       </header>
       <div className={styles.body}>
         <p className={styles.numberLabel}>{labels.numberLabel}</p>
-        <p className={styles.number} aria-label={digits.length === BOXES ? digits : undefined}>
+        <p className={styles.number}>
+          {/* The boxes are drawn for the eye; a screen reader reads the number once, whole. */}
+          {digits.length === BOXES ? <span className={styles.spoken}>{digits}</span> : null}
           {boxes.map((digit, index) => (
             // The position is the identity of a box: five, always in the same order.
             <span key={index} className={styles.digit} data-empty={digit === '' || undefined} aria-hidden="true">

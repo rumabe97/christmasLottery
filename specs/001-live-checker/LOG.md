@@ -51,3 +51,47 @@
     computes an amount.
   - `packages/lottery-engine/fixtures/` is in `.prettierignore`, so the recorded files stay
     byte-identical.
+
+## Phase 2 — Live results on every décimo (2026-12-21)
+
+- **Executor**:
+  - frontend (opus, medium) built the route, the polling, the components and the dictionaries;
+  - tests (sonnet) built the feed stub and `e2e/live.spec.ts`;
+  - accessibility (sonnet) ran the probe; quality-reviewer (opus, high) scored the phase;
+  - the lead fixed the review findings.
+- **Result**: done, in draft PR #2 (stacked on #1).
+- **Evidence**:
+  - `node .claude/skills/release/scripts/gate.mjs --full` is green, e2e included. The live
+    suite covers:
+    - pending → won without a reload;
+    - the final list and its totals;
+    - the feed down, with the 503 `no-store`;
+    - the 200 cache header;
+    - a hidden tab sending no request and catching up when visible;
+    - no request carrying a ticket.
+  - The probe covered 5 languages × 320, 390 and 1280 px × light and dark, with no overflow at
+    normal text size. The live region announced exactly one win over a partial → final
+    sequence. Reduced motion stops the win animation.
+- **Reviews**:
+  - Accessibility: one P0 (the Basque header clipped at 320 px with 200 % text) and two P1s (a
+    ticket's number never reached a screen reader; the light-mode won ring at 1.7:1). All three
+    are fixed.
+  - Quality: FAIL at correctness 7, then fixed:
+    - the e2e is no longer pinned to 2026;
+    - the headers are asserted;
+    - the hidden-tab test is added;
+    - the Basque date reads "abenduaren 22a";
+    - the CDN cache drops to 15 s so SC-002 holds;
+    - a failing feed is now announced politely;
+    - the status lines no longer wrap before their dot.
+- **Not seen**: a real phone with VoiceOver or TalkBack, and a live 2026 draw.
+- **Deviations from plan**:
+  - The route uses `connection()` + `no-store` instead of `fetch` revalidation (Cache
+    Components), and the CDN caches 15 s, not 30. The contract and research §4 are amended.
+  - Polling continues while the list is `finished` (provisional).
+  - The provisional notice stays even on the final list: the feed is a republication, not the
+    official list (product invariant 4).
+- **Decisions**: none new.
+- **Notes for the next phase**:
+  - `DrawStatus` has an `action` slot for the hand-entry button.
+  - There are two polite live regions; the page's only `role="status"` is the undo notice.

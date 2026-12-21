@@ -72,13 +72,14 @@ export function DrawStatus({ locale, draw, text, announcement, action, byHand, r
     <div className={styles.band} data-status={snapshot?.status} data-unavailable={unavailable || undefined}>
       {snapshot || waiting ? <Summary snapshot={snapshot} locale={locale} text={text} /> : null}
       {showsResults ? <p className={styles.provisional}>{text.provisional}</p> : null}
-      {unavailable ? <p className={styles.unavailable}>{text.unavailable}</p> : null}
+      {/* Always mounted, so a feed that fails mid-session is read out (not role="status": the
+          board's undo notice is the page's status). */}
+      <div aria-live="polite">{unavailable ? <p className={styles.unavailable}>{text.unavailable}</p> : null}</div>
       <Notes byHand={byHand} replaced={replaced} />
       {action}
-      {/* Not role="status": the board's undo notice is the page's status; this only says what was won. */}
-      <p className={styles.announcer} aria-live="polite">
+      <div className={styles.announcer} aria-live="polite" data-announcer>
         {announcement}
-      </p>
+      </div>
     </div>
   );
 }

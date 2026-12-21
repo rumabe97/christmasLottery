@@ -27,7 +27,9 @@ export function formatEuros(cents: number, locale: Locale): string {
 
 /** A moment's date as the language writes it, in Madrid: "22 de diciembre". */
 export function formatDrawDate(iso: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: DRAW_TIME_ZONE }).format(new Date(iso));
+  const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: DRAW_TIME_ZONE }).format(new Date(iso));
+  // ICU writes the Basque day as "22(a)", leaving the suffix to the reader; Basque writes "22a".
+  return locale === 'eu' ? date.replace('(a)', 'a') : date;
 }
 
 /** A moment's time of day, in Madrid: "09:00". */

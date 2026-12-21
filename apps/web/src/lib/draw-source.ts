@@ -7,6 +7,8 @@ import { readDraw } from './draw-feed';
 const TIMEOUT_MS = 8000;
 
 class FeedHttpError extends Error {
+  override readonly name = 'FeedHttpError';
+
   constructor(readonly status: number) {
     super(`feed answered ${String(status)}`);
   }

@@ -57,6 +57,15 @@
   max-inline-size: 22rem;
 }
 
+.spoken {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
 .digit {
   aspect-ratio: 3 / 4;
   background: var(--ticket-paper-sunken);
@@ -110,11 +119,11 @@
   background: var(--ticket-paper);
 }
 
-/* A winner: the gold of the band runs round the whole décimo. */
+/* A winner: a gold ring runs round the whole décimo, dark enough to see on the paper. */
 .ticket[data-state='won'] {
-  border-color: var(--ticket-foil-solid);
+  border-color: var(--ticket-ring);
   box-shadow:
-    0 0 0 var(--focus-ring-width) var(--ticket-foil-solid),
+    0 0 0 var(--ticket-ring-width) var(--ticket-ring),
     var(--shadow-m);
 }
 

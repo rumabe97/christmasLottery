@@ -50,8 +50,8 @@ export const es = {
     status: {
       notStarted: 'El sorteo empieza el {date} a las {time}',
       inProgress: 'El sorteo está en marcha',
-      finished: 'El sorteo ha terminado · lista provisional',
-      final: 'El sorteo ha terminado · lista completa'
+      finished: 'El sorteo ha terminado · lista provisional',
+      final: 'El sorteo ha terminado · lista completa'
     },
     updated: 'Actualizado a las {time}',
     provisional: 'Resultados provisionales, no oficiales. Compruébalos con la lista oficial de Loterías y Apuestas del Estado.',

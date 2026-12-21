@@ -48,8 +48,8 @@ export const ca: Dictionary = {
     status: {
       notStarted: 'El sorteig comença el {date} a les {time}',
       inProgress: 'El sorteig està en marxa',
-      finished: 'El sorteig ha acabat · llista provisional',
-      final: 'El sorteig ha acabat · llista completa'
+      finished: 'El sorteig ha acabat · llista provisional',
+      final: 'El sorteig ha acabat · llista completa'
     },
     updated: 'Actualitzat a les {time}',
     provisional: 'Resultats provisionals, no oficials. Comprova’ls amb la llista oficial de Loterías y Apuestas del Estado.',
