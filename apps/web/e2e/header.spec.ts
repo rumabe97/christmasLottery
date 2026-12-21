@@ -9,6 +9,9 @@ const THEME_KEY = 'christmas-lottery:theme:v1';
 
 async function chooseTheme(page: Page, name: string): Promise<void> {
   const radio = page.getByRole('radio', { name });
+  // A radio checked before hydration is set back to the stored choice when React takes over:
+  // the button states aria-expanded only once the page has hydrated.
+  await expect(page.getByRole('button', { name: /^Tema/u })).toHaveAttribute('aria-expanded', /^(true|false)$/u);
   // A popover stays open after a choice, and its button would close it.
   if (!(await radio.isVisible())) await page.getByRole('button', { name: /^Tema/u }).click();
   await radio.check();
