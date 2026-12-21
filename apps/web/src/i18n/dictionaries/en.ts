@@ -71,6 +71,8 @@ export const en: Dictionary = {
     },
     save: 'Save',
     clear: 'Clear what I entered',
+    saved: 'Prizes saved. Your tickets are now checked against them.',
+    cleared: 'The prizes you entered by hand are cleared.',
     enteredByHand: 'Entered by hand',
     replaced: 'The results have replaced what you entered in: {slots}.',
     errorFormat: 'Enter a five-digit number, from 00000 to 99999, or leave it empty.',

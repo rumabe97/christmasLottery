@@ -74,6 +74,8 @@ export const es = {
     },
     save: 'Guardar',
     clear: 'Borrar lo apuntado',
+    saved: 'Premios guardados. Tus décimos ya están comprobados con ellos.',
+    cleared: 'Has borrado los premios apuntados a mano.',
     enteredByHand: 'Apuntado a mano',
     replaced: 'Los resultados han sustituido lo que apuntaste en: {slots}.',
     errorFormat: 'Escribe un número de cinco cifras, de 00000 a 99999, o déjalo vacío.',

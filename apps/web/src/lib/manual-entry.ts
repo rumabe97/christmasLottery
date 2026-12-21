@@ -1,5 +1,5 @@
-import type { DrawSlots, SlotId, SlotRecord } from '@christmas-lottery/lottery-engine';
-import { EMPTY_SLOTS, SLOT_IDS, slotRecord, ticketNumberSchema } from '@christmas-lottery/lottery-engine';
+import type { DrawSlots, SlotId } from '@christmas-lottery/lottery-engine';
+import { EMPTY_SLOTS, SLOT_IDS, drawnNumbers, slotRecord, slotsFromRecord, ticketNumberSchema } from '@christmas-lottery/lottery-engine';
 
 /** What is typed in each of the thirteen fields. */
 export type SlotTexts = Record<SlotId, string>;
@@ -27,14 +27,9 @@ export function slotTexts(slots: DrawSlots | undefined): SlotTexts {
   };
 }
 
-function toSlots(record: SlotRecord): DrawSlots {
-  return {
-    first: record.first,
-    second: record.second,
-    third: record.third,
-    fourth: [record.fourth1, record.fourth2],
-    fifth: [record.fifth1, record.fifth2, record.fifth3, record.fifth4, record.fifth5, record.fifth6, record.fifth7, record.fifth8]
-  };
+/** Nothing typed is nothing kept: an entry of thirteen empty fields would only look like one. */
+export function isEmptyEntry(slots: DrawSlots): boolean {
+  return drawnNumbers(slots).length === 0;
 }
 
 /**
@@ -59,5 +54,5 @@ export function checkManualEntry(texts: SlotTexts): { slots: DrawSlots | undefin
     }
   }
 
-  return { slots: SLOT_IDS.some(id => errors[id] !== undefined) ? undefined : toSlots(record), errors };
+  return { slots: SLOT_IDS.some(id => errors[id] !== undefined) ? undefined : slotsFromRecord(record), errors };
 }

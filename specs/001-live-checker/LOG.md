@@ -95,3 +95,39 @@
 - **Notes for the next phase**:
   - `DrawStatus` has an `action` slot for the hand-entry button.
   - There are two polite live regions; the page's only `role="status"` is the undo notice.
+
+## Phase 3 — Enter the top prizes by hand (2026-12-21)
+
+- **Executor**:
+  - frontend (sonnet, medium) built the storage, the form and the merge;
+  - tests (sonnet) wrote `e2e/manual.spec.ts`;
+  - accessibility (sonnet) ran the probe; quality-reviewer (opus, high) scored the phase;
+  - the lead fixed the findings.
+- **Result**: done, in draft PR #3 (stacked on #2).
+- **Evidence**:
+  - `node .claude/skills/release/scripts/gate.mjs --full` is green, with 44 end-to-end tests.
+  - The engine has 104 tests and the web 50, each at 100 % lines.
+  - The probe covered 5 languages × 320, 390 and 1280 px × light and dark, in every form
+    state, with no overflow and no target under 44 px. At 200 % text, /eu and /gl fit.
+- **Reviews**:
+  - Quality FAIL; fixed:
+    - P1: an entry saved before the draw's start is now ignored (engine, with a test, and an
+      e2e case), so a test tonight never pays tomorrow;
+    - last year's entry never fills the form;
+    - "nothing typed" is unit-tested;
+    - Clear is offered only when something is stored, as a quiet action beside the intro, so
+      no two buttons stack;
+    - the field grid lines up;
+    - the toggle is always quiet, so the page keeps one filled button;
+    - AGENTS.md is updated;
+    - the engine exports `slotsFromRecord` and `drawnNumbers` instead of the web copying them.
+  - Accessibility; fixed:
+    - P0: a won ticket clipped at 200 % text (the décimo's grid track can now shrink);
+    - P1: saving and clearing are announced;
+    - P1: the replaced notice sits in a polite region;
+    - P2: closing the panel keeps what was typed.
+- **Not seen**: a screen reader on a real phone.
+- **Deviations from plan**: the rule that a hand entry counts only from the draw's start is
+  new (data-model.md § ManualDraw amended).
+- **Notes for the next phase**: the production URL is the owner's; the go-live checks run
+  against it.

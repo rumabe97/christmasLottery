@@ -4,7 +4,7 @@
   min-inline-size: 0;
 }
 
-/* The way in: quiet while the feed works, the one filled button when it does not. */
+/* The way in: always quiet; the page's one filled button is "add a ticket". */
 .toggle {
   background: transparent;
   border: var(--border-width-interactive) solid var(--border-interactive);
@@ -23,16 +23,6 @@
 
 .toggle:hover {
   background: var(--color-hover);
-}
-
-.toggle[data-prominent] {
-  background: var(--gradient-brand-fill);
-  border-color: transparent;
-  color: var(--color-on-brand-fill);
-}
-
-.toggle[data-prominent]:hover {
-  background: var(--color-brand-fill-hover);
 }
 
 .form {
@@ -63,6 +53,14 @@
   margin-block-end: var(--space-02);
 }
 
+.intro {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-02) var(--space-04);
+  justify-content: space-between;
+}
+
 .hint {
   font-size: var(--font-size-03);
 }
@@ -70,7 +68,7 @@
 .grid {
   display: grid;
   gap: var(--space-04) var(--space-05);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
   min-inline-size: 0;
 }
 

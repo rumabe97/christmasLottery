@@ -95,3 +95,12 @@ describe('mergeManual — groups and the draw year', () => {
     expect(mergeManual(feed, manual, 2027)).toEqual({ snapshot: feed, replaced: [] });
   });
 });
+
+describe('mergeManual — an entry saved before the draw', () => {
+  it('is ignored, with or without a feed, so a test the evening before never pays on the day', () => {
+    const early: ManualDraw = { ...manual, savedAt: '2026-12-21T21:00:00.000Z' };
+    expect(mergeManual(null, early, 2026)).toBeNull();
+    const feed = drawWith({});
+    expect(mergeManual(feed, early, 2026)).toEqual({ snapshot: feed, replaced: [] });
+  });
+});

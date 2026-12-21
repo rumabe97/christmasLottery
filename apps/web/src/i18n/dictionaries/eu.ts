@@ -72,6 +72,8 @@ export const eu: Dictionary = {
     },
     save: 'Gorde',
     clear: 'Ezabatu idatzitakoa',
+    saved: 'Sariak gordeta. Zure dezimoak sari horiekin egiaztatu dira.',
+    cleared: 'Eskuz idatzitako sariak ezabatu dituzu.',
     enteredByHand: 'Eskuz idatzia',
     replaced: 'Emaitzek ordezkatu dute hemen idatzi zenuena: {slots}.',
     errorFormat: 'Idatzi bost zifrako zenbaki bat, 00000 eta 99999 artekoa, edo utzi hutsik.',

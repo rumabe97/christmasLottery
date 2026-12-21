@@ -90,12 +90,20 @@ function fromManualOnly(manual: ManualDraw): DrawSnapshot {
 }
 
 /**
+ * A hand entry counts only for its own draw, and only once that draw has begun: prizes typed
+ * before the start (a test the evening before) would otherwise show as wins on the day.
+ */
+function isUsable(manual: ManualDraw | null, drawYear: number, startsAt: string): manual is ManualDraw {
+  return manual?.year === drawYear && Date.parse(manual.savedAt) >= Date.parse(startsAt) && drawnNumbers(manual.slots).length > 0;
+}
+
+/**
  * The feed and the hand-entered prizes together (spec US3): what the feed has wins; a typed
  * number it lacks fills a free place of its prize. Without a feed, the hand entries alone. A
  * hand entry for another year than `drawYear` is ignored.
  */
 export function mergeManual(feed: DrawSnapshot | null, manual: ManualDraw | null, drawYear: number): MergedDraw | null {
-  const usable = manual?.year === drawYear && drawnNumbers(manual.slots).length > 0 ? manual : null;
+  const usable = isUsable(manual, drawYear, feed?.startsAt ?? defaultStartsAt(drawYear)) ? manual : null;
   if (feed === null) return usable === null ? null : { snapshot: fromManualOnly(usable), replaced: [] };
   if (usable === null || feed.year !== drawYear) return { snapshot: feed, replaced: [] };
   return mergeSlots(feed, usable);

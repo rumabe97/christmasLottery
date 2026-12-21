@@ -26,7 +26,8 @@ Thirteen positional slots, each a number or `null` (not drawn yet).
 ## ManualDraw (localStorage `christmas-lottery:manual-draw:v1`)
 
 `{ year, slots: DrawSlots, savedAt }`. Validated on read; an invalid value is discarded.
-`mergeManual(feed, manual, drawYear)` (a hand entry of another year is ignored; the 4th and 5th
+`mergeManual(feed, manual, drawYear)` (a hand entry of another year, or saved before the draw's
+start, is ignored, so a test the evening before never pays on the day; the 4th and 5th
 prizes merge as groups, so a number typed in another position than the feed's is confirmed, not
 doubled; a number typed twice is refused by the schema):
 - each slot the feed has wins over the manual one;

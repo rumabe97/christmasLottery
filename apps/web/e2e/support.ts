@@ -11,6 +11,9 @@ export const POLL_MS = 30_000;
 // The draw's year is the current one in Madrid, as the app and the stub take it.
 const YEAR = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', year: 'numeric' }).format(new Date());
 export const JUST_BEFORE_THE_DRAW = new Date(`${YEAR}-12-22T08:50:00+01:00`);
+// An hour into the draw: what is typed by hand from then on counts (an entry saved before the
+// start is ignored, so a test the evening before never pays on the day).
+export const DURING_THE_DRAW = new Date(`${YEAR}-12-22T10:00:00+01:00`);
 export const FRESH = 'public, s-maxage=15, stale-while-revalidate=15';
 
 export type StubState = 'not-started' | 'partial' | 'final' | 'down';

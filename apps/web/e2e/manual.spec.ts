@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { feedIs, holding, untilShown } from './support';
+import { DURING_THE_DRAW, feedIs, holding, untilShown } from './support';
 
 // Entering the drawn prizes by hand (project 001, US3), with the feed down and when it comes back.
 
@@ -7,6 +7,21 @@ const BUTTON = 'Apuntar premios a mano';
 const REPLACED = 'Los resultados han sustituido lo que apuntaste en: Primer premio.';
 
 test.describe('prizes entered by hand', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.clock.install({ time: DURING_THE_DRAW });
+  });
+
+  test('an entry saved before the draw does not count', async ({ page }) => {
+    await page.clock.setSystemTime(new Date(DURING_THE_DRAW.getTime() - 3 * 60 * 60 * 1000));
+    await feedIs(page, 'down');
+    await holding(page, [{ number: '79432', wagerCents: 2000 }]);
+    await page.goto('/es');
+    await page.getByRole('button', { name: BUTTON }).click();
+    await page.getByLabel('Primer premio', { exact: true }).fill('79432');
+    await page.getByRole('button', { name: 'Guardar' }).click();
+    await expect(page.locator('article', { hasText: '79432' })).not.toContainText('Primer premio');
+  });
+
   test('with the feed down the page says so and the way in is reachable', async ({ page }) => {
     await feedIs(page, 'down');
     await page.goto('/es');
@@ -57,7 +72,6 @@ test.describe('prizes entered by hand', () => {
       { number: '79432', wagerCents: 2000 },
       { number: '11111', wagerCents: 2000 }
     ]);
-    await page.clock.install();
     await page.goto('/es');
     await page.getByRole('button', { name: BUTTON }).click();
     await page.getByLabel('Primer premio', { exact: true }).fill('11111');

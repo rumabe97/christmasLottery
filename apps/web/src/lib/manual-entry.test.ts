@@ -1,6 +1,6 @@
 import { EMPTY_SLOTS } from '@christmas-lottery/lottery-engine';
 import { describe, expect, it } from 'vitest';
-import { checkManualEntry, slotTexts } from './manual-entry';
+import { checkManualEntry, isEmptyEntry, slotTexts } from './manual-entry';
 
 const empty = slotTexts(undefined);
 
@@ -33,5 +33,12 @@ describe('checkManualEntry', () => {
     const { slots, errors } = checkManualEntry({ ...empty, first: '00042', fifth3: '00042', fifth4: '00042' });
     expect(slots).toBeUndefined();
     expect(errors).toEqual({ fifth3: 'duplicate', fifth4: 'duplicate' });
+  });
+});
+
+describe('isEmptyEntry', () => {
+  it('is true only when no field holds a number', () => {
+    expect(isEmptyEntry(EMPTY_SLOTS)).toBe(true);
+    expect(isEmptyEntry({ ...EMPTY_SLOTS, third: '00042' })).toBe(false);
   });
 });

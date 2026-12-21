@@ -72,6 +72,8 @@ export const gl: Dictionary = {
     },
     save: 'Gardar',
     clear: 'Borrar o apuntado',
+    saved: 'Premios gardados. Os teus décimos xa están comprobados con eles.',
+    cleared: 'Borraches os premios apuntados a man.',
     enteredByHand: 'Apuntado a man',
     replaced: 'Os resultados substituíron o que apuntaches en: {slots}.',
     errorFormat: 'Escribe un número de cinco cifras, de 00000 a 99999, ou déixao baleiro.',

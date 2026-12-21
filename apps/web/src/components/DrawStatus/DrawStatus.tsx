@@ -75,7 +75,10 @@ export function DrawStatus({ locale, draw, text, announcement, action, byHand, r
       {/* Always mounted, so a feed that fails mid-session is read out (not role="status": the
           board's undo notice is the page's status). */}
       <div aria-live="polite">{unavailable ? <p className={styles.unavailable}>{text.unavailable}</p> : null}</div>
-      <Notes byHand={byHand} replaced={replaced} />
+      {/* Polite: the results replacing a hand entry mid-session is news worth hearing. */}
+      <div aria-live="polite">
+        <Notes byHand={byHand} replaced={replaced} />
+      </div>
       {action}
       <div className={styles.announcer} aria-live="polite" data-announcer>
         {announcement}

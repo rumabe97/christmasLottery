@@ -10,6 +10,8 @@
   color: var(--ticket-ink);
   container-type: inline-size;
   display: grid;
+  /* One track that may shrink below its content: a long amount at 200 % text wraps, never clips. */
+  grid-template-columns: minmax(0, 1fr);
   mask: radial-gradient(circle at 0 50%, transparent var(--perforation), black calc(var(--perforation) + 0.5px)) 0 0 / 100%
     calc(var(--perforation) * 3);
   min-inline-size: 0;
@@ -37,6 +39,7 @@
 
 .body {
   display: grid;
+  min-inline-size: 0;
   gap: var(--space-03);
   padding: var(--space-05);
 }
@@ -134,6 +137,7 @@
 }
 
 .outcome {
+  min-inline-size: 0;
   animation: win var(--duration-enter) var(--ease-spring) both;
   background: var(--ticket-foil);
   border-radius: var(--radius-control);

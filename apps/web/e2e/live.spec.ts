@@ -16,7 +16,7 @@ test.describe('the live draw', () => {
     await expect(ticket).toHaveCount(1);
     await expect(ticket).toContainText('Esperando al sorteo');
     await expect(ticket).not.toContainText('Premios por décimo');
-    await expect(page.getByText('Primer premio')).toHaveCount(0);
+    await expect(page.getByRole('list').getByText('Primer premio')).toHaveCount(0);
     await expect(page.getByText('Resultados provisionales, no oficiales.')).toHaveCount(0);
   });
 

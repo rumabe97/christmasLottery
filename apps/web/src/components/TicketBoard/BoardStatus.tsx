@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
@@ -8,6 +9,9 @@ import type { DrawState } from '@/lib/use-draw';
 import { useManualDraw } from '@/lib/use-manual-draw';
 import { DrawStatus } from '../DrawStatus/DrawStatus';
 import { ManualDraw } from '../ManualDraw/ManualDraw';
+
+/** How long the saved or cleared message stays in the live region before wins are read again. */
+const NOTICE_MS = 5000;
 
 interface BoardStatusProps {
   locale: Locale;
@@ -19,6 +23,14 @@ interface BoardStatusProps {
 /** The draw's status band with what hand entry adds to it: its door, its mark and the notice of a replaced entry. */
 export function BoardStatus({ locale, text, draw, announcement }: BoardStatusProps) {
   const { manual, save, clear } = useManualDraw();
+  // Saving or clearing changes tickets far below the button: say so where a screen reader listens.
+  const [notice, setNotice] = useState<string>();
+  const tell = (message: string): void => {
+    setNotice(message);
+    window.setTimeout(() => {
+      setNotice(undefined);
+    }, NOTICE_MS);
+  };
   const replaced =
     draw.replaced.length > 0
       ? fill(text.manual.replaced, {
@@ -31,17 +43,22 @@ export function BoardStatus({ locale, text, draw, announcement }: BoardStatusPro
       locale={locale}
       draw={draw}
       text={text.draw}
-      announcement={announcement}
+      announcement={notice ?? announcement}
       byHand={draw.snapshot?.source === 'manual' ? text.manual.enteredByHand : undefined}
       replaced={replaced}
       action={
         <ManualDraw
           text={text.manual}
           label={text.draw.enterByHand}
-          prominent={draw.unavailable}
           initial={manual?.slots}
-          onSave={save}
-          onClear={clear}
+          onSave={slots => {
+            save(slots);
+            tell(text.manual.saved);
+          }}
+          onClear={() => {
+            clear();
+            tell(text.manual.cleared);
+          }}
         />
       }
     />

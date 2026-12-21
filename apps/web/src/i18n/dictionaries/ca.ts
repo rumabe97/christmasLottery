@@ -72,6 +72,8 @@ export const ca: Dictionary = {
     },
     save: 'Desa',
     clear: 'Esborra el que has apuntat',
+    saved: 'Premis desats. Els teus dècims ja estan comprovats amb aquests premis.',
+    cleared: 'Has esborrat els premis apuntats a mà.',
     enteredByHand: 'Apuntat a mà',
     replaced: 'Els resultats han substituït el que vas apuntar a: {slots}.',
     errorFormat: 'Escriu un número de cinc xifres, de 00000 a 99999, o deixa-ho buit.',

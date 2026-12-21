@@ -49,7 +49,24 @@ export function ManualForm({ text, initial, onSave, onClear }: ManualFormProps) 
     >
       <fieldset className={styles.fields} aria-describedby={`${uid}-hint`}>
         <legend className={styles.legend}>{text.legend}</legend>
-        <p>{text.intro}</p>
+        <div className={styles.intro}>
+          <p>{text.intro}</p>
+          {/* Clearing is offered only when something is kept, as a quiet action beside the
+              intro: Save stays the form's one button at its foot. */}
+          {initial ? (
+            <button
+              type="button"
+              className={styles.clear}
+              onClick={() => {
+                onClear();
+                setTexts(slotTexts(undefined));
+                setErrors({});
+              }}
+            >
+              {text.clear}
+            </button>
+          ) : null}
+        </div>
         <p id={`${uid}-hint`} className={styles.hint}>
           {text.hint}
         </p>
@@ -80,17 +97,6 @@ export function ManualForm({ text, initial, onSave, onClear }: ManualFormProps) 
       <div className={styles.actions}>
         <button type="submit" className={styles.save}>
           {text.save}
-        </button>
-        <button
-          type="button"
-          className={styles.clear}
-          onClick={() => {
-            onClear();
-            setTexts(slotTexts(undefined));
-            setErrors({});
-          }}
-        >
-          {text.clear}
         </button>
       </div>
     </form>

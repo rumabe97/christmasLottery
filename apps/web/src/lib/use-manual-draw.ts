@@ -1,19 +1,25 @@
 'use client';
 
 import type { DrawSlots, ManualDraw } from '@christmas-lottery/lottery-engine';
-import { slotRecord } from '@christmas-lottery/lottery-engine';
 import { useSyncExternalStore } from 'react';
 import { madridYear } from './draw-feed';
+import { isEmptyEntry } from './manual-entry';
 import { MANUAL_STORAGE_KEY, parseManualDraw, serializeManualDraw } from './manual-draw-storage';
 
 const subscribers = new Set<() => void>();
 let remembered: { raw: string | null; manual: ManualDraw | null } = { raw: null, manual: null };
 
+// Last year's entry is not this year's: it never fills the form, where saving would re-stamp it.
+// Read in the browser only (the server snapshot is null), so the page stays prerendered.
+function ofThisYear(manual: ManualDraw | null): ManualDraw | null {
+  return manual?.year === madridYear(new Date()) ? manual : null;
+}
+
 // The same parsed entry is returned while the stored string is unchanged: React compares
 // snapshots by identity, and a fresh object each time would re-render forever.
 function current(): ManualDraw | null {
   const raw = window.localStorage.getItem(MANUAL_STORAGE_KEY);
-  if (raw !== remembered.raw) remembered = { raw, manual: parseManualDraw(raw) };
+  if (raw !== remembered.raw) remembered = { raw, manual: ofThisYear(parseManualDraw(raw)) };
   return remembered.manual;
 }
 
@@ -40,8 +46,7 @@ function clear(): void {
 }
 
 function save(slots: DrawSlots): void {
-  // Nothing typed is nothing kept: an empty entry would only look like one.
-  if (Object.values(slotRecord(slots)).every(slot => slot === null)) {
+  if (isEmptyEntry(slots)) {
     clear();
     return;
   }

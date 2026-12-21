@@ -45,7 +45,7 @@ for the draw. Phase 3 is the safety net, and Phase 4 is the go-live.
 
 ## Phase 2 — Live results on every décimo (US1 display, US2, US4; FR-003–006, 010–012)
 
-- [ ] in progress
+- [ ] in review — PR #2
 
 **Dispatch**: /team — frontend · opus @ medium (route, hook, components, dictionaries) ∥
 tests · sonnet (stub and e2e, from the contract). Then accessibility (sonnet) and
@@ -87,21 +87,21 @@ against the 2025 stub.
 
 ## Phase 3 — Enter the top prizes by hand (US3; FR-007)
 
-- [ ] pending
+- [ ] in review — PR #3
 
 **Dispatch**: frontend · sonnet @ medium (the contract and `mergeManual` are complete) ∥
 tests · sonnet. Then quality-reviewer (opus @ high). /execute-project 001 phase 3.
 
-- [ ] T020 [US3] `src/lib/manual-draw-storage.ts`: read and write
+- [x] T020 [US3] `src/lib/manual-draw-storage.ts`: read and write
   `christmas-lottery:manual-draw:v1`, validated, with tests.
-- [ ] T021 [US3] `src/components/ManualDraw/`: 13 labelled five-digit fields grouped by
+- [x] T021 [US3] `src/components/ManualDraw/`: 13 labelled five-digit fields grouped by
   category; save and clear; opened from the status band when the feed is unavailable, and
   always reachable.
-- [ ] T022 [US3] `use-draw` applies `mergeManual`; tickets are marked "entered by hand"; the
+- [x] T022 [US3] `use-draw` applies `mergeManual`; tickets are marked "entered by hand"; the
   band says when the results replaced a hand entry.
-- [ ] T023 [US3] `e2e/manual.spec.ts`: feed down → enter the first prize → the lines appear;
+- [x] T023 [US3] `e2e/manual.spec.ts`: feed down → enter the first prize → the lines appear;
   feed back with a different value → the feed wins and the notice appears.
-- [ ] T024 Design review and probe, as in T019.
+- [x] T024 Design review and probe, as in T019.
 
 **Verify**: `pnpm gate --full` · quickstart step 4.
 **Gates**: owner-approves: the pull request.
