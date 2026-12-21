@@ -12,10 +12,22 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
     { name: 'phone', use: { ...devices['Pixel 7'], channel: 'chrome' } }
   ],
-  webServer: {
-    command: 'pnpm start',
-    url: 'http://localhost:3000/api/health',
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000
-  }
+  // One worker: both projects share the feed stub, and a test selects the state it needs.
+  workers: 1,
+  webServer: [
+    {
+      // The results feed, replaced by a stub that serves recorded draws (e2e/feed-stub.mjs).
+      command: 'node e2e/feed-stub.mjs',
+      url: 'http://127.0.0.1:4999/__state',
+      reuseExistingServer: !process.env.CI,
+      timeout: 15_000
+    },
+    {
+      command: 'pnpm start',
+      url: 'http://localhost:3000/api/health',
+      env: { DRAW_FEED_URL: 'http://127.0.0.1:4999/' },
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000
+    }
+  ]
 });
