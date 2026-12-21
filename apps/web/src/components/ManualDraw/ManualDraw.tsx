@@ -39,6 +39,9 @@ export function ManualDraw({ text, label, initial, onSave, onClear }: ManualDraw
       <div id={panelId} hidden={!open}>
         {/* Kept mounted while closed, so closing the panel never loses what was typed. */}
         <ManualForm
+          // The stored entry is read after the first paint: a new key starts the fields again
+          // from it, so a save after a reload never overwrites prizes typed earlier.
+          key={initial ? JSON.stringify(initial) : 'empty'}
           text={text}
           initial={initial}
           onSave={slots => {

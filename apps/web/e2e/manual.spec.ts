@@ -88,6 +88,22 @@ test.describe('prizes entered by hand', () => {
     await expect(page.locator('[data-status]').getByText('Apuntado a mano')).toHaveCount(0);
   });
 
+  test('after a reload the form starts from what was saved, so a new save keeps it', async ({ page }) => {
+    await feedIs(page, 'down');
+    await holding(page, [{ number: '79432', wagerCents: 2000 }]);
+    await page.goto('/es');
+    await page.getByRole('button', { name: BUTTON }).click();
+    await page.getByLabel('Primer premio', { exact: true }).fill('79432');
+    await page.getByRole('button', { name: 'Guardar' }).click();
+
+    await page.reload();
+    await page.getByRole('button', { name: BUTTON }).click();
+    await expect(page.getByLabel('Primer premio', { exact: true })).toHaveValue('79432');
+    await page.getByLabel('Segundo premio', { exact: true }).fill('12345');
+    await page.getByRole('button', { name: 'Guardar' }).click();
+    await expect(page.locator('article', { hasText: '79432' })).toContainText('Primer premio');
+  });
+
   test('a number typed in two prizes is refused and the field is focused', async ({ page }) => {
     await feedIs(page, 'down');
     await page.goto('/es');

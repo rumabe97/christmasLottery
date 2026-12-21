@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
@@ -25,9 +25,12 @@ export function BoardStatus({ locale, text, draw, announcement }: BoardStatusPro
   const { manual, save, clear } = useManualDraw();
   // Saving or clearing changes tickets far below the button: say so where a screen reader listens.
   const [notice, setNotice] = useState<string>();
+  const timer = useRef<number>(undefined);
   const tell = (message: string): void => {
     setNotice(message);
-    window.setTimeout(() => {
+    // A second save restarts the wait instead of being cut short by the first one's timer.
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
       setNotice(undefined);
     }, NOTICE_MS);
   };
