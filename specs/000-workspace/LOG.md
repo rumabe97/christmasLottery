@@ -20,3 +20,4 @@
 
 ## 2026-12-22 — copies in the add form
 - Why: the owner asked for the copies field when adding a number, not only when editing. What: the add form, the inline edit and the preview share one amounts component with wager, donation and copies (`apps/web/src/components/TicketForm/AmountFields.tsx`, `lib/ticket-copies.ts`). Executor: frontend (opus), tests (sonnet).
+- Verified: full gate green (e2e 166/166 on desktop and Pixel 7); probe of 60 combinations (five languages, 320 to 1440, 200 % text, light, dark, Christmas) with no finding. Not seen: a real phone, a real screen reader, browser text-only zoom.
