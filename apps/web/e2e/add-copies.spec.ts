@@ -1,23 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { feedIs } from './support';
+import { cards, feedIs, figure, inCard, ticketsStored } from './support';
 
 // The add form's "Veces" field (how many equal slips are held). The recorded draw gives 79432
 // the first prize, so a wager of 4 € on it wins a fifth of 400.000 €.
 
-const STORAGE_KEY = 'christmas-lottery:tickets:v1';
-
-const band = (page: Page): Locator => page.getByRole('region', { name: 'Tu balance' });
-const board = (page: Page): Locator => page.getByRole('region', { name: 'Mis décimos' });
-const figure = (page: Page, label: string): Locator =>
-  band(page)
-    .locator('dt', { hasText: new RegExp(`^${label}$`, 'u') })
-    .locator('xpath=following-sibling::dd[1]');
-const cards = (page: Page, number: string): Locator => board(page).getByRole('listitem').filter({ hasText: number });
 const cardOf = (page: Page, number: string): Locator => cards(page, number).first();
-const inCard = (card: Locator, label: string): Locator =>
-  card.locator('dt', { hasText: new RegExp(`^${label}$`, 'u') }).locator('xpath=following-sibling::dd[1]');
-const ticketsStored = (page: Page): Promise<string | null> => page.evaluate(key => window.localStorage.getItem(key), STORAGE_KEY);
 
 const addForm = (page: Page): Locator => page.locator('form').filter({ has: page.getByRole('button', { name: 'Añadir décimo' }) });
 
@@ -36,6 +24,10 @@ test.describe('the add form asks how many slips', () => {
     await form.getByLabel('Importe jugado (€)').fill('4');
     await form.getByLabel('Donativo (€)').fill('1');
     await copies.fill('3');
+    // The décimo being written says the same before anything is stored.
+    const preview = page.locator('[aria-hidden="true"]').filter({ hasText: 'Total gastado' });
+    await expect(preview).toContainText('×3');
+    await expect(inCard(preview, 'Total gastado')).toHaveText('15,00 €');
     await form.getByRole('button', { name: 'Añadir décimo' }).click();
 
     const card = cardOf(page, '79432');
