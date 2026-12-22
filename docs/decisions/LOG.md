@@ -20,3 +20,4 @@
 - 2026-12-22 — (owner) A donation is entered beside what is played (as a participation slip prints them); it counts in what was spent, never in a prize.
 - 2026-12-22 — (owner) A number held several times: an "add again" control that makes another card, and a copies count on one card; each copy is its own slip, so tax and its 40,000 € exemption are worked out per slip.
 - 2026-12-22 — (lead) Donation and copies join the stored ticket with defaults (0, 1) under the same storage key, so tickets saved before keep working during the live draw.
+- 2026-12-22 — (owner) No second results source during the 2026 draw: the feed is slow (about 20 min a step), not stalled, and the only usable second source (RTVE's widget) has slots only and a reserved-rights notice; manual entry covers the gap. Proposal kept in `docs/reference/architecture/0001-second-results-source-2026-12-22.md`.
