@@ -29,7 +29,7 @@ const TYPE_OF: Readonly<Record<PrizeCategory, PrizeType>> = {
 
 /**
  * What the holder won from each kind of prize, before tax (spec 002, US3). Each line is scaled to
- * its ticket's wager exactly, so the six amounts sum to the gross total to the fraction of a
+ * its ticket's wager times its copies, exactly, so the six amounts sum to the gross total to the fraction of a
  * cent. `results[i]` is `tickets[i]`'s result.
  */
 export function byPrizeType(tickets: readonly TicketToCheck[], results: readonly TicketResult[]): Record<PrizeType, ExactCents> {

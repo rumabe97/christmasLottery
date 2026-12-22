@@ -36,7 +36,7 @@ export const ticketSchema = newTicketSchema.extend({
 });
 
 export type NewTicket = z.infer<typeof newTicketSchema>;
-/** What a form or a stored ticket may hold: the donation can be missing. */
+/** What a form or a stored ticket may hold: the donation and the copies can be missing. */
 export type NewTicketInput = z.input<typeof newTicketSchema>;
 export type Ticket = z.infer<typeof ticketSchema>;
 
