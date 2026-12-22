@@ -26,3 +26,7 @@
 - Why: production's results route answered 503 from about 10:30 local. The feed's summary already held the 1st and 2nd prizes while its list still lacked their refund, endings and hundreds on 106 numbers, so they counted as unreconciled, passed the limit of 50 and the whole answer was refused.
 - What: `packages/lottery-engine/src/reconcile.ts` reads a list total that some of the derived lines make as the list not having caught up, and one that some of them plus a pedrea prize make as a pedrea number. Executor: lead.
 - Verified: the live feed files of 10:32 parse to a snapshot with 788 pedrea numbers and none unreconciled; engine tests 126/126, the 2025 replay still has no mismatch.
+
+## 2026-12-22 — top prizes table and folding zones
+- Why: the owner asked for a table to see whether the top prizes (Gordo to the fifths) have come out, and to fold the page's big zones because scrolling costs a lot. The owner placed the table below their tickets.
+- What: `apps/web/src/components/TopPrizes` (amounts from the engine's `PRIZE_PER_DECIMO_CENTS`, a row marked when the number is the device's, the pedrea count, an unread state when no answer has been read), `apps/web/src/components/Zone` and `lib/zones.ts` (native disclosures, choices kept on the device, folded before the first paint by the head script). A real-click toggle defect was caught by e2e before release. Executor: frontend (opus), tests (sonnet), accessibility probe and quality-reviewer.

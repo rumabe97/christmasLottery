@@ -83,6 +83,18 @@ export const es = {
     won: 'El {number} ha ganado {amount}',
     enterByHand: 'Apuntar premios a mano'
   },
+  prizes: {
+    heading: 'Grandes premios',
+    caption: 'Lo que paga cada gran premio al décimo y su número en cuanto sale.',
+    prize: 'Premio',
+    amount: 'Al décimo',
+    number: 'Número',
+    pending: 'Pendiente',
+    unknown: 'Aún sin datos',
+    unread: 'Los grandes premios aparecerán aquí en cuanto podamos leer el sorteo.',
+    mine: 'Es tuyo',
+    pedrea: 'Pedrea, {amount} al décimo: han salido {count} de {total} números.'
+  },
   manual: {
     legend: 'Premios apuntados a mano',
     intro:

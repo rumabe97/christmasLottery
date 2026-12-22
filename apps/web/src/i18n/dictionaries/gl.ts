@@ -81,6 +81,18 @@ export const gl: Dictionary = {
     won: 'O {number} gañou {amount}',
     enterByHand: 'Apuntar premios a man'
   },
+  prizes: {
+    heading: 'Grandes premios',
+    caption: 'O que paga cada gran premio por décimo e o seu número en canto sae.',
+    prize: 'Premio',
+    amount: 'Por décimo',
+    number: 'Número',
+    pending: 'Pendente',
+    unknown: 'Aínda sen datos',
+    unread: 'Os grandes premios aparecerán aquí en canto poidamos ler o sorteo.',
+    mine: 'É teu',
+    pedrea: 'Pedrea, {amount} por décimo: saíron {count} de {total} números.'
+  },
   manual: {
     legend: 'Premios apuntados a man',
     intro:

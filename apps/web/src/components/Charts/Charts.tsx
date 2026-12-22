@@ -8,6 +8,7 @@ import styles from './Charts.module.css';
 import { HistoryLine } from './HistoryLine';
 import { PrizeTypes } from './PrizeTypes';
 import { TicketBars } from './TicketBars';
+import { Zone } from '../Zone/Zone';
 
 interface ChartsProps {
   tickets: readonly Ticket[];
@@ -32,17 +33,18 @@ export function Charts({ tickets, results, balance, history, status, read, local
 
   return (
     <section className={styles.charts} aria-labelledby={headingId} data-charts={balance.known ? 'known' : read ? 'not-yet' : 'unread'}>
-      <h2 id={headingId}>{text.charts.heading}</h2>
-      {balance.known ? (
-        <div className={styles.grid}>
-          <BalanceRing balance={balance} locale={locale} text={text.charts} />
-          <TicketBars tickets={tickets} results={results} locale={locale} text={text.charts} prizes={text.prize} />
-          <PrizeTypes tickets={tickets} results={results} locale={locale} text={text.charts} />
-          <HistoryLine points={history} status={status} locale={locale} text={text.charts} />
-        </div>
-      ) : (
-        <p className={styles.notYet}>{read ? text.charts.notYet : text.charts.unread}</p>
-      )}
+      <Zone id="charts" summary={<h2 id={headingId}>{text.charts.heading}</h2>}>
+        {balance.known ? (
+          <div className={styles.grid}>
+            <BalanceRing balance={balance} locale={locale} text={text.charts} />
+            <TicketBars tickets={tickets} results={results} locale={locale} text={text.charts} prizes={text.prize} />
+            <PrizeTypes tickets={tickets} results={results} locale={locale} text={text.charts} />
+            <HistoryLine points={history} status={status} locale={locale} text={text.charts} />
+          </div>
+        ) : (
+          <p className={styles.notYet}>{read ? text.charts.notYet : text.charts.unread}</p>
+        )}
+      </Zone>
     </section>
   );
 }

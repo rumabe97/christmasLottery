@@ -49,6 +49,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             draw: text.draw,
             manual: text.manual,
             prize: text.prize,
+            prizes: text.prizes,
             balance: text.balance,
             charts: text.charts
           }}

@@ -7,11 +7,12 @@ import { boardOrder, ordersByWinnings } from '@/lib/board-order';
 import { useDraw } from '@/lib/use-draw';
 import { useTickets } from '@/lib/use-tickets';
 import { useState } from 'react';
-import { BoardHeading } from './BoardHeading';
+import { BoardSection } from './BoardSection';
 import { BoardStatus } from './BoardStatus';
 import { Balance } from '../Balance/Balance';
 import { Charts } from '../Charts/Charts';
 import { TicketForm } from '../TicketForm/TicketForm';
+import { TopPrizes } from '../TopPrizes/TopPrizes';
 import { BoardTicket } from './BoardTicket';
 import type { Notice } from './BoardNotice';
 import { BoardNotice } from './BoardNotice';
@@ -22,7 +23,7 @@ import { useSteadyList } from './use-steady-list';
 
 interface TicketBoardProps {
   locale: Locale;
-  text: Pick<Dictionary, 'board' | 'form' | 'ticket' | 'draw' | 'manual' | 'prize' | 'balance' | 'charts'>;
+  text: Pick<Dictionary, 'board' | 'form' | 'ticket' | 'draw' | 'manual' | 'prize' | 'prizes' | 'balance' | 'charts'>;
 }
 
 /**
@@ -60,16 +61,15 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
           />
         </>
       ) : null}
-      <section className={styles.list} aria-labelledby="board-heading">
-        <BoardHeading
-          heading={text.board.heading}
-          count={
-            tickets.length > 0
-              ? plural(text.board.count, tickets.length, locale, { total: formatEuros(figures.spentCents, locale) })
-              : undefined
-          }
-          order={ordered ? text.board.ordered : undefined}
-        />
+      <BoardSection
+        heading={text.board.heading}
+        count={
+          tickets.length > 0
+            ? plural(text.board.count, tickets.length, locale, { total: formatEuros(figures.spentCents, locale) })
+            : undefined
+        }
+      >
+        {ordered ? <p className={styles.order}>{text.board.ordered}</p> : null}
         <BoardNotice
           notice={notice}
           text={text.board}
@@ -106,7 +106,8 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
             ))}
           </ul>
         )}
-      </section>
+      </BoardSection>
+      <TopPrizes snapshot={draw.snapshot} held={new Set(tickets.map(ticket => ticket.number))} locale={locale} text={text} />
       <TicketForm where="board" locale={locale} text={text.form} ticketLabels={text.ticket} />
     </div>
   );

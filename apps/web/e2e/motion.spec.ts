@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { JUST_BEFORE_THE_DRAW, feedIs, holding, untilShown } from './support';
+import { JUST_BEFORE_THE_DRAW, feedIs, holding, summaryOf, untilShown } from './support';
 import type { Held } from './support';
 
 // The living design (project 002, US4): amounts that count up, a burst when a held ticket wins in
@@ -213,7 +213,9 @@ test.describe('the board ordered by winnings', () => {
 });
 
 test.describe('a returning device', () => {
-  test('with tickets stored, the board leads, the form follows it and Tab goes from the last ticket to the number', async ({ page }) => {
+  test("with tickets stored, the board leads, the form follows it and Tab goes from the last ticket to the prizes' summary, the form's summary, then the number", async ({
+    page
+  }) => {
     await feedIs(page, 'not-started');
     await holding(page, ORDER);
     await page.goto('/es');
@@ -226,6 +228,10 @@ test.describe('a returning device', () => {
     await expect(form).toBeVisible();
 
     await removeButtons(page).last().focus();
+    await page.keyboard.press('Tab');
+    await expect(summaryOf(page, 'prizes')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(summaryOf(page, 'form')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(numberField(page)).toBeFocused();
   });

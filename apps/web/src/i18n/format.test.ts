@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { fill, formatDrawClock, formatDrawDate, formatDrawTime, formatEuros, formatPercent, formatSignedEuros, plural } from './format';
+import { LOCALES } from './locales';
+import {
+  fill,
+  formatCount,
+  formatDrawClock,
+  formatDrawDate,
+  formatDrawTime,
+  formatEuros,
+  formatPercent,
+  formatSignedEuros,
+  plural
+} from './format';
 
 describe('fill', () => {
   it('replaces every known placeholder and leaves an unknown one visible', () => {
@@ -18,7 +29,7 @@ describe('plural', () => {
   });
 
   it('writes the count as the language writes numbers', () => {
-    expect(plural(forms, 1500, 'es', { total: '' })).toBe('1500 números · ');
+    expect(plural(forms, 1500, 'es', { total: '' })).toBe('1.500 números · ');
     expect(plural(forms, 1500, 'en', { total: '' })).toBe('1,500 números · ');
   });
 });
@@ -27,6 +38,24 @@ describe('formatEuros', () => {
   it('writes cents as euros in the reader’s language', () => {
     expect(formatEuros(2000, 'es').replace(/\s/gu, ' ')).toBe('20,00 €');
     expect(formatEuros(2050, 'en')).toBe('€20.50');
+  });
+
+  // Node's CLDR and a browser's disagree on four digits in some languages; React then fails to
+  // hydrate the prerendered text. Grouping always, every language writes 6.000 the same way.
+  it.each(LOCALES.filter(locale => locale !== 'en'))('groups four-digit amounts in %s', locale => {
+    expect(formatEuros(600_000, locale).replace(/\s/gu, ' ')).toBe('6.000,00 €');
+  });
+});
+
+describe('formatCount', () => {
+  it.each([
+    ['es', '1.794'],
+    ['gl', '1.794'],
+    ['eu', '1.794'],
+    ['ca', '1.794'],
+    ['en', '1,794']
+  ] as const)('groups a four-digit count in %s', (locale, written) => {
+    expect(formatCount(1794, locale)).toBe(written);
   });
 });
 

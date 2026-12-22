@@ -81,6 +81,18 @@ export const en: Dictionary = {
     won: '{number} has won {amount}',
     enterByHand: 'Enter prizes by hand'
   },
+  prizes: {
+    heading: 'Top prizes',
+    caption: 'What each top prize pays per décimo, and its number as soon as it is drawn.',
+    prize: 'Prize',
+    amount: 'Per décimo',
+    number: 'Number',
+    pending: 'Pending',
+    unknown: 'Not known yet',
+    unread: 'The top prizes will appear here as soon as we can read the draw.',
+    mine: 'Yours',
+    pedrea: 'Pedrea, {amount} per décimo: {count} of {total} numbers drawn.'
+  },
   manual: {
     legend: 'Prizes entered by hand',
     intro: 'If the draw is ahead of our results, enter the prizes that have come out here. As soon as the results arrive, they take over.',

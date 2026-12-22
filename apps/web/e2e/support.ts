@@ -79,3 +79,11 @@ export const cards = (page: Page, number: string): Locator => board(page).getByR
 export const inCard = (card: Locator, label: string): Locator =>
   card.locator('dt', { hasText: new RegExp(`^${label}$`, 'u') }).locator('xpath=following-sibling::dd[1]');
 export const ticketsStored = (page: Page): Promise<string | null> => page.evaluate(key => window.localStorage.getItem(key), STORAGE_KEY);
+
+export const ZONES_KEY = 'christmas-lottery:zones:v1';
+/** One of the page's folding zones, a <details> named by data-zone. */
+export const zone = (page: Page, id: string): Locator => page.locator(`details[data-zone="${id}"]`);
+/** The zone's summary, the one control that folds and unfolds it. */
+export const summaryOf = (page: Page, id: string): Locator => zone(page, id).locator('> summary');
+/** What the zone holds; hidden while it is folded. */
+export const bodyOf = (page: Page, id: string): Locator => zone(page, id).locator('> div');

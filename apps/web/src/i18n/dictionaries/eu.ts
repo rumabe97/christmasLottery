@@ -81,6 +81,18 @@ export const eu: Dictionary = {
     won: '{number} zenbakiak {amount} irabazi ditu',
     enterByHand: 'Idatzi sariak eskuz'
   },
+  prizes: {
+    heading: 'Sari nagusiak',
+    caption: 'Sari nagusi bakoitzak dezimoko ordaintzen duena eta haren zenbakia, ateratzen den unetik.',
+    prize: 'Saria',
+    amount: 'Dezimoko',
+    number: 'Zenbakia',
+    pending: 'Zain',
+    unknown: 'Oraindik daturik ez',
+    unread: 'Sari nagusiak hemen agertuko dira zozketa irakurri ahal dugunean.',
+    mine: 'Zurea da',
+    pedrea: 'Pedrea, {amount} dezimoko: {total} zenbakietatik {count} atera dira.'
+  },
   manual: {
     legend: 'Eskuz idatzitako sariak',
     intro:

@@ -1,36 +1,9 @@
-import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { HEAD_SCRIPT, HOLDING_SCRIPT } from './holding';
 import { THEME_CHOICES, THEME_SCRIPT, THEME_STORAGE_KEY, applyTheme, parseTheme, themeAttributes } from './theme';
+import { fakeRoot, runHead } from './test-head';
 import { STORAGE_KEY } from './ticket-storage';
 import type { ThemeChoice } from './theme';
-
-/** An element that records its attributes, the way the DOM would. */
-function fakeRoot(initial: Record<string, string> = {}) {
-  const attributes = new Map(Object.entries(initial));
-  return {
-    attributes,
-    setAttribute: (name: string, value: string) => {
-      attributes.set(name, value);
-    },
-    removeAttribute: (name: string) => {
-      attributes.delete(name);
-    }
-  };
-}
-
-/** Runs a head script against what storage holds, as the browser would before the first paint. */
-function runHead(script: string, stored: Record<string, string>, storageThrows = false) {
-  const root = fakeRoot();
-  const localStorage = {
-    getItem: (key: string) => {
-      if (storageThrows) throw new Error('blocked');
-      return stored[key] ?? null;
-    }
-  };
-  runInNewContext(script, { localStorage, document: { documentElement: root } });
-  return Object.fromEntries(root.attributes);
-}
 
 function runScript(stored: string | null, storageThrows = false) {
   return runHead(THEME_SCRIPT, stored === null ? {} : { [THEME_STORAGE_KEY]: stored }, storageThrows);

@@ -9,6 +9,7 @@ import { copiesOf, firstWrong, readNewTicket } from '@/lib/ticket-input';
 import { useHolding } from '@/lib/use-holding';
 import { useTickets } from '@/lib/use-tickets';
 import { AmountFields } from './AmountFields';
+import { FormFrame } from './FormFrame';
 import type { Notice } from './FormSubmit';
 import { FormSubmit } from './FormSubmit';
 import { NumberField } from './NumberField';
@@ -58,6 +59,7 @@ export function TicketForm({ where, locale, text, ticketLabels }: TicketFormProp
   return (
     <form
       className={styles.form}
+      aria-labelledby={`${id}-heading`}
       noValidate
       onSubmit={event => {
         event.preventDefault();
@@ -76,43 +78,40 @@ export function TicketForm({ where, locale, text, ticketLabels }: TicketFormProp
         setCopies('1');
       }}
     >
-      <fieldset className={styles.fields}>
-        <legend className={styles.legend}>{text.legend}</legend>
-        <div className={styles.layout}>
-          <TicketPreview
-            digits={number}
-            wagerCents={parseEuroInput(wager)}
-            donationCents={parseEuroInput(donation)}
-            copies={copiesOf(copies)}
-            labels={ticketLabels}
-            locale={locale}
-            typing={typing}
-          />
-          <NumberField
-            id={`${id}-number`}
-            text={text}
-            value={number}
-            error={errors.has('number')}
-            onValue={digits => {
-              setNumber(digits);
-              setNotice(undefined);
-            }}
-            onTyping={setTyping}
-          />
-          <AmountFields
-            id={id}
-            text={text}
-            wager={wager}
-            donation={donation}
-            copies={copies}
-            errors={errors}
-            onWager={setWager}
-            onDonation={setDonation}
-            onCopies={setCopies}
-          />
-          <FormSubmit text={text} notice={notice} />
-        </div>
-      </fieldset>
+      <FormFrame headingId={`${id}-heading`} legend={text.legend}>
+        <TicketPreview
+          digits={number}
+          wagerCents={parseEuroInput(wager)}
+          donationCents={parseEuroInput(donation)}
+          copies={copiesOf(copies)}
+          labels={ticketLabels}
+          locale={locale}
+          typing={typing}
+        />
+        <NumberField
+          id={`${id}-number`}
+          text={text}
+          value={number}
+          error={errors.has('number')}
+          onValue={digits => {
+            setNumber(digits);
+            setNotice(undefined);
+          }}
+          onTyping={setTyping}
+        />
+        <AmountFields
+          id={id}
+          text={text}
+          wager={wager}
+          donation={donation}
+          copies={copies}
+          errors={errors}
+          onWager={setWager}
+          onDonation={setDonation}
+          onCopies={setCopies}
+        />
+        <FormSubmit text={text} notice={notice} />
+      </FormFrame>
     </form>
   );
 }
