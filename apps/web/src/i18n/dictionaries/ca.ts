@@ -39,6 +39,7 @@ export const ca: Dictionary = {
     edit: 'Edita',
     editLabel: 'Edita el número {number}',
     save: 'Desa els canvis',
+    saveShort: 'Desa',
     cancel: 'Cancel·la',
     saved: 'Canvis desats al número {number}.',
     again: 'Torna a afegir',

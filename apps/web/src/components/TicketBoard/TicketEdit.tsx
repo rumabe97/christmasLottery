@@ -86,8 +86,11 @@ export function TicketEdit({ ticket, locale, text, onSave, onCancel }: TicketEdi
         />
       </fieldset>
       <div className={styles.editActions}>
-        <button type="submit" className={styles.secondary}>
-          {text.board.save}
+        {/* On a narrow card the full words cannot sit beside cancel: the short one shows, and the
+            name stays the full words, which begin with it in every language. */}
+        <button type="submit" className={styles.secondary} aria-label={text.board.save}>
+          <span className={styles.saveFull}>{text.board.save}</span>
+          <span className={styles.saveShort}>{text.board.saveShort}</span>
         </button>
         <button type="button" className={styles.action} title={text.board.cancel} onClick={onCancel}>
           <svg className={styles.actionIcon} viewBox="0 0 20 20" aria-hidden="true">

@@ -39,6 +39,7 @@ export const gl: Dictionary = {
     edit: 'Editar',
     editLabel: 'Editar o número {number}',
     save: 'Gardar os cambios',
+    saveShort: 'Gardar',
     cancel: 'Cancelar',
     saved: 'Cambios gardados no número {number}.',
     again: 'Engadir outra vez',
