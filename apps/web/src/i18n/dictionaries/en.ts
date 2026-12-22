@@ -88,6 +88,8 @@ export const en: Dictionary = {
     amount: 'Per décimo',
     number: 'Number',
     pending: 'Pending',
+    unknown: 'Not known yet',
+    unread: 'The top prizes will appear here as soon as we can read the draw.',
     mine: 'Yours',
     pedrea: 'Pedrea, {amount} per décimo: {count} of {total} numbers drawn.'
   },

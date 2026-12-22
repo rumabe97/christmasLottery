@@ -6,7 +6,11 @@ import { z } from 'zod';
  * first paint and every later change agree (as lib/theme does for the theme).
  */
 
-/** Every zone that folds, by the name its <details> carries in data-zone. */
+/**
+ * Every zone that folds, by the name its <details> carries in data-zone. Zone.module.css lists
+ * the ones open by default by hand, in its rules for the head script's mark: a zone added here
+ * that starts open is added there too.
+ */
 const ZONE_IDS = ['prizes', 'board', 'charts', 'form', 'manual'] as const;
 
 export type ZoneId = (typeof ZONE_IDS)[number];

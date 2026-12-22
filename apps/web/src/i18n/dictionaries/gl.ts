@@ -88,6 +88,8 @@ export const gl: Dictionary = {
     amount: 'Por décimo',
     number: 'Número',
     pending: 'Pendente',
+    unknown: 'Aínda sen datos',
+    unread: 'Os grandes premios aparecerán aquí en canto poidamos ler o sorteo.',
     mine: 'É teu',
     pedrea: 'Pedrea, {amount} por décimo: saíron {count} de {total} números.'
   },

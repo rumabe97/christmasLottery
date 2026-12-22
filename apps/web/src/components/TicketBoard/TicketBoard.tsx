@@ -46,7 +46,6 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
   return (
     <div className={styles.board}>
       <BoardStatus locale={locale} text={text} draw={draw} announcement={announcement} onSaved={onSaved} />
-      <TopPrizes snapshot={draw.snapshot} held={new Set(tickets.map(ticket => ticket.number))} locale={locale} text={text} />
       {tickets.length > 0 ? (
         <>
           <Balance balance={figures} locale={locale} text={text.balance} />
@@ -108,6 +107,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
           </ul>
         )}
       </BoardSection>
+      <TopPrizes snapshot={draw.snapshot} held={new Set(tickets.map(ticket => ticket.number))} locale={locale} text={text} />
       <TicketForm where="board" locale={locale} text={text.form} ticketLabels={text.ticket} />
     </div>
   );

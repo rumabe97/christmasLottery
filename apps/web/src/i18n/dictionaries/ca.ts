@@ -88,6 +88,8 @@ export const ca: Dictionary = {
     amount: 'Per dècim',
     number: 'Número',
     pending: 'Pendent',
+    unknown: 'Encara sense dades',
+    unread: 'Els grans premis apareixeran aquí tan bon punt puguem llegir el sorteig.',
     mine: 'És teu',
     pedrea: 'Pedrea, {amount} per dècim: han sortit {count} de {total} números.'
   },
