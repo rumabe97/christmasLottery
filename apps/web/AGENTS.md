@@ -74,7 +74,8 @@ src/env.ts             environment, validated at boot
   the durations and springs of `variables.css`. A control's press is one global rule in `app.css`, so a
   control's own stylesheet declares no `transition`. An amount that counts up keeps its final value in
   its text from the first frame (`CountUp`): the climb is painted over it, hidden from assistive
-  technology, and never runs under reduced motion.
+  technology, and never runs under reduced motion. The board's order holds while the keyboard is in
+  it, and a card the order moves does not make its entrance again (`use-steady-list`).
 - Every screen change: `apple-web-design` review, then `/local-probe` (servers:
   `.claude/skills/local-probe/scripts/servers.sh`) at 320/390/1280, light and dark, all five languages.
 

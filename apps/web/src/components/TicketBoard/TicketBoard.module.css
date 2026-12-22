@@ -54,9 +54,13 @@
 
 /* Each décimo arrives in turn, lifts under the pointer and under a finger, and casts its shadow
    from here: the shadow follows the paper's perforated outline, which the ticket's own mask would
-   cut. Only the lift moves; the shadow is still. */
-.grid > li {
+   cut. Only the lift moves; the shadow is still. A décimo that has made its entrance does not make
+   it again when the board's order moves it (use-steady-list). */
+.grid > li:not([data-entered]) {
   animation: rise var(--motion-enter) both;
+}
+
+.grid > li {
   filter: drop-shadow(var(--shadow-s));
   min-inline-size: 0;
   transition: translate var(--duration-normal) var(--spring-gentle);

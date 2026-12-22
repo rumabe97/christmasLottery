@@ -15,6 +15,10 @@ interface BoardTicketProps {
   /** What the engine found for it; undefined until there is a draw. */
   result: TicketResult | undefined;
   status: DrawStatus | undefined;
+  /** The feed has answered at least once: only then can a win be one this page watched happen. */
+  feedRead: boolean;
+  /** It has made its entrance: moving it in the board's order replays nothing. */
+  settled: boolean;
   /** Said under the prizes when the draw they come from was partly typed by hand. */
   byHand: string | undefined;
   locale: Locale;
@@ -23,8 +27,8 @@ interface BoardTicketProps {
 }
 
 /** One stored ticket on the board: the décimo, what it has won, and its one action. */
-export function BoardTicket({ ticket, result, status, byHand, locale, text, onRemove }: BoardTicketProps) {
-  const { celebrating, done } = useCelebration(result?.state);
+export function BoardTicket({ ticket, result, status, feedRead, settled, byHand, locale, text, onRemove }: BoardTicketProps) {
+  const { celebrating, done } = useCelebration(result?.state, feedRead);
 
   return (
     <Ticket
@@ -33,6 +37,7 @@ export function BoardTicket({ ticket, result, status, byHand, locale, text, onRe
       wager={formatEuros(ticket.wagerCents, locale)}
       labels={text.ticket}
       state={result?.state}
+      settled={settled}
       celebrate={celebrating}
       onCelebrated={done}
       outcome={

@@ -28,3 +28,15 @@ export function boardOrder(
   const won = (entry: BoardEntry): number => (entry.result ? roundCents(entry.result.grossCents) : 0);
   return entries.sort((a, b) => won(b) - won(a) || a.index - b.index);
 }
+
+/**
+ * The entries in the order the board last showed, while that order is held — the keyboard is in
+ * the list, and moving the cards under it would lose its place. A ticket the held order does not
+ * know goes last, in the order it comes; one no longer there is simply gone.
+ */
+export function keepOrder(entries: readonly BoardEntry[], held: readonly string[] | undefined): BoardEntry[] {
+  if (held === undefined) return [...entries];
+  const place = new Map(held.map((id, index) => [id, index]));
+  const rank = new Map(entries.map((entry, index) => [entry.ticket.id, place.get(entry.ticket.id) ?? held.length + index]));
+  return [...entries].sort((a, b) => (rank.get(a.ticket.id) ?? 0) - (rank.get(b.ticket.id) ?? 0));
+}

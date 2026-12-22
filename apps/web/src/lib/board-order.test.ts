@@ -1,6 +1,6 @@
 import { checkTicket } from '@christmas-lottery/lottery-engine';
 import { describe, expect, it } from 'vitest';
-import { boardOrder, ordersByWinnings } from './board-order';
+import { boardOrder, keepOrder, ordersByWinnings } from './board-order';
 import { emptySnapshotFor } from './test-snapshot';
 
 const notYet = emptySnapshotFor('in_progress');
@@ -45,5 +45,22 @@ describe('ordersByWinnings', () => {
     expect(ordersByWinnings(results, undefined)).toBe(false);
     expect(ordersByWinnings(results, 'not_started')).toBe(false);
     expect(ordersByWinnings(results, 'final')).toBe(true);
+  });
+});
+
+describe('keepOrder', () => {
+  const ordered = boardOrder(tickets, results, 'in_progress');
+  const before = boardOrder(tickets, results, 'not_started');
+
+  it('shows the new order when nothing holds it', () => {
+    expect(ids(keepOrder(ordered, undefined))).toEqual(ids(ordered));
+  });
+
+  it('keeps the order last shown while it is held, whatever the draw says now', () => {
+    expect(ids(keepOrder(ordered, ids(before)))).toEqual(ids(before));
+  });
+
+  it('puts a ticket the held order does not know last, and drops one that is gone', () => {
+    expect(ids(keepOrder(ordered.slice(0, 3), ['near', 'gone', 'first']))).toEqual(['near', 'first', 'refund']);
   });
 });

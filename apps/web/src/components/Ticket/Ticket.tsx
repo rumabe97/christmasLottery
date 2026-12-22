@@ -24,6 +24,8 @@ interface TicketProps {
   action?: ReactNode;
   /** The live preview while its number is being typed: the next box to fill shows a caret. */
   caret?: boolean;
+  /** It has already made its entrance: its digits do not land again when the card is moved. */
+  settled?: boolean;
   /** It has just won, before this person's eyes: a short burst, once (lib/celebration). */
   celebrate?: boolean;
   /** The burst is over: it can be taken away, so a later move of the card does not replay it. */
@@ -44,13 +46,14 @@ export function Ticket({
   outcome,
   action,
   caret = false,
+  settled = false,
   celebrate = false,
   onCelebrated
 }: TicketProps) {
   const boxes = Array.from({ length: BOXES }, (_, index) => digits[index] ?? '');
 
   return (
-    <article className={styles.ticket} data-state={state} data-celebrate={celebrate || undefined}>
+    <article className={styles.ticket} data-state={state} data-settled={settled || undefined} data-celebrate={celebrate || undefined}>
       <header className={styles.band}>
         <span>{labels.draw}</span>
         <span className={styles.date}>{labels.date}</span>
