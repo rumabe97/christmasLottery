@@ -128,6 +128,7 @@ export const eu: Dictionary = {
     heading: 'Zure grafikoak',
     notYet:
       'Zozketa hasten denean, zure grafikoak ikusiko dituzu hemen: jokatutakoa eta irabazitakoa, zenbaki bakoitza, sari motak eta zure sariak goizean zehar nola hazten diren.',
+    unread: 'Zure grafikoak hemen agertuko dira zozketa irakurri ahal dugunean.',
     showTable: 'Ikusi taula gisa',
     ring: {
       title: 'Jokatutakoa eta irabazitakoa',

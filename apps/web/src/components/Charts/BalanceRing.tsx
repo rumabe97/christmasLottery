@@ -73,18 +73,17 @@ export function BalanceRing({ balance, locale, text }: BalanceRingProps) {
             <Arc radius={OUTER} share={fraction(played, max)} className={styles.arcPlayed} />
             <Arc radius={INNER} share={fraction(gross, max)} className={styles.arcWon} />
           </svg>
-          <p className={styles.ringCentre} data-long={balance.recovered >= LONG_RECOVERED ? '' : undefined}>
-            <span className={styles.ringValue} data-recovered>
-              {share}
-            </span>
-            <span className={styles.ringLabel}>{text.ring.recovered}</span>
+          {/* The share alone: its word is in the legend beside the ring, so no language's word can cross the arc. */}
+          <p className={styles.ringCentre} data-long={balance.recovered >= LONG_RECOVERED ? '' : undefined} data-recovered>
+            {share}
           </p>
         </div>
         <ChartLegend
           items={[
             { key: 'played', series: 'played', label: text.ring.played, value: euros(played) },
             { key: 'gross', series: 'won', label: text.ring.gross, value: euros(gross) },
-            { key: 'net', label: text.ring.net, value: euros(net) }
+            { key: 'net', label: text.ring.net, value: euros(net) },
+            { key: 'recovered', label: text.ring.recovered, value: share }
           ]}
         />
       </div>

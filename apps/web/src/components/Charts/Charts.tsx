@@ -16,19 +16,22 @@ interface ChartsProps {
   balance: Balance;
   history: readonly HistoryPoint[];
   status: DrawStatus;
+  /** False while no draw has been read (the feed is down, or not answered yet): nothing is claimed about it. */
+  read: boolean;
   locale: Locale;
   text: Pick<Dictionary, 'charts' | 'prize'>;
 }
 
 /**
  * The four charts of spec 002 (US3), after the balance band. Before the draw nothing is known,
- * so the section says what will appear and when, and draws no empty axes.
+ * so the section says what will appear and when, and draws no empty axes; while no draw has been
+ * read it says only that the charts come once it is.
  */
-export function Charts({ tickets, results, balance, history, status, locale, text }: ChartsProps) {
+export function Charts({ tickets, results, balance, history, status, read, locale, text }: ChartsProps) {
   const headingId = useId();
 
   return (
-    <section className={styles.charts} aria-labelledby={headingId} data-charts={balance.known ? 'known' : 'not-yet'}>
+    <section className={styles.charts} aria-labelledby={headingId} data-charts={balance.known ? 'known' : read ? 'not-yet' : 'unread'}>
       <h2 id={headingId}>{text.charts.heading}</h2>
       {balance.known ? (
         <div className={styles.grid}>
@@ -38,7 +41,7 @@ export function Charts({ tickets, results, balance, history, status, locale, tex
           <HistoryLine points={history} status={status} locale={locale} text={text.charts} />
         </div>
       ) : (
-        <p className={styles.notYet}>{text.charts.notYet}</p>
+        <p className={styles.notYet}>{read ? text.charts.notYet : text.charts.unread}</p>
       )}
     </section>
   );

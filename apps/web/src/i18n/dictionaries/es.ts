@@ -130,6 +130,7 @@ export const es = {
     heading: 'Tus gráficos',
     notYet:
       'Cuando empiece el sorteo, aquí verás tus gráficos: lo jugado frente a lo ganado, cada número, los tipos de premio y cómo crecen tus premios durante la mañana.',
+    unread: 'Tus gráficos aparecerán aquí en cuanto podamos leer el sorteo.',
     showTable: 'Ver como tabla',
     ring: {
       title: 'Jugado frente a ganado',

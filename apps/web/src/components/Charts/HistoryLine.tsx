@@ -1,6 +1,6 @@
 import type { DrawStatus } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
-import { formatDrawTime, formatEuros } from '@/i18n/format';
+import { formatDrawClock, formatDrawTime, formatEuros } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
 import type { HistoryPoint } from '@/lib/draw-history';
 import { PLOT, stepPaths } from '@/lib/chart-geometry';
@@ -37,7 +37,7 @@ export function HistoryLine({ points, status, locale, text }: HistoryLineProps) 
         columns: [text.history.time, text.history.gross, text.history.net],
         rows: points.map((point, index) => ({
           key: `${point.at}-${index}`,
-          cells: [formatDrawTime(point.at, locale), euros(point.grossCents), euros(point.netCents)]
+          cells: [formatDrawClock(point.at, locale), euros(point.grossCents), euros(point.netCents)]
         }))
       }}
     >

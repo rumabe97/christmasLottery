@@ -44,6 +44,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
             balance={figures}
             history={history}
             status={drawStatus}
+            read={draw.snapshot !== undefined}
             locale={locale}
             text={{ charts: text.charts, prize: text.prize }}
           />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fill, formatDrawDate, formatDrawTime, formatEuros, formatPercent, formatSignedEuros, plural } from './format';
+import { fill, formatDrawClock, formatDrawDate, formatDrawTime, formatEuros, formatPercent, formatSignedEuros, plural } from './format';
 
 describe('fill', () => {
   it('replaces every known placeholder and leaves an unknown one visible', () => {
@@ -58,5 +58,6 @@ describe('formatDrawDate and formatDrawTime', () => {
     expect(formatDrawDate(start, 'eu')).toBe('abenduaren 22a');
     expect(formatDrawTime(start, 'es')).toBe('09:00');
     expect(formatDrawTime('2026-12-22T10:18:00Z', 'es')).toBe('11:18');
+    expect(formatDrawClock('2026-12-22T10:18:05Z', 'es')).toBe('11:18:05');
   });
 });

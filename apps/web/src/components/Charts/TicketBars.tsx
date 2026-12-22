@@ -50,7 +50,7 @@ export function TicketBars({ tickets, results, locale, text, prizes }: TicketBar
                 type="button"
                 className={styles.pick}
                 aria-expanded={open}
-                aria-controls={detailId}
+                aria-controls={open ? detailId : undefined}
                 data-ticket={row.number}
                 onClick={() => {
                   setPicked(open ? undefined : row.id);

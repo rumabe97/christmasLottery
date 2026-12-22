@@ -127,6 +127,7 @@ export const en: Dictionary = {
     heading: 'Your charts',
     notYet:
       'Once the draw starts, your charts appear here: played against won, each number, the kinds of prize and how your winnings grow over the morning.',
+    unread: 'Your charts will appear here as soon as we can read the draw.',
     showTable: 'Show as table',
     ring: {
       title: 'Played against won',

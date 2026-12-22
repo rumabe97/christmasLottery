@@ -38,6 +38,7 @@ export function ChartFigure({ chart, title, showTable, empty, table, children }:
             type="button"
             className={styles.toggle}
             aria-pressed={shown}
+            aria-describedby={headingId}
             onClick={() => {
               setShown(!shown);
             }}
@@ -49,32 +50,42 @@ export function ChartFigure({ chart, title, showTable, empty, table, children }:
       {empty === undefined ? (
         <>
           {children}
-          <table className={shown ? styles.table : 'visually-hidden'} aria-labelledby={headingId} data-chart-table>
-            <thead>
-              <tr>
-                {table.columns.map(column => (
-                  <th key={column} scope="col">
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {table.rows.map(row => (
-                <tr key={row.key}>
-                  {row.cells.map((cell, index) =>
-                    index === 0 ? (
-                      <th key={table.columns[index]} scope="row">
-                        {cell}
-                      </th>
-                    ) : (
-                      <td key={table.columns[index]}>{cell}</td>
-                    )
-                  )}
+          {/* Hidden on the wrapper, not the table: a clipped table keeps its content's width and would
+              widen the page. Shown, the wrapper scrolls sideways as the last resort at 200 % text. */}
+          <div
+            className={shown ? styles.tableScroll : 'visually-hidden'}
+            role={shown ? 'region' : undefined}
+            aria-labelledby={shown ? headingId : undefined}
+            tabIndex={shown ? 0 : undefined}
+            data-chart-table-frame={shown ? 'shown' : 'hidden'}
+          >
+            <table className={styles.table} aria-labelledby={headingId} data-chart-table>
+              <thead>
+                <tr>
+                  {table.columns.map(column => (
+                    <th key={column} scope="col">
+                      {column}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {table.rows.map(row => (
+                  <tr key={row.key}>
+                    {row.cells.map((cell, index) =>
+                      index === 0 ? (
+                        <th key={table.columns[index]} scope="row">
+                          {cell}
+                        </th>
+                      ) : (
+                        <td key={table.columns[index]}>{cell}</td>
+                      )
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       ) : (
         <p className={styles.empty}>{empty}</p>

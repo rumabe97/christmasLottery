@@ -128,6 +128,7 @@ export const ca: Dictionary = {
     heading: 'Els teus gràfics',
     notYet:
       'Quan comenci el sorteig, aquí veuràs els teus gràfics: el que has jugat davant del que has guanyat, cada número, els tipus de premi i com creixen els teus premis durant el matí.',
+    unread: 'Els teus gràfics apareixeran aquí tan bon punt puguem llegir el sorteig.',
     showTable: 'Veure com a taula',
     ring: {
       title: 'Jugat davant de guanyat',

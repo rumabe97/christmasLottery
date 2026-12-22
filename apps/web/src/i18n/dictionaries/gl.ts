@@ -128,6 +128,7 @@ export const gl: Dictionary = {
     heading: 'As túas gráficas',
     notYet:
       'Cando comece o sorteo, aquí verás as túas gráficas: o xogado fronte ao gañado, cada número, os tipos de premio e como medran os teus premios durante a mañá.',
+    unread: 'As túas gráficas aparecerán aquí en canto poidamos ler o sorteo.',
     showTable: 'Ver como táboa',
     ring: {
       title: 'Xogado fronte a gañado',

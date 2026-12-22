@@ -28,7 +28,7 @@
 
 /* The colour of each series, read by its bars, lines and swatches. */
 .series[data-series='played'] {
-  --series: var(--foreground-02);
+  --series: var(--chart-played);
 }
 
 .series[data-series='won'] {
@@ -83,27 +83,37 @@
 
 .toggle:hover {
   background: var(--color-hover);
+  color: var(--foreground-01);
 }
 
+/* On the selected ground the brand ink drops under 4.5:1; the page's ink holds it. */
 .toggle[aria-pressed='true'] {
   background: var(--color-selected);
+  color: var(--foreground-01);
 }
 
 .empty {
   text-wrap: pretty;
 }
 
+/* The table on screen: its columns take their words' width, an amount never breaks, and when even
+   that is wider than the figure (200 % text at 320 px) the table scrolls inside it, never the page. */
+.tableScroll {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
 .table {
   border-collapse: collapse;
   font-size: var(--font-size-03);
   inline-size: 100%;
-  table-layout: fixed;
 }
 
 .table th,
 .table td {
   border-block-end: 1px solid var(--border-01);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   padding: var(--space-02) var(--space-01);
   text-align: start;
   vertical-align: top;
@@ -118,6 +128,7 @@
   color: var(--foreground-01);
   font-variant-numeric: tabular-nums;
   text-align: end;
+  white-space: nowrap;
 }
 
 .legend {
@@ -157,6 +168,10 @@
 
 .series[data-series='net'] .swatch {
   border-block-start-style: dashed;
+}
+
+.series[data-series='played'] .swatch {
+  border-block-start-width: calc(var(--space-01) / 2);
 }
 
 /* The ring: two arcs on one scale, the share recovered in its middle. */
@@ -200,8 +215,10 @@
   stroke: var(--color-ring-track);
 }
 
+/* Thinner than the won arc, so the two differ in shape as well as hue (see Bars.tsx). */
 .arcPlayed {
-  stroke: var(--foreground-02);
+  stroke: var(--chart-played);
+  stroke-width: 6;
 }
 
 .arcWon {
@@ -214,30 +231,22 @@
   animation: appear var(--motion-figure) both;
 }
 
+/* The hole inside the inner ring is 55 % of the drawing. The share is sized by the ring alone
+   (cqi, no rem floor), so it stays inside it at any text size: "99,9 %" at 13cqi and
+   "2.000.000 %" at 7cqi are under 50cqi wide. Its word is in the legend. */
 .ringCentre {
-  display: grid;
-  justify-items: center;
-  /* The hole inside the inner ring is 55 % of the drawing: kept inside it with a margin. */
-  max-inline-size: 50cqi;
-  text-align: center;
-}
-
-.ringValue {
   color: var(--foreground-01);
-  font-size: clamp(var(--font-size-03), 15cqi, var(--font-size-07));
+  font-size: 13cqi;
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-02);
-  overflow-wrap: anywhere;
+  max-inline-size: 50cqi;
+  text-align: center;
+  white-space: nowrap;
 }
 
-/* A share in the thousands of per cent keeps inside the inner ring. */
-.ringCentre[data-long] .ringValue {
-  font-size: clamp(var(--font-size-01), 8cqi, var(--font-size-05));
-}
-
-.ringLabel {
-  font-size: clamp(var(--font-size-01), 8cqi, var(--font-size-03));
+.ringCentre[data-long] {
+  font-size: 7cqi;
 }
 
 /* Rows of bars: each a name and its amounts, with the bars under them. */
@@ -276,6 +285,13 @@
 .pick:active,
 .pick[aria-expanded='true'] {
   background: var(--color-selected);
+}
+
+/* The quiet ink drops under 4.5:1 on the selected ground; the page's ink holds it. */
+.pick:hover .rowFigures,
+.pick:active .rowFigures,
+.pick[aria-expanded='true'] .rowFigures {
+  color: var(--foreground-01);
 }
 
 .typeRow {
@@ -444,6 +460,12 @@
 
   .swatch {
     forced-color-adjust: none;
+  }
+
+  /* Without their grounds these would read as plain text: the system's button edge says they act. */
+  .toggle,
+  .pick {
+    border: 1px solid ButtonText;
   }
 
   /* Backgrounds are repainted as Canvas here: the pressed or open state needs a line of its own. */
