@@ -215,15 +215,10 @@
   padding: var(--space-04);
 }
 
-/* At 200 % text on a phone the sheet and its save button give their words the room their
-   padding took. */
+/* At 200 % text on a phone the sheet gives its fields the room its padding took. */
 @container (inline-size < 16rem) {
   .edit {
     padding: var(--space-02);
-  }
-
-  .editActions > .secondary {
-    padding-inline: var(--space-02);
   }
 }
 
@@ -262,8 +257,13 @@
   flex: none;
 }
 
-/* The same width at which the card's actions become their pictures (above). */
+/* The same width at which the card's actions become their pictures (above): save keeps the
+   padding the card's actions have, and cancel is its picture alone. */
 @container (inline-size < 26rem) {
+  .editActions > .secondary {
+    padding-inline: var(--space-03);
+  }
+
   .cancelLabel {
     block-size: 1px;
     clip-path: inset(50%);
