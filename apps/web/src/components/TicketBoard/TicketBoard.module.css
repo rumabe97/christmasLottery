@@ -249,9 +249,10 @@
   overflow-wrap: anywhere;
 }
 
-/* Save and cancel side by side. Neither shrinks below its own words or a 44 px target: where
-   both cannot fit (a phone at 200 % text, where cancel is already its picture alone) the row
-   may wrap rather than break a word letter by letter. */
+/* Save and cancel side by side, sharing the form's width. Neither shrinks below its own words or
+   a 44 px target: where both cannot fit (a phone at 200 % text, where cancel is already its
+   picture alone) the row wraps, and each then fills the form's width — a form's button row, not
+   a card's two buttons stacked — rather than break a word letter by letter. */
 .editActions {
   align-items: center;
   display: flex;
@@ -261,7 +262,7 @@
 }
 
 .editActions > button {
-  flex: 0 0 auto;
+  flex: 1 0 auto;
   min-inline-size: var(--target-min);
 }
 
