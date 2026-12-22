@@ -111,6 +111,15 @@
   background: var(--color-brand-fill-hover);
 }
 
+/* A form this narrow (a phone at 200 % text) gives its button's words the room the padding took,
+   so "Gehitu dezimoa" keeps its word whole. */
+@container add-ticket (inline-size < 12rem) {
+  .submit {
+    font-size: var(--font-size-04);
+    padding-inline: var(--space-03);
+  }
+}
+
 @container add-ticket (inline-size >= 34rem) {
   .submit {
     inline-size: auto;

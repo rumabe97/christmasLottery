@@ -75,19 +75,19 @@ high.
 **Dispatch**: frontend · opus @ high (an open design problem), reviewed with
 `apple-web-design` → tests · sonnet → accessibility · sonnet → quality-reviewer · opus @ high.
 
-- [ ] T020 [US4] Depth: the page's background and hero, the décimo as paper (texture from
+- [x] T020 [US4] Depth: the page's background and hero, the décimo as paper (texture from
   gradients, perforated edge), cards that lift on hover and press, the foil band.
-- [ ] T021 [US4] Motion:
+- [x] T021 [US4] Motion:
   - amounts count up (`lib/use-count-up.ts`, final value at once under reduced motion);
   - a winning ticket celebrates with a short burst;
   - entrances are staggered;
   - every control gives feedback on press.
-- [ ] T022 [US4] Ease of use: the add-ticket form is the page's one primary action, with the
+- [x] T022 [US4] Ease of use: the add-ticket form is the page's one primary action, with the
   number's digits filling the décimo as they are typed; the board is ordered by winnings once
   the draw starts.
-- [ ] T023 [US4] `apple-web-design` review of every screen and theme; P0 and P1 fixed in the
+- [x] T023 [US4] `apple-web-design` review of every screen and theme; P0 and P1 fixed in the
   phase.
-- [ ] T024 [US4] `e2e/`: under reduced motion, nothing animates and every value is final.
+- [x] T024 [US4] `e2e/`: under reduced motion, nothing animates and every value is final.
 
 **Verify**: the gate; the probe; Lighthouse mobile ≥ 90 on `/es`.
 

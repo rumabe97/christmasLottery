@@ -63,3 +63,26 @@
     the reflow exception for data tables.
 - **Not seen**: a real screen reader, Windows High Contrast for real (only Chrome's emulation),
   and a real phone.
+
+## Phase 3 — a page that feels alive
+
+- **Executor**: frontend (opus @ high, `apple-web-design`) for T020–T023, the returning-device
+  layout and quality's four findings; tests (sonnet) for T024 (`motion.spec.ts`); the lead
+  merged, measured the backdrop glows' contrast pairs and kept the add button's word whole at
+  200 % text.
+- **Evidence**: full gate green, with e2e at 116 tests, 220 contrast pairs and 232.6 KB of client
+  JS. Lighthouse mobile on `/es` scored 98, 100, 100 and 100 (LCP 0.9 s, CLS 0).
+  - Accessibility probe of 255d3fa: 222 captures, with no overflow, no clipped box, no small
+    target and no stacked filled buttons. The burst fires once while watching and never on a
+    reload. Under reduced motion nothing moves. Focus holds through a reorder.
+  - Quality: PASS.
+- **Decisions**:
+  - A device that already holds tickets is marked before the first paint (`html[data-holding]`),
+    and the results lead the page there.
+  - The board orders by winnings during the draw, but holds still while focus is inside it.
+- **Accepted P2s**: on a returning phone the burst can happen below the fold, since the balance
+  and the live region already say "won"; and a reorder after focus leaves the list is not
+  announced.
+- **Note**: commit dc9914d says it merges the fixes and the motion suite, but it carries only the
+  `productPaths` line; the merge itself is 255d3fa.
+- **Not seen**: a real screen reader, true Windows High Contrast, and the owner's phone.
