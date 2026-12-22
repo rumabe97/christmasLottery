@@ -1,12 +1,12 @@
 'use client';
 
-import type { NewTicket } from '@christmas-lottery/lottery-engine';
-import { newTicketSchema } from '@christmas-lottery/lottery-engine';
 import { useId, useState } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
 import { parseEuroInput } from '@/lib/money';
+import type { TicketField } from '@/lib/ticket-input';
+import { firstWrong, readNewTicket } from '@/lib/ticket-input';
 import { useHolding } from '@/lib/use-holding';
 import { useTickets } from '@/lib/use-tickets';
 import type { TicketLabels } from '../Ticket/Ticket';
@@ -27,26 +27,6 @@ interface TicketFormProps {
   ticketLabels: TicketLabels;
 }
 
-type Field = 'number' | 'wager' | 'donation';
-
-const FIELD_OF: Partial<Record<PropertyKey, Field>> = { number: 'number', wagerCents: 'wager', donationCents: 'donation' };
-const ORDER: readonly Field[] = ['number', 'wager', 'donation'];
-
-/**
- * The donation in cents: an empty field is none. What does not read as an amount is NaN, so the
- * engine refuses it instead of its default turning a typo into 0.
- */
-function donationCents(donation: string): number {
-  return donation.trim() === '' ? 0 : (parseEuroInput(donation) ?? Number.NaN);
-}
-
-/** Which fields a submission gets wrong, judged by the engine's own rules. */
-function check(number: string, wager: string, donation: string): { ticket?: NewTicket; errors: Set<Field> } {
-  const parsed = newTicketSchema.safeParse({ number, wagerCents: parseEuroInput(wager), donationCents: donationCents(donation) });
-  if (parsed.success) return { ticket: parsed.data, errors: new Set() };
-  return { errors: new Set(parsed.error.issues.map(issue => FIELD_OF[issue.path[0] ?? ''] ?? 'wager')) };
-}
-
 /** What the live region under the button says: a number added, or one brought back to add again. */
 type Notice = { kind: 'added' | 'again'; number: string } | undefined;
 
@@ -61,7 +41,7 @@ export function TicketForm({ where, locale, text, ticketLabels }: TicketFormProp
   const [number, setNumber] = useState('');
   const [wager, setWager] = useState('20');
   const [donation, setDonation] = useState('');
-  const [errors, setErrors] = useState<Set<Field>>(new Set());
+  const [errors, setErrors] = useState<ReadonlySet<TicketField>>(new Set());
   const [typing, setTyping] = useState(false);
   // Said where a screen reader listens: the board the number joins, or comes from, is elsewhere.
   const [notice, setNotice] = useState<Notice>();
@@ -80,12 +60,12 @@ export function TicketForm({ where, locale, text, ticketLabels }: TicketFormProp
       noValidate
       onSubmit={event => {
         event.preventDefault();
-        const result = check(number, wager, donation);
+        const result = readNewTicket(number, wager, donation);
         setErrors(result.errors);
         if (!result.ticket) {
           setNotice(undefined);
           // Focus goes to the first field to fix, so its error is read out with it.
-          const first = ORDER.find(field => result.errors.has(field)) ?? 'wager';
+          const first = firstWrong(result.errors) ?? 'wager';
           document.getElementById(`${id}-${first}`)?.focus();
           return;
         }

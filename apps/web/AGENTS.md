@@ -31,12 +31,14 @@ src/i18n/              locales, dictionaries (product text: es is the shape, oth
 src/lib/               device storage of tickets and of prizes typed by hand (manual-draw-storage, use-manual-draw,
                        manual-entry) and its shared listeners (storage-subscription), the theme choice (theme: the
                        inline script and the attributes; use-theme), the morning's history (draw-history, use-draw-history),
-                       what the charts draw (chart-data, chart-geometry), the board's order (board-order), when a ticket
+                       what the charts draw (chart-data, chart-geometry), the board's order (board-order), what the add form and a ticket's edit read from what
+                       was typed (ticket-input), when a ticket
                        celebrates (celebration), amounts counting up (count-up, use-count-up), the number a board ticket asks
                        to add again (repeat-ticket, use-repeat-ticket: a page-lived store the form reads), money parsing, the draw
                        feed (server-only) and its polling
 src/components/        Ticket (the décimo: paper, foil, the burst of a win), TicketForm (the hero's one primary action,
-                       with its live TicketPreview), TicketBoard (with BoardStatus), DrawStatus, ManualDraw, CountUp,
+                       with its live TicketPreview), TicketBoard (with BoardStatus, and each ticket's
+                       TicketActions — edit, add again, remove, side by side — and its inline TicketEdit), DrawStatus, ManualDraw, CountUp,
                        Balance (spent — played plus any donation — against won, before and after tax), Header (LanguageMenu, ThemeMenu, the
                        popover they share), Charts (BalanceRing, TicketBars, PrizeTypes, HistoryLine in a shared ChartFigure, hand-drawn
                        SVG with a text table each) — one per directory, CSS module beside
@@ -65,7 +67,7 @@ src/env.ts             environment, validated at boot
   first paint; `lib/theme.ts` holds the rules both it and `use-theme` read. A new colour token is
   defined in `themes.css` too, or the contrast check fails. Reduced motion is handled by `base.css`.
 - **Client boundary at the leaf**: `'use client'` only on components that hold state or touch
-  the browser (`TicketBoard`, `BoardTicket`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id),
+  the browser (`TicketBoard`, `BoardTicket`, `TicketEdit`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id),
   `CountUp`, `use-tickets`, `use-repeat-ticket`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`, `use-holding`).
 - **A returning device** (`lib/holding`): the head script also sets `data-holding` on `<html>` before the
   first paint when the device holds a ticket. Then the hero folds to its title and its form renders

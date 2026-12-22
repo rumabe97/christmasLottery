@@ -6,10 +6,10 @@ import { emptySnapshotFor } from './test-snapshot';
 const notYet = emptySnapshotFor('in_progress');
 const drawn = emptySnapshotFor('in_progress', { slots: { ...notYet.slots, first: '12345' } });
 const tickets = [
-  { id: 'refund', number: '55555', wagerCents: 2000, donationCents: 0 },
-  { id: 'first', number: '12345', wagerCents: 2000, donationCents: 0 },
-  { id: 'near', number: '12346', wagerCents: 500, donationCents: 0 },
-  { id: 'loser', number: '00001', wagerCents: 2000, donationCents: 0 }
+  { id: 'refund', number: '55555', wagerCents: 2000, donationCents: 0, copies: 1 },
+  { id: 'first', number: '12345', wagerCents: 2000, donationCents: 0, copies: 1 },
+  { id: 'near', number: '12346', wagerCents: 500, donationCents: 0, copies: 1 },
+  { id: 'loser', number: '00001', wagerCents: 2000, donationCents: 0, copies: 1 }
 ];
 const results = tickets.map(ticket => checkTicket(ticket, drawn));
 
@@ -32,7 +32,7 @@ describe('ticketRows', () => {
   });
 
   it('counts a donation in what a ticket cost, never in what it won', () => {
-    const donor = { id: 'donor', number: '12345', wagerCents: 400, donationCents: 100 };
+    const donor = { id: 'donor', number: '12345', wagerCents: 400, donationCents: 100, copies: 1 };
     const [row] = ticketRows([donor], [checkTicket(donor, drawn)]);
     expect(row).toMatchObject({ spentCents: 500, grossCents: 8_000_000, balanceCents: 8_000_000 - 500 });
   });
@@ -54,7 +54,7 @@ describe('typeRows', () => {
   it('adds up to the rounded gross total when a share leaves half a cent', () => {
     // An approximation to the second prize on 3,33 € is 62.5 % of a cent short of whole cents.
     const second = emptySnapshotFor('in_progress', { slots: { ...notYet.slots, second: '22222' } });
-    const odd = [{ id: 'odd', number: '22223', wagerCents: 333, donationCents: 0 }];
+    const odd = [{ id: 'odd', number: '22223', wagerCents: 333, donationCents: 0, copies: 1 }];
     const oddResults = odd.map(ticket => checkTicket(ticket, second));
     const rows = typeRows(odd, oddResults);
     expect(rows.find(row => row.type === 'approximations')?.cents).toBeGreaterThan(0);

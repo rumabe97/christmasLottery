@@ -1,6 +1,7 @@
 import type { TicketState } from '@christmas-lottery/lottery-engine';
 import type { ReactNode } from 'react';
 import styles from './Ticket.module.css';
+import { TicketFacts } from './TicketFacts';
 
 export interface TicketLabels {
   draw: string;
@@ -9,6 +10,8 @@ export interface TicketLabels {
   priceLabel: string;
   wagerLabel: string;
   donationLabel: string;
+  copiesLabel: string;
+  totalLabel: string;
 }
 
 interface TicketProps {
@@ -18,6 +21,11 @@ interface TicketProps {
   wager: string;
   /** The donation the slip carries besides what it plays; left out when there is none. */
   donation?: string | undefined;
+  /**
+   * Held more than once (the same slip, several times): how many, and what they cost in all. The
+   * amounts above stay per slip, as each slip prints them; left out for a single slip.
+   */
+  copies?: { times: string; total: string } | undefined;
   labels: TicketLabels;
   /** What the draw says of it, once there is a draw to check against: drives the won highlight. */
   state?: TicketState | undefined;
@@ -45,6 +53,7 @@ export function Ticket({
   price,
   wager,
   donation,
+  copies,
   labels,
   state,
   outcome,
@@ -80,22 +89,7 @@ export function Ticket({
             </span>
           ))}
         </p>
-        <dl className={styles.facts}>
-          <div>
-            <dt>{labels.priceLabel}</dt>
-            <dd>{price}</dd>
-          </div>
-          <div>
-            <dt>{labels.wagerLabel}</dt>
-            <dd>{wager}</dd>
-          </div>
-          {donation === undefined ? null : (
-            <div>
-              <dt>{labels.donationLabel}</dt>
-              <dd>{donation}</dd>
-            </div>
-          )}
-        </dl>
+        <TicketFacts labels={labels} price={price} wager={wager} donation={donation} copies={copies} />
         {outcome}
       </div>
       {action ? <footer className={styles.foot}>{action}</footer> : null}

@@ -125,48 +125,121 @@
   padding-inline-start: var(--space-03);
 }
 
-/* A ticket's two actions share its foot side by side, never stacked: each may shrink and wrap its
-   own words (a 320 px card at 200 % text) rather than drop under the other. Adding again leads;
-   removing keeps the trailing end it always had. */
+/* A ticket's actions share its foot side by side, never stacked (TicketActions): edit and add
+   again lead, removing keeps the trailing end it always had. */
 .actions {
   align-items: center;
   display: flex;
   flex-wrap: nowrap;
   gap: var(--space-02);
   inline-size: 100%;
-  justify-content: space-between;
   min-inline-size: 0;
 }
 
 .action {
+  align-items: center;
   background: transparent;
   border: 0;
   border-radius: var(--radius-button);
   color: var(--color-brand-11);
   cursor: pointer;
+  display: inline-flex;
   flex: 0 1 auto;
   font-size: var(--font-size-03);
   font-weight: var(--font-weight-medium);
+  gap: var(--space-02);
+  justify-content: center;
   min-block-size: var(--target-min);
-  min-inline-size: 0;
+  min-inline-size: var(--target-min);
   overflow-wrap: anywhere;
-  padding-inline: var(--space-04);
-  text-align: start;
+  padding-inline: var(--space-03);
 }
 
 .action:hover {
   background: var(--color-hover);
 }
 
-.remove {
-  text-align: end;
+.action[data-action='remove'] {
+  margin-inline-start: auto;
 }
 
-/* A card this narrow (a phone at 200 % text) gives the words the room the padding took. */
-@container (inline-size < 16rem) {
+.actionIcon {
+  block-size: 1.25em;
+  fill: none;
+  flex: none;
+  inline-size: 1.25em;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+/* Three words do not fit beside each other on a phone's card, or at large text: there each
+   action is its picture alone, a 44 px square, and its word is still its name (aria-label). The
+   card's container is the ticket's own (Ticket.module.css). */
+@container (inline-size < 26rem) {
   .action {
-    padding-inline: var(--space-02);
+    padding-inline: 0;
   }
+
+  .actionLabel {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+}
+
+/* A ticket's edit, in its foot where its actions were: the amounts per slip, the slips, then
+   save and cancel side by side. It lies on the page's own sheet, not the paper, so its words,
+   hints and errors keep the pairs the add form's are measured on (check-contrast). */
+.edit {
+  background: var(--background-02);
+  border: 1px solid var(--border-01);
+  border-radius: var(--radius-control);
+  color: var(--foreground-01);
+  display: grid;
+  gap: var(--space-04);
+  inline-size: 100%;
+  margin-block: var(--space-02);
+  min-inline-size: 0;
+  padding: var(--space-04);
+}
+
+/* At 200 % text on a phone the sheet gives its fields the room its padding took. */
+@container (inline-size < 16rem) {
+  .edit {
+    padding: var(--space-02);
+  }
+}
+
+.editFields {
+  border: 0;
+  display: grid;
+  gap: var(--space-04);
+  min-inline-size: 0;
+}
+
+.editLegend {
+  font-weight: var(--font-weight-semibold);
+  margin-block-end: var(--space-02);
+  overflow-wrap: anywhere;
+}
+
+.editActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-02);
+  min-inline-size: 0;
+}
+
+.editActions > button {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .notice {
@@ -180,7 +253,8 @@
   padding: var(--space-02) var(--space-02) var(--space-02) var(--space-04);
 }
 
-.undo {
+/* The quiet bordered button: undo a removal, save an edit. */
+.secondary {
   background: transparent;
   border: var(--border-width-interactive) solid var(--border-interactive);
   border-radius: var(--radius-button);
@@ -190,6 +264,6 @@
   padding-inline: var(--space-05);
 }
 
-.undo:hover {
+.secondary:hover {
   background: var(--color-hover);
 }

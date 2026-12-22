@@ -6,11 +6,11 @@ import { emptySnapshotFor } from './test-snapshot';
 const notYet = emptySnapshotFor('in_progress');
 const drawn = emptySnapshotFor('in_progress', { slots: { ...notYet.slots, first: '12345' } });
 const tickets = [
-  { id: 'loser', number: '00001', wagerCents: 2000, donationCents: 0 },
-  { id: 'refund', number: '55555', wagerCents: 2000, donationCents: 0 },
-  { id: 'near', number: '12346', wagerCents: 500, donationCents: 0 },
-  { id: 'first', number: '12345', wagerCents: 2000, donationCents: 0 },
-  { id: 'loser-2', number: '00002', wagerCents: 2000, donationCents: 0 }
+  { id: 'loser', number: '00001', wagerCents: 2000, donationCents: 0, copies: 1 },
+  { id: 'refund', number: '55555', wagerCents: 2000, donationCents: 0, copies: 1 },
+  { id: 'near', number: '12346', wagerCents: 500, donationCents: 0, copies: 1 },
+  { id: 'first', number: '12345', wagerCents: 2000, donationCents: 0, copies: 1 },
+  { id: 'loser-2', number: '00002', wagerCents: 2000, donationCents: 0, copies: 1 }
 ];
 const results = tickets.map(ticket => checkTicket(ticket, drawn));
 const ids = (entries: ReturnType<typeof boardOrder>): string[] => entries.map(entry => entry.ticket.id);
