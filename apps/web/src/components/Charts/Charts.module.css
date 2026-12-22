@@ -477,7 +477,7 @@
 }
 
 /* A narrow figure (a phone at large text) recomposes its table rather than scroll it: each row
-   becomes its label with the amounts under it, end-aligned, and the column headers are left to
+   becomes its label with the amounts under it, and the column headers are left to
    screen readers, which still hear every cell under its header. */
 @container (inline-size < 24rem) {
   .table,

@@ -46,7 +46,7 @@ quality-reviewer · opus @ high.
 
 ## Phase 2 — Charts (US3; FR-006–008)
 
-- [ ] in progress
+- [x] done — PR #9
 
 **Dispatch**: team — backend · sonnet (`byPrizeType`) ∥ frontend · opus @ medium (four SVG
 charts, the history) → tests · sonnet → accessibility · sonnet → quality-reviewer · opus @
@@ -70,7 +70,7 @@ high.
 
 ## Phase 3 — A page that feels alive (US4; FR-009–011)
 
-- [ ] pending
+- [ ] in progress
 
 **Dispatch**: frontend · opus @ high (an open design problem), reviewed with
 `apple-web-design` → tests · sonnet → accessibility · sonnet → quality-reviewer · opus @ high.
