@@ -215,10 +215,34 @@
   padding: var(--space-04);
 }
 
-/* At 200 % text on a phone the sheet gives its fields the room its padding took. */
+/* At 200 % text on a phone the sheet gives its fields the room its padding took. Even save's
+   short word and cancel's 44 px do not share the row there ("Guardar" alone is about 154 px of
+   text in a row of about 180), so save is its check mark alone, 44 px tall, its name unchanged. */
 @container (inline-size < 16rem) {
   .edit {
     padding: var(--space-02);
+  }
+
+  .editActions > .secondary {
+    min-inline-size: var(--target-min);
+    padding-inline: 0;
+  }
+
+  .editActions > .secondary .saveFull,
+  .editActions > .secondary .saveShort {
+    display: none;
+  }
+
+  .editActions > .secondary .saveIcon {
+    block-size: 1.25em;
+    display: inline;
+    fill: none;
+    inline-size: 1.25em;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    vertical-align: middle;
   }
 }
 
@@ -254,7 +278,8 @@
   white-space: normal;
 }
 
-.saveShort {
+.saveShort,
+.saveIcon {
   display: none;
 }
 
