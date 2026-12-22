@@ -70,7 +70,7 @@ high.
 
 ## Phase 3 — A page that feels alive (US4; FR-009–011)
 
-- [ ] in progress
+- [x] done — PR #10
 
 **Dispatch**: frontend · opus @ high (an open design problem), reviewed with
 `apple-web-design` → tests · sonnet → accessibility · sonnet → quality-reviewer · opus @ high.
