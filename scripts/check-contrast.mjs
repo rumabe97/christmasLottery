@@ -48,6 +48,8 @@ const PAIRS = [
     fg: '--ticket-on-foil',
     kind: 'text'
   })),
+  // A board ticket's actions (components/TicketBoard): their words and icons on the paper.
+  { bg: '--ticket-paper', fg: '--color-brand-11', kind: 'text' },
   // The ring round a winning décimo, against its paper and the page.
   ...['--ticket-paper', '--background-01'].map(bg => ({
     bg,
