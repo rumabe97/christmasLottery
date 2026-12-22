@@ -23,6 +23,8 @@ export interface Held {
   wagerCents: number;
   /** Left out, as a ticket stored before donations existed has none. */
   donationCents?: number;
+  /** Left out, as a ticket stored before copies existed has none: it counts as one. */
+  copies?: number;
 }
 
 export async function feedIs(page: Page, name: StubState): Promise<void> {

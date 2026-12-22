@@ -41,7 +41,8 @@ from the web app; the browser and the server run the same engine.
 - **Money**: integer cents everywhere; a share is kept as the fraction wager / 2000 and rounded
   once, where shown. A ticket's donation (`donationCents`, 0 for tickets stored before it existed)
   is spent but never played: prizes scale by the wager alone, and the balance is measured
-  against what was spent (`spentCents` in the engine).
+  against what was spent (`spentCents` in the engine). A ticket's `copies` (1 for older ones) are
+  identical slips: prizes, tax and its exemption are worked out per slip, then multiplied.
 
 ## Invariants
 
