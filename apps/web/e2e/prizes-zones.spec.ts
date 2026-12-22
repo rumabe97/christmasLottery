@@ -83,6 +83,11 @@ test.describe('the top prizes table', () => {
     await page.clock.install({ time: DURING_THE_DRAW });
     await open(page, 'down');
     await expect(prizes(page).getByText('Apuntado a mano')).toHaveCount(0);
+    // No answer has been read yet: the table says so instead of calling every prize pending.
+    await expect(prizes(page).getByText('Los grandes premios aparecerán aquí en cuanto podamos leer el sorteo.')).toBeVisible();
+    for (const [id] of FINAL_NUMBERS) await expect(numberCell(page, id)).toHaveText('—Aún sin datos');
+    await expect(prizes(page).getByText('Pendiente')).toHaveCount(0);
+    await expect(prizes(page).getByText(/^Pedrea,/u)).toHaveCount(0);
     await summaryOf(page, 'manual').click();
     await page.getByLabel('Primer premio', { exact: true }).fill('12345');
     await page.getByRole('button', { name: 'Guardar' }).click();

@@ -213,7 +213,7 @@ test.describe('the board ordered by winnings', () => {
 });
 
 test.describe('a returning device', () => {
-  test("with tickets stored, the board leads, the form follows it and Tab goes from the last ticket to the form's summary, then the number", async ({
+  test("with tickets stored, the board leads, the form follows it and Tab goes from the last ticket to the prizes' summary, the form's summary, then the number", async ({
     page
   }) => {
     await feedIs(page, 'not-started');
@@ -228,6 +228,8 @@ test.describe('a returning device', () => {
     await expect(form).toBeVisible();
 
     await removeButtons(page).last().focus();
+    await page.keyboard.press('Tab');
+    await expect(summaryOf(page, 'prizes')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(summaryOf(page, 'form')).toBeFocused();
     await page.keyboard.press('Tab');
