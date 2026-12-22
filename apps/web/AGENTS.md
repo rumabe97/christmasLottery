@@ -30,10 +30,12 @@ src/proxy.ts           sends a path without a language to the browser's preferre
 src/i18n/              locales, dictionaries (product text: es is the shape, others must match), format
 src/lib/               device storage of tickets and of prizes typed by hand (manual-draw-storage, use-manual-draw,
                        manual-entry) and its shared listeners (storage-subscription), the theme choice (theme: the
-                       inline script and the attributes; use-theme), money parsing, the draw feed (server-only) and its polling
+                       inline script and the attributes; use-theme), the morning's history (draw-history, use-draw-history),
+                       what the charts draw (chart-data, chart-geometry), money parsing, the draw feed (server-only) and its polling
 src/components/        Ticket (the décimo), TicketForm, TicketBoard (with BoardStatus), DrawStatus, ManualDraw,
                        Balance (played against won, before and after tax), Header (LanguageMenu, ThemeMenu, the
-                       popover they share) — one per directory, CSS module beside
+                       popover they share), Charts (BalanceRing, TicketBars, PrizeTypes, HistoryLine in a shared ChartFigure, hand-drawn
+                       SVG with a text table each) — one per directory, CSS module beside
 src/styles/            the seed's tokens (colors, variables, base) + app.css (brand, décimo tokens) + themes.css
                        (Christmas, light and dark)
 src/env.ts             environment, validated at boot

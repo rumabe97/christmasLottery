@@ -43,6 +43,13 @@ export function formatDrawDate(iso: string, locale: Locale): string {
   return locale === 'eu' ? date.replace('(a)', 'a') : date;
 }
 
+/** A moment's time of day to the second, in Madrid: "11:18:05", for points that fall in one minute. */
+export function formatDrawClock(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: DRAW_TIME_ZONE }).format(
+    new Date(iso)
+  );
+}
+
 /** A moment's time of day, in Madrid: "09:00". */
 export function formatDrawTime(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: DRAW_TIME_ZONE }).format(new Date(iso));

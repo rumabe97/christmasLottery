@@ -35,17 +35,19 @@ test.describe('tickets on this device', () => {
     await page.getByLabel('Importe jugado (€)').fill('5');
     await page.getByRole('button', { name: 'Añadir décimo' }).click();
 
-    const list = page.getByRole('list');
+    // The board's own list: the per-ticket chart is a list too.
+    const board = page.getByRole('region', { name: 'Mis décimos' });
+    const list = board.getByRole('list');
     await expect(list.getByRole('listitem')).toHaveCount(1);
     await expect(list).toContainText('5,00');
 
     await page.reload();
-    await expect(page.getByRole('list').getByRole('listitem')).toHaveCount(1);
+    await expect(board.getByRole('list').getByRole('listitem')).toHaveCount(1);
 
     await page.getByRole('button', { name: 'Quitar el número 07214' }).click();
     await expect(page.getByRole('status')).toContainText('Has quitado el número 07214.');
     await page.getByRole('button', { name: 'Deshacer' }).click();
-    await expect(page.getByRole('list').getByRole('listitem')).toHaveCount(1);
+    await expect(board.getByRole('list').getByRole('listitem')).toHaveCount(1);
 
     await page.getByRole('button', { name: 'Quitar el número 07214' }).click();
     await expect(page.getByText('Aún no has apuntado ningún número.')).toBeVisible();

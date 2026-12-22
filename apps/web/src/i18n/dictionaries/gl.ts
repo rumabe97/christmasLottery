@@ -124,8 +124,59 @@ export const gl: Dictionary = {
     notKnownTag: 'Aínda non se sabe',
     notKnown: 'Os premios aínda non se coñecen: cando comece o sorteo, verás aquí se gañas ou perdes.'
   },
+  charts: {
+    heading: 'As túas gráficas',
+    notYet:
+      'Cando comece o sorteo, aquí verás as túas gráficas: o xogado fronte ao gañado, cada número, os tipos de premio e como medran os teus premios durante a mañá.',
+    unread: 'As túas gráficas aparecerán aquí en canto poidamos ler o sorteo.',
+    showTable: 'Ver como táboa',
+    ring: {
+      title: 'Xogado fronte a gañado',
+      concept: 'Concepto',
+      amount: 'Importe',
+      played: 'Xogado',
+      gross: 'Gañado antes de impostos',
+      net: 'Gañado despois de impostos',
+      recovered: 'Recuperado'
+    },
+    tickets: {
+      title: 'Cada número',
+      hint: 'Toca un número para ver o seu detalle.',
+      number: 'Número',
+      played: 'Xogado',
+      won: 'Gañado',
+      net: 'Neto, despois de impostos',
+      balance: 'Balance',
+      prizes: 'Premios',
+      noPrize: 'Sen premio polo de agora.',
+      detail: 'Número {number}'
+    },
+    types: {
+      title: 'Por tipo de premio',
+      type: 'Tipo de premio',
+      amount: 'Gañado antes de impostos',
+      share: 'Parte do total',
+      empty: 'Ningún dos teus números gañou aínda. Cando gañe, aquí verás de que tipo de premio vén cada euro.',
+      names: {
+        direct: 'Premios maiores',
+        pedrea: 'Pedrea',
+        approximations: 'Aproximacións',
+        hundreds: 'Centenas',
+        endings: 'Terminacións',
+        refund: 'Reintegros'
+      }
+    },
+    history: {
+      title: 'Durante a mañá',
+      time: 'Hora',
+      gross: 'Antes de impostos',
+      net: 'Despois de impostos',
+      waiting: 'A gráfica debúxase con cada premio que che toque mentres teñas esta páxina aberta.',
+      none: 'Este dispositivo non gardou a mañá: só se rexistra mentres a páxina está aberta durante o sorteo.'
+    }
+  },
   footer: {
     privacy: 'Os teus números non saen deste dispositivo.',
-    device: 'O tema escollido gárdase só neste dispositivo.'
+    device: 'O tema escollido e o historial do sorteo gárdanse só neste dispositivo.'
   }
 };

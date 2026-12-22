@@ -39,6 +39,9 @@
   /* The foil stays bright gold in both schemes, so its words stay dark in both: the palette's
      step 12 turns pale in dark mode, its step 01 is the dark end there. */
   --ticket-on-foil: light-dark(var(--color-amber-12), var(--color-amber-01));
+
+  /* The charts' played amount: the quiet ink, a grey that no theme's gain colour shares. */
+  --chart-played: var(--foreground-02);
 }
 
 /* Layout rhythm, from the seed's app layer (design/tokens/app-variables.example.css): three

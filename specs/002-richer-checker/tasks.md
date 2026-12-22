@@ -11,7 +11,7 @@ during the draw on 22 December (owner, 2026-12-21).
 
 ## Phase 1 — Balance, language and theme (US1, US2; FR-001–005)
 
-- [ ] in progress
+- [x] done — PR #8
 
 **Dispatch**: team — backend · sonnet (engine `balance`, complete contract) ∥ frontend · opus @
 medium (header, menus, theme system) → tests · sonnet (e2e) → accessibility · sonnet (probe) →
@@ -46,24 +46,24 @@ quality-reviewer · opus @ high.
 
 ## Phase 2 — Charts (US3; FR-006–008)
 
-- [ ] pending
+- [ ] in progress
 
 **Dispatch**: team — backend · sonnet (`byPrizeType`) ∥ frontend · opus @ medium (four SVG
 charts, the history) → tests · sonnet → accessibility · sonnet → quality-reviewer · opus @
 high.
 
-- [ ] T010 [US3] `packages/lottery-engine/src/prize-types.ts` + tests: the six groups sum
+- [x] T010 [US3] `packages/lottery-engine/src/prize-types.ts` + tests: the six groups sum
   exactly to the gross total.
-- [ ] T011 [US3] `lib/draw-history.ts` with its tests, and `use-draw-history.ts`: record a
+- [x] T011 [US3] `lib/draw-history.ts` with its tests, and `use-draw-history.ts`: record a
   point when the totals change, per year, capped (data-model).
-- [ ] T012 [US3] `components/Charts/ChartFigure`: a `<figure>` with a heading, an SVG
+- [x] T012 [US3] `components/Charts/ChartFigure`: a `<figure>` with a heading, an SVG
   marked `aria-hidden`, and a text table that a screen reader reads and a person can show.
-- [ ] T013 [US3] `BalanceRing` (played against won, share recovered), `TicketBars` (cost
+- [x] T013 [US3] `BalanceRing` (played against won, share recovered), `TicketBars` (cost
   against won, sorted, each bar a button with its detail), `PrizeTypes`, and `HistoryLine`
   (accumulated gross and net over time, the draw's hours on the axis).
-- [ ] T014 [US3] The empty and not-yet states of each chart; forced colours (system colours
+- [x] T014 [US3] The empty and not-yet states of each chart; forced colours (system colours
   on strokes); dictionaries.
-- [ ] T015 [US3] `e2e/`: chart values equal the balance and the tickets'; picking a bar by
+- [x] T015 [US3] `e2e/`: chart values equal the balance and the tickets'; picking a bar by
   keyboard shows its detail; the history keeps its points after a reload.
 
 **Verify**: the gate; the budget (≤ 260 KB); the probe as in Phase 1.

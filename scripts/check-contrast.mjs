@@ -54,6 +54,11 @@ const PAIRS = [
     fg: '--ticket-ring',
     kind: 'edge'
   })),
+  // A pressed toggle and an open bar in the charts (components/Charts): their words on the selected ground.
+  { bg: '--color-selected', fg: '--foreground-01', kind: 'text' },
+  { bg: '--color-hover', fg: '--foreground-01', kind: 'text' },
+  // The played series of the charts, a mark on the page and on the charts' sunken ground.
+  ...SURFACES.map(bg => ({ bg, fg: '--chart-played', kind: 'edge' })),
   // The edge that says where a field is.
   ...['--background-01', '--background-02'].map(bg => ({
     bg,

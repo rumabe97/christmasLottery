@@ -124,8 +124,59 @@ export const ca: Dictionary = {
     notKnownTag: 'Encara no se sap',
     notKnown: 'Els premis encara no se saben: quan comenci el sorteig, aquí veuràs si guanyes o perds.'
   },
+  charts: {
+    heading: 'Els teus gràfics',
+    notYet:
+      'Quan comenci el sorteig, aquí veuràs els teus gràfics: el que has jugat davant del que has guanyat, cada número, els tipus de premi i com creixen els teus premis durant el matí.',
+    unread: 'Els teus gràfics apareixeran aquí tan bon punt puguem llegir el sorteig.',
+    showTable: 'Veure com a taula',
+    ring: {
+      title: 'Jugat davant de guanyat',
+      concept: 'Concepte',
+      amount: 'Import',
+      played: 'Jugat',
+      gross: 'Guanyat abans d’impostos',
+      net: 'Guanyat després d’impostos',
+      recovered: 'Recuperat'
+    },
+    tickets: {
+      title: 'Cada número',
+      hint: 'Toca un número per veure’n el detall.',
+      number: 'Número',
+      played: 'Jugat',
+      won: 'Guanyat',
+      net: 'Net, després d’impostos',
+      balance: 'Balanç',
+      prizes: 'Premis',
+      noPrize: 'Sense premi de moment.',
+      detail: 'Número {number}'
+    },
+    types: {
+      title: 'Per tipus de premi',
+      type: 'Tipus de premi',
+      amount: 'Guanyat abans d’impostos',
+      share: 'Part del total',
+      empty: 'Cap dels teus números no ha guanyat encara. Quan en guanyi un, aquí veuràs de quin tipus de premi ve cada euro.',
+      names: {
+        direct: 'Premis grans',
+        pedrea: 'Pedrea',
+        approximations: 'Aproximacions',
+        hundreds: 'Centenes',
+        endings: 'Terminacions',
+        refund: 'Reintegraments'
+      }
+    },
+    history: {
+      title: 'Durant el matí',
+      time: 'Hora',
+      gross: 'Abans d’impostos',
+      net: 'Després d’impostos',
+      waiting: 'El gràfic es dibuixa amb cada premi que et toqui mentre tinguis aquesta pàgina oberta.',
+      none: 'Aquest dispositiu no ha desat el matí: només es registra mentre la pàgina és oberta durant el sorteig.'
+    }
+  },
   footer: {
     privacy: 'Els teus números no surten d’aquest dispositiu.',
-    device: 'El tema triat només es desa en aquest dispositiu.'
+    device: 'El tema triat i l’historial del sorteig només es desen en aquest dispositiu.'
   }
 };

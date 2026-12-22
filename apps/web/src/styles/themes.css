@@ -92,4 +92,7 @@
   --ticket-foil-solid: var(--color-amber-09);
   --ticket-ring: light-dark(var(--color-green-11), var(--color-green-09));
   --ticket-on-foil: light-dark(var(--color-amber-12), var(--color-amber-01));
+
+  /* The charts' played amount in grey: this theme's quiet ink is the same green as a gain. */
+  --chart-played: var(--color-gray-11);
 }

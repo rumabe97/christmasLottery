@@ -123,8 +123,59 @@ export const en: Dictionary = {
     notKnownTag: 'Not known yet',
     notKnown: 'The prizes are not known yet: once the draw starts, you will see here whether you win or lose.'
   },
+  charts: {
+    heading: 'Your charts',
+    notYet:
+      'Once the draw starts, your charts appear here: played against won, each number, the kinds of prize and how your winnings grow over the morning.',
+    unread: 'Your charts will appear here as soon as we can read the draw.',
+    showTable: 'Show as table',
+    ring: {
+      title: 'Played against won',
+      concept: 'Item',
+      amount: 'Amount',
+      played: 'Played',
+      gross: 'Won before tax',
+      net: 'Won after tax',
+      recovered: 'Recovered'
+    },
+    tickets: {
+      title: 'Each number',
+      hint: 'Tap a number to see its detail.',
+      number: 'Number',
+      played: 'Played',
+      won: 'Won',
+      net: 'Net, after tax',
+      balance: 'Balance',
+      prizes: 'Prizes',
+      noPrize: 'No prize so far.',
+      detail: 'Number {number}'
+    },
+    types: {
+      title: 'By kind of prize',
+      type: 'Kind of prize',
+      amount: 'Won before tax',
+      share: 'Share of the total',
+      empty: 'None of your numbers has won yet. When one does, you will see here which kind of prize each euro comes from.',
+      names: {
+        direct: 'Top prizes',
+        pedrea: 'Pedrea',
+        approximations: 'Approximations',
+        hundreds: 'Hundreds',
+        endings: 'Endings',
+        refund: 'Refunds'
+      }
+    },
+    history: {
+      title: 'Over the morning',
+      time: 'Time',
+      gross: 'Before tax',
+      net: 'After tax',
+      waiting: 'The chart draws itself with each prize you win while this page is open.',
+      none: 'This device did not record the morning: it is recorded only while the page is open during the draw.'
+    }
+  },
   footer: {
     privacy: 'Your numbers never leave this device.',
-    device: 'Your theme is kept on this device only.'
+    device: 'Your theme and the draw’s history are kept on this device only.'
   }
 };
