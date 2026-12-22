@@ -84,7 +84,7 @@
 
 /* The foil's sheen, under the words. */
 .eyebrow::before {
-  background: linear-gradient(110deg, transparent 30%, var(--foil-sheen) 45%, transparent 60%);
+  background: var(--foil-sheen);
   content: '';
   inset: 0;
   pointer-events: none;

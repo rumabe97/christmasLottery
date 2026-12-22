@@ -8,3 +8,12 @@ import type { TicketState } from '@christmas-lottery/lottery-engine';
 export function celebrates(previous: TicketState | undefined, next: TicketState | undefined): boolean {
   return next === 'won' && (previous === 'pending' || previous === 'unknown');
 }
+
+/**
+ * The state a celebration watches: none until the feed has answered once. Before that the draw
+ * holds only the prizes typed by hand, so a ticket the feed is about to call a winner reads
+ * `pending` for a moment on a reload, and the feed's answer would look like a win just watched.
+ */
+export function watchedState(state: TicketState | undefined, feedRead: boolean): TicketState | undefined {
+  return feedRead ? state : undefined;
+}

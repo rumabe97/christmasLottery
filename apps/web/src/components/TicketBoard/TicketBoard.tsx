@@ -17,6 +17,7 @@ import { RemovedNotice } from './RemovedNotice';
 import styles from './TicketBoard.module.css';
 import { useBoardFigures } from './use-board-figures';
 import { useBoardAnnouncement } from './use-board-announcement';
+import { useSteadyList } from './use-steady-list';
 
 interface TicketBoardProps {
   locale: Locale;
@@ -38,7 +39,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
   const played = tickets.reduce((sum, ticket) => sum + ticket.wagerCents, 0);
   const status = draw.snapshot?.status;
   const checkedResults = checked?.map(ticket => ticket.result);
-  const entries = boardOrder(tickets, checkedResults, status);
+  const { shown, list, settled, onEntered } = useSteadyList(boardOrder(tickets, checkedResults, status));
   const ordered = tickets.length > 1 && ordersByWinnings(checkedResults, status);
 
   return (
@@ -84,13 +85,15 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
         {tickets.length === 0 ? (
           <p className={styles.empty}>{text.board.empty}</p>
         ) : (
-          <ul className={styles.grid}>
-            {entries.map(({ ticket, index, result }) => (
-              <li key={ticket.id}>
+          <ul className={styles.grid} {...list}>
+            {shown.map(({ ticket, index, result }) => (
+              <li key={ticket.id} data-entered={settled(ticket.id) || undefined} onAnimationEnd={onEntered(ticket.id)}>
                 <BoardTicket
                   ticket={ticket}
                   result={result}
                   status={status}
+                  feedRead={draw.feedRead}
+                  settled={settled(ticket.id)}
                   byHand={draw.snapshot?.source === 'manual' ? text.manual.enteredByHand : undefined}
                   locale={locale}
                   text={text}

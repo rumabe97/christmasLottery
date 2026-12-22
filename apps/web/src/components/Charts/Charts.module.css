@@ -41,7 +41,9 @@
 
 /* The four figures arrive in turn, after the balance. */
 .grid > .figure {
-  animation: enter var(--motion-enter) both;
+  --rise-from: var(--motion-distance);
+
+  animation: rise var(--motion-enter) both;
   animation-delay: calc(var(--motion-stagger) * 3);
 }
 
@@ -554,16 +556,9 @@
   }
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(var(--motion-distance));
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(calc(-1 * var(--space-02)));
+    transform: translateY(var(--rise-from, calc(-1 * var(--space-02))));
   }
 }

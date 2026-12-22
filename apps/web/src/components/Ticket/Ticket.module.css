@@ -54,7 +54,7 @@
 /* The foil catching the light: a band of sheen under the words, which only ever lightens the gold
    their dark ink sits on. */
 .band::before {
-  background: linear-gradient(110deg, transparent 30%, var(--foil-sheen) 45%, transparent 60%);
+  background: var(--foil-sheen);
   content: '';
   inset: 0;
   pointer-events: none;
@@ -117,7 +117,7 @@
 }
 
 /* A digit lands in its box as it is typed, and as a ticket arrives on the board. */
-.digit:not([data-empty]) {
+.ticket:not([data-settled]) .digit:not([data-empty]) {
   animation: digit-in var(--motion-answer) both;
 }
 
@@ -211,18 +211,18 @@
 .burst::before {
   animation: flash var(--duration-enter-long) var(--spring-gentle) both;
   background: radial-gradient(circle, var(--ticket-foil-solid), transparent 65%);
-  block-size: 10rem;
+  block-size: calc(var(--space-11) * 2);
   border-radius: var(--radius-full);
   content: '';
-  inline-size: 10rem;
-  inset-block-start: calc(50% - 5rem);
-  inset-inline-start: calc(50% - 5rem);
+  inline-size: calc(var(--space-11) * 2);
+  inset-block-start: calc(50% - var(--space-11));
+  inset-inline-start: calc(50% - var(--space-11));
   position: absolute;
 }
 
 .spark {
   --angle: 0deg;
-  --reach: 4rem;
+  --reach: var(--space-10);
   --spark: var(--color-accent-start);
 
   animation: spark var(--duration-enter-long) var(--spring-gentle) both;
@@ -248,7 +248,7 @@
 }
 
 .spark:nth-child(even) {
-  --reach: 2.75rem;
+  --reach: var(--space-09);
 }
 
 .spark:nth-child(2) {
