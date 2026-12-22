@@ -39,8 +39,6 @@ interface BoardTicketProps {
 export function BoardTicket({ ticket, result, status, feedRead, settled, byHand, locale, text, onUpdate, onRemove }: BoardTicketProps) {
   const { celebrating, done } = useCelebration(result?.state, feedRead);
   const [editing, setEditing] = useState(false);
-  // An edit just saved: said in the card's own live region, where the focus comes back to.
-  const [saved, setSaved] = useState(false);
   const editButton = useRef<HTMLButtonElement>(null);
   // Closing the edit gives the keyboard back to the button that opened it, once it is drawn again.
   const refocus = useRef(false);
@@ -69,16 +67,7 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
       settled={settled}
       celebrate={celebrating}
       onCelebrated={done}
-      outcome={
-        <BoardOutcome
-          result={result}
-          status={status}
-          byHand={byHand}
-          saved={saved ? fill(text.board.saved, { number: ticket.number }) : undefined}
-          locale={locale}
-          text={text}
-        />
-      }
+      outcome={<BoardOutcome result={result} status={status} byHand={byHand} locale={locale} text={text} />}
       action={
         editing ? (
           <TicketEdit
@@ -87,7 +76,6 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
             text={text}
             onSave={changes => {
               onUpdate(ticket.id, changes);
-              setSaved(true);
               close();
             }}
             onCancel={close}
@@ -98,7 +86,6 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
             text={text.board}
             editRef={editButton}
             onEdit={() => {
-              setSaved(false);
               setEditing(true);
             }}
             onAgain={() => {

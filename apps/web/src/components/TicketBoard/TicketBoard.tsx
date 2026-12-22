@@ -1,8 +1,7 @@
 'use client';
 
-import type { Ticket as StoredTicket } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
-import { fill, formatEuros, plural } from '@/i18n/format';
+import { formatEuros, plural } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
 import { boardOrder, ordersByWinnings } from '@/lib/board-order';
 import { useDraw } from '@/lib/use-draw';
@@ -14,7 +13,8 @@ import { Balance } from '../Balance/Balance';
 import { Charts } from '../Charts/Charts';
 import { TicketForm } from '../TicketForm/TicketForm';
 import { BoardTicket } from './BoardTicket';
-import { RemovedNotice } from './RemovedNotice';
+import type { Notice } from './BoardNotice';
+import { BoardNotice } from './BoardNotice';
 import styles from './TicketBoard.module.css';
 import { useBoardFigures } from './use-board-figures';
 import { useBoardAnnouncement } from './use-board-announcement';
@@ -34,7 +34,7 @@ interface TicketBoardProps {
 export function TicketBoard({ locale, text }: TicketBoardProps) {
   const { tickets, update, remove, restore } = useTickets();
   const draw = useDraw();
-  const [removed, setRemoved] = useState<{ ticket: StoredTicket; index: number } | undefined>();
+  const [notice, setNotice] = useState<Notice>();
   const { checked, results, status: drawStatus, balance: figures, history } = useBoardFigures(tickets, draw.snapshot);
   const { announcement, onSaved } = useBoardAnnouncement(locale, text.draw.won, { snapshot: draw.snapshot, tickets, checked });
   const status = draw.snapshot?.status;
@@ -70,18 +70,14 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
           }
           order={ordered ? text.board.ordered : undefined}
         />
-        <div role="status">
-          {removed ? (
-            <RemovedNotice
-              message={fill(text.board.removed, { number: removed.ticket.number })}
-              undoLabel={text.board.undo}
-              onUndo={() => {
-                restore(removed.ticket, removed.index);
-                setRemoved(undefined);
-              }}
-            />
-          ) : null}
-        </div>
+        <BoardNotice
+          notice={notice}
+          text={text.board}
+          onUndo={(ticket, index) => {
+            restore(ticket, index);
+            setNotice(undefined);
+          }}
+        />
         {tickets.length === 0 ? (
           <p className={styles.empty}>{text.board.empty}</p>
         ) : (
@@ -97,9 +93,12 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
                   byHand={draw.snapshot?.source === 'manual' ? text.manual.enteredByHand : undefined}
                   locale={locale}
                   text={text}
-                  onUpdate={update}
+                  onUpdate={(id, changes) => {
+                    update(id, changes);
+                    setNotice({ kind: 'saved', number: ticket.number, serial: (notice?.kind === 'saved' ? notice.serial : 0) + 1 });
+                  }}
                   onRemove={() => {
-                    setRemoved({ ticket, index });
+                    setNotice({ kind: 'removed', ticket, index });
                     remove(ticket.id);
                   }}
                 />
