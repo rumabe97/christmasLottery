@@ -14,7 +14,8 @@
       "apps/web/e2e/balance.spec.ts",
       "apps/web/e2e/header.spec.ts",
       "apps/web/e2e/charts.spec.ts",
-      "apps/web/e2e/motion.spec.ts"
+      "apps/web/e2e/motion.spec.ts",
+      "apps/web/e2e/donations.spec.ts"
     ]
   },
   "surfaces": [
