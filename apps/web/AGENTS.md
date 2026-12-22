@@ -34,8 +34,9 @@ src/lib/               device storage of tickets and of prizes typed by hand (ma
                        what the charts draw (chart-data, chart-geometry), the board's order (board-order), what the add
                        form and a ticket's edit read from what was typed (ticket-input), when a ticket celebrates
                        (celebration), amounts counting up (count-up, use-count-up), the number a board ticket asks to add
-                       again (repeat-ticket, use-repeat-ticket: a page-lived store the form reads), money parsing, the
-                       draw feed (server-only) and its polling
+                       again (repeat-ticket, use-repeat-ticket: a page-lived store the form reads), the ×N and total
+                       a card and the preview share (ticket-copies), money parsing, the draw feed (server-only) and
+                       its polling
 src/components/        Ticket (the décimo: paper, foil, the burst of a win), TicketForm (the hero's one primary action,
                        with its live TicketPreview), TicketBoard (with BoardStatus, and each ticket's TicketActions —
                        edit, add again, remove, side by side — and its inline TicketEdit), DrawStatus, ManualDraw,
