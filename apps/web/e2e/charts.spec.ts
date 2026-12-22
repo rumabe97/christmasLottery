@@ -137,23 +137,26 @@ test.describe('the charts: interaction', () => {
     const ring = chart(page, 'ring');
     const table = tableOf(ring);
     const toggle = ring.getByRole('button', { name: 'Ver como tabla' });
+    const frame = ring.locator('[data-chart-table-frame]');
 
     // In the accessibility tree either way; on screen only once asked for.
     await expect(table).toHaveCount(1);
     await expect(page.getByRole('table', { name: 'Jugado frente a ganado' })).toHaveCount(1);
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    // Hidden is the clip of .visually-hidden: a table keeps its content's width, so its size says nothing.
-    await expect(table).not.toHaveCSS('clip-path', 'none');
+    // Hidden is the clip of .visually-hidden on the table's frame, so the table never widens the page.
+    await expect(frame).toHaveAttribute('data-chart-table-frame', 'hidden');
+    await expect(frame).not.toHaveCSS('clip-path', 'none');
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(table).toBeVisible();
-    await expect(table).toHaveCSS('clip-path', 'none');
-    await expect(table).toHaveCSS('position', 'static');
+    await expect(frame).toHaveAttribute('data-chart-table-frame', 'shown');
+    await expect(frame).toHaveCSS('clip-path', 'none');
+    await expect(frame).toHaveCSS('position', 'static');
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    await expect(table).not.toHaveCSS('clip-path', 'none');
+    await expect(frame).not.toHaveCSS('clip-path', 'none');
   });
 });
 
