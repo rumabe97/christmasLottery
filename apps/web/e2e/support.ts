@@ -21,6 +21,8 @@ export type StubState = 'not-started' | 'partial' | 'final' | 'down';
 export interface Held {
   number: string;
   wagerCents: number;
+  /** Left out, as a ticket stored before donations existed has none. */
+  donationCents?: number;
 }
 
 export async function feedIs(page: Page, name: StubState): Promise<void> {

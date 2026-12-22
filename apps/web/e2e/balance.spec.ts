@@ -51,7 +51,7 @@ test.describe('the overall balance', () => {
     await expect(figure(band, 'Balance antes de impuestos')).toHaveText('0,00 €');
     await expect(result(band, 'Balance antes de impuestos')).toHaveAttribute('data-tone', 'even');
     await expect(result(band, 'Balance antes de impuestos')).toContainText('Ni ganas ni pierdes');
-    await expect(figure(band, 'Recuperado')).toHaveText(/^100\s%\sde lo jugado$/u);
+    await expect(figure(band, 'Recuperado')).toHaveText(/^100\s%\sde lo gastado$/u);
   });
 
   test('a losing set at the final feed shows a loss of what was played', async ({ page }) => {
