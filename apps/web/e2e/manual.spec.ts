@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { DURING_THE_DRAW, feedIs, holding, untilShown } from './support';
+import type { Locator, Page } from '@playwright/test';
+import { DURING_THE_DRAW, feedIs, holding, summaryOf, untilShown, zone as sharedZone } from './support';
 
 // Entering the drawn prizes by hand (project 001, US3), with the feed down and when it comes back.
 
-const BUTTON = 'Apuntar premios a mano';
+const zone = (page: Page): Locator => sharedZone(page, 'manual');
+const door = (page: Page): Locator => summaryOf(page, 'manual');
 const REPLACED = 'Los resultados han sustituido lo que apuntaste en: Primer premio.';
 
 test.describe('prizes entered by hand', () => {
@@ -16,7 +18,7 @@ test.describe('prizes entered by hand', () => {
     await feedIs(page, 'down');
     await holding(page, [{ number: '79432', wagerCents: 2000 }]);
     await page.goto('/es');
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByLabel('Primer premio', { exact: true }).fill('79432');
     await page.getByRole('button', { name: 'Guardar' }).click();
     await expect(page.locator('article', { hasText: '79432' })).not.toContainText('Primer premio');
@@ -27,10 +29,10 @@ test.describe('prizes entered by hand', () => {
     await page.goto('/es');
 
     await expect(page.getByText('Ahora mismo no podemos leer los resultados. Lo seguimos intentando.')).toBeVisible();
-    const button = page.getByRole('button', { name: BUTTON });
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await button.click();
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(door(page)).toHaveText('Apuntar premios a mano');
+    await expect(zone(page)).not.toHaveAttribute('open');
+    await door(page).click();
+    await expect(zone(page)).toHaveAttribute('open', '');
     await expect(page.getByRole('group', { name: 'Premios apuntados a mano' })).toBeVisible();
     for (const name of [
       'Primer premio',
@@ -52,11 +54,12 @@ test.describe('prizes entered by hand', () => {
     const ticket = page.locator('article', { hasText: '79432' });
     await expect(ticket).not.toContainText('Primer premio');
 
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByLabel('Primer premio', { exact: true }).fill('79432');
     await page.getByRole('button', { name: 'Guardar' }).click();
 
-    await expect(page.getByRole('button', { name: BUTTON })).toHaveAttribute('aria-expanded', 'false');
+    await expect(zone(page)).not.toHaveAttribute('open');
+    await expect(door(page)).toBeFocused();
     await expect(ticket).toContainText('Primer premio');
     await expect(ticket).toContainText('400.000,00 €');
     await expect(ticket).toContainText('Apuntado a mano');
@@ -76,7 +79,7 @@ test.describe('prizes entered by hand', () => {
       { number: '11111', wagerCents: 2000 }
     ]);
     await page.goto('/es');
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByLabel('Primer premio', { exact: true }).fill('11111');
     await page.getByRole('button', { name: 'Guardar' }).click();
     await expect(page.locator('article', { hasText: '11111' })).toContainText('Apuntado a mano');
@@ -95,12 +98,12 @@ test.describe('prizes entered by hand', () => {
     await feedIs(page, 'down');
     await holding(page, [{ number: '79432', wagerCents: 2000 }]);
     await page.goto('/es');
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByLabel('Primer premio', { exact: true }).fill('79432');
     await page.getByRole('button', { name: 'Guardar' }).click();
 
     await page.reload();
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await expect(page.getByLabel('Primer premio', { exact: true })).toHaveValue('79432');
     await page.getByLabel('Segundo premio', { exact: true }).fill('12345');
     await page.getByRole('button', { name: 'Guardar' }).click();
@@ -110,7 +113,7 @@ test.describe('prizes entered by hand', () => {
   test('a number typed in two prizes is refused and the field is focused', async ({ page }) => {
     await feedIs(page, 'down');
     await page.goto('/es');
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByLabel('Primer premio', { exact: true }).fill('12345');
     await page.getByLabel('Segundo premio', { exact: true }).fill('12345');
     await page.getByRole('button', { name: 'Guardar' }).click();
@@ -124,7 +127,7 @@ test.describe('prizes entered by hand', () => {
   test('a prize that is not five digits is refused with the format message', async ({ page }) => {
     await feedIs(page, 'down');
     await page.goto('/es');
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByLabel('Tercer premio', { exact: true }).fill('123');
     await page.getByRole('button', { name: 'Guardar' }).click();
 
@@ -136,17 +139,17 @@ test.describe('prizes entered by hand', () => {
     await feedIs(page, 'down');
     await holding(page, [{ number: '79432', wagerCents: 2000 }]);
     await page.goto('/es');
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByLabel('Primer premio', { exact: true }).fill('79432');
     await page.getByRole('button', { name: 'Guardar' }).click();
     const ticket = page.locator('article', { hasText: '79432' });
     await expect(ticket).toContainText('Apuntado a mano');
 
-    await page.getByRole('button', { name: BUTTON }).click();
+    await door(page).click();
     await page.getByRole('button', { name: 'Borrar lo apuntado' }).click();
 
-    await expect(page.getByRole('button', { name: BUTTON })).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByRole('button', { name: BUTTON })).toBeFocused();
+    await expect(zone(page)).toHaveAttribute('open', '');
+    await expect(door(page)).toBeFocused();
     await page.clock.runFor(6000);
     await expect(page.locator('[data-announcer]')).not.toContainText('79432');
     await expect(page.getByLabel('Primer premio', { exact: true })).toHaveValue('');
