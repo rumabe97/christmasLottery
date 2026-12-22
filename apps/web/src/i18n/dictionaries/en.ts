@@ -39,6 +39,7 @@ export const en: Dictionary = {
     edit: 'Edit',
     editLabel: 'Edit number {number}',
     save: 'Save changes',
+    saveShort: 'Save',
     cancel: 'Cancel',
     saved: 'Changes saved to number {number}.',
     again: 'Add again',

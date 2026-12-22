@@ -39,6 +39,7 @@ export const eu: Dictionary = {
     edit: 'Editatu',
     editLabel: 'Editatu {number} zenbakia',
     save: 'Gorde aldaketak',
+    saveShort: 'Gorde',
     cancel: 'Utzi',
     saved: 'Aldaketak gorde dira {number} zenbakian.',
     again: 'Gehitu berriro',

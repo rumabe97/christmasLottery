@@ -254,6 +254,10 @@
   white-space: normal;
 }
 
+.saveShort {
+  display: none;
+}
+
 /* Cancelling takes nothing away: the sheet's own ink, not the remove button's red. */
 .editActions > .action {
   color: var(--foreground-01);
@@ -265,6 +269,14 @@
 @container (inline-size < 26rem) {
   .editActions > .secondary {
     padding-inline: var(--space-03);
+  }
+
+  .saveFull {
+    display: none;
+  }
+
+  .saveShort {
+    display: inline;
   }
 
   .cancelLabel {
