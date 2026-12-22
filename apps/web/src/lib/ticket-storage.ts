@@ -4,8 +4,9 @@ import type { TicketChanges } from './ticket-input';
 import { z } from 'zod';
 
 /**
- * Where the tickets live on this device. The version moves only when a stored ticket would no
- * longer parse: a new field with a default (donation, copies) keeps it, so older tickets still read.
+ * Where the tickets live on this device. The version moves only when an older shape can no longer
+ * be read; a field added later carries a default in the engine's schema instead (a donation of 0,
+ * one copy), so tickets stored before it read as they always meant.
  */
 export const STORAGE_KEY = 'christmas-lottery:tickets:v1';
 
