@@ -142,8 +142,8 @@ test.describe('the folding zones', () => {
     await expect.poll(() => stored(page)).toContain('"board":false');
     expect(JSON.parse((await stored(page)) ?? '{}')).toMatchObject({ board: false, charts: false, form: false });
 
+    // Once hydrated each zone drops its own mark: what stays is the details' own state.
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-folded', /board/u);
     for (const id of ['board', 'charts', 'form']) {
       await expect(zone(page, id)).not.toHaveAttribute('open');
       await expect(bodyOf(page, id)).toBeHidden();
