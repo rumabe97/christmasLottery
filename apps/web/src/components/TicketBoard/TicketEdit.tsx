@@ -89,7 +89,7 @@ export function TicketEdit({ ticket, locale, text, onSave, onCancel }: TicketEdi
         <button type="submit" className={styles.secondary}>
           {text.board.save}
         </button>
-        <button type="button" className={styles.action} onClick={onCancel}>
+        <button type="button" className={styles.action} title={text.board.cancel} onClick={onCancel}>
           <svg className={styles.actionIcon} viewBox="0 0 20 20" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" />
           </svg>
