@@ -1,20 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { feedIs, holding } from './support';
+import { band, board, cards, feedIs, figure, holding, inCard, STORAGE_KEY, ticketsStored } from './support';
 import type { Held, StubState } from './support';
 
 // Donations and "add again" (the add form's third field and the board's second action). The
 // recorded draw gives 79432 the first prize, so a wager of 4 € on it wins a fifth of 400.000 €.
-
-const STORAGE_KEY = 'christmas-lottery:tickets:v1';
-
-const band = (page: Page): Locator => page.getByRole('region', { name: 'Tu balance' });
-const board = (page: Page): Locator => page.getByRole('region', { name: 'Mis décimos' });
-const figure = (page: Page, label: string): Locator =>
-  band(page)
-    .locator('dt', { hasText: new RegExp(`^${label}$`, 'u') })
-    .locator('xpath=following-sibling::dd[1]');
-const cards = (page: Page, number: string): Locator => board(page).getByRole('listitem').filter({ hasText: number });
 
 async function openWith(page: Page, state: StubState, held: readonly Held[]): Promise<void> {
   await feedIs(page, state);
@@ -126,11 +116,6 @@ test.describe('add again', () => {
 
 const cardOf = (page: Page, number: string): Locator => board(page).getByRole('listitem').filter({ hasText: number }).first();
 const editOf = (card: Locator): Locator => card.getByRole('group', { name: /^Editar el número/u });
-const ticketsStored = (page: Page): Promise<string | null> => page.evaluate(key => window.localStorage.getItem(key), STORAGE_KEY);
-
-/** The amount beside a label inside a card's facts or prizes. */
-const inCard = (card: Locator, label: string): Locator =>
-  card.locator('dt', { hasText: new RegExp(`^${label}$`, 'u') }).locator('xpath=following-sibling::dd[1]');
 
 test.describe('editing a ticket in place', () => {
   test('copies 3 with a donation: the prize triples, the card says so, the balance triples, and it survives a reload', async ({ page }) => {

@@ -14,3 +14,10 @@
 - What: engine `donationCents`, `copies` and `spentCents` (`packages/lottery-engine/src/ticket.ts`, `result.ts`, `prize-types.ts`, `balance.ts`); web donation field, add-again store, inline edit and three card actions (`apps/web/src/components/TicketForm`, `TicketBoard`, `lib/repeat-ticket.ts`, `lib/ticket-input.ts`); charts and balance now measure against spent; e2e `donations.spec.ts`.
 - Executor: lead with backend-low (sonnet), frontend (opus), tests (sonnet); accessibility probe and quality-reviewer.
 - Verified: full gate green (e2e 152/152, contrast 224 pairs). Not seen: a real phone, a screen reader.
+
+## 2026-12-22 — hotfix: the 2026 results list carries a year key
+- Why: on draw morning production answered `draw_unavailable`: the feed's `LoteriaNavidad.json` gained a `year` key the list schema refused, so no device saw results. What: `packages/lottery-engine/src/feed-files.ts` accepts it, `feed-list.ts` skips it, a unit test. Verified against the live files fetched at 09:46 and in production after the merge (PR #13).
+
+## 2026-12-22 — copies in the add form
+- Why: the owner asked for the copies field when adding a number, not only when editing. What: the add form, the inline edit and the preview share one amounts component with wager, donation and copies (`apps/web/src/components/TicketForm/AmountFields.tsx`, `lib/ticket-copies.ts`). Executor: frontend (opus), tests (sonnet).
+- Verified: full gate green (e2e 166/166 on desktop and Pixel 7); probe of 60 combinations (five languages, 320 to 1440, 200 % text, light, dark, Christmas) with no finding. Not seen: a real phone, a real screen reader, browser text-only zoom.

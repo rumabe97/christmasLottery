@@ -1,11 +1,11 @@
 import { expect } from '@playwright/test';
-import type { Page, Request } from '@playwright/test';
+import type { Locator, Page, Request } from '@playwright/test';
 
 // What the suites about the draw share: the feed stub's state, the tickets a device already
 // holds, the requests a page makes, and the page's clock. The stub is e2e/feed-stub.mjs.
 
 const STUB = 'http://127.0.0.1:4999';
-const STORAGE_KEY = 'christmas-lottery:tickets:v1';
+export const STORAGE_KEY = 'christmas-lottery:tickets:v1';
 export const POLL_MS = 30_000;
 // Ten minutes before the draw, in Madrid: inside the window where the page asks every 30 s.
 // The draw's year is the current one in Madrid, as the app and the stub take it.
@@ -66,3 +66,16 @@ export async function untilShown(page: Page, shown: () => Promise<void>, firstWa
     await shown();
   }).toPass({ timeout: 20_000 });
 }
+
+export const band = (page: Page): Locator => page.getByRole('region', { name: 'Tu balance' });
+export const board = (page: Page): Locator => page.getByRole('region', { name: 'Mis décimos' });
+/** The amount beside a label in the balance band. */
+export const figure = (page: Page, label: string): Locator =>
+  band(page)
+    .locator('dt', { hasText: new RegExp(`^${label}$`, 'u') })
+    .locator('xpath=following-sibling::dd[1]');
+export const cards = (page: Page, number: string): Locator => board(page).getByRole('listitem').filter({ hasText: number });
+/** The amount beside a label inside a card's facts or prizes. */
+export const inCard = (card: Locator, label: string): Locator =>
+  card.locator('dt', { hasText: new RegExp(`^${label}$`, 'u') }).locator('xpath=following-sibling::dd[1]');
+export const ticketsStored = (page: Page): Promise<string | null> => page.evaluate(key => window.localStorage.getItem(key), STORAGE_KEY);

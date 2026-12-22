@@ -46,9 +46,19 @@ function fieldsOf(error: z.ZodError): Set<TicketField> {
   return new Set(ORDER.filter(field => refused[KEY_OF[field]] !== undefined));
 }
 
-/** A new ticket from the add form: its number, what it plays and any donation. */
-export function readNewTicket(number: string, wager: string, donation: string): { ticket?: NewTicket; errors: Set<TicketField> } {
-  const parsed = newTicketSchema.safeParse({ number, wagerCents: parseEuroInput(wager), donationCents: donationCentsOf(donation) });
+/** A new ticket from the add form: its number, what it plays, any donation and how many slips. */
+export function readNewTicket(
+  number: string,
+  wager: string,
+  donation: string,
+  copies: string
+): { ticket?: NewTicket; errors: Set<TicketField> } {
+  const parsed = newTicketSchema.safeParse({
+    number,
+    wagerCents: parseEuroInput(wager),
+    donationCents: donationCentsOf(donation),
+    copies: copiesOf(copies)
+  });
   return parsed.success ? { ticket: parsed.data, errors: new Set() } : { errors: fieldsOf(parsed.error) };
 }
 

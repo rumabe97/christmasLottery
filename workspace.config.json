@@ -15,7 +15,8 @@
       "apps/web/e2e/header.spec.ts",
       "apps/web/e2e/charts.spec.ts",
       "apps/web/e2e/motion.spec.ts",
-      "apps/web/e2e/donations.spec.ts"
+      "apps/web/e2e/donations.spec.ts",
+      "apps/web/e2e/add-copies.spec.ts"
     ]
   },
   "surfaces": [

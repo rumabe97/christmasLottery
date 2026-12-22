@@ -9,7 +9,6 @@ import { formatEuroInput } from '@/lib/money';
 import type { TicketChanges, TicketField } from '@/lib/ticket-input';
 import { firstWrong, readChanges } from '@/lib/ticket-input';
 import { AmountFields } from '../TicketForm/AmountFields';
-import { FormField } from '../TicketForm/FormField';
 import styles from './TicketBoard.module.css';
 
 interface TicketEditProps {
@@ -70,19 +69,11 @@ export function TicketEdit({ ticket, locale, text, onSave, onCancel }: TicketEdi
           text={text.form}
           wager={wager}
           donation={donation}
-          wagerError={errors.has('wager')}
-          donationError={errors.has('donation')}
+          copies={copies}
+          errors={errors}
           onWager={setWager}
           onDonation={setDonation}
-        />
-        <FormField
-          id={`${id}-copies`}
-          inputMode="numeric"
-          label={text.form.copiesLabel}
-          hint={text.form.copiesHint}
-          error={errors.has('copies') ? text.form.errorCopies : undefined}
-          value={copies}
-          onValue={setCopies}
+          onCopies={setCopies}
         />
       </fieldset>
       <div className={styles.editActions}>
