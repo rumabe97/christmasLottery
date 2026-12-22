@@ -18,6 +18,11 @@ interface FeedState {
 export interface DrawState extends FeedState {
   /** The prizes typed by hand that the feed's results then replaced, to say so. */
   replaced: SlotId[];
+  /**
+   * The feed has answered at least once, well or badly. Until then a snapshot can hold only the
+   * prizes typed by hand, so what it says of a ticket may change the moment the feed speaks.
+   */
+  feedRead: boolean;
 }
 
 const INITIAL: FeedState = { snapshot: undefined, unavailable: false };
@@ -107,6 +112,11 @@ export function useDraw(): DrawState {
 
   return useMemo(() => {
     const merged = year === undefined ? null : mergeManual(feed.snapshot ?? null, manual, year);
-    return { snapshot: merged?.snapshot ?? feed.snapshot, unavailable: feed.unavailable, replaced: merged?.replaced ?? [] };
+    return {
+      snapshot: merged?.snapshot ?? feed.snapshot,
+      unavailable: feed.unavailable,
+      replaced: merged?.replaced ?? [],
+      feedRead: feed.snapshot !== undefined || feed.unavailable
+    };
   }, [feed, manual, year]);
 }

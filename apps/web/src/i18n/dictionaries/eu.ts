@@ -21,7 +21,8 @@ export const eu: Dictionary = {
     wagerHint: '20 € dezimo oso bat da; partaidetza bat gutxiago izan daiteke.',
     submit: 'Gehitu dezimoa',
     errorNumber: 'Idatzi bost zifrako zenbaki bat, 00000tik 99999ra.',
-    errorWager: 'Idatzi 0 € baino gehiagoko eta 10.000 € arteko zenbatekoa.'
+    errorWager: 'Idatzi 0 € baino gehiagoko eta 10.000 € arteko zenbatekoa.',
+    added: '{number} zenbakia zure dezimoetara gehitu duzu.'
   },
   board: {
     heading: 'Nire dezimoak',
@@ -29,7 +30,8 @@ export const eu: Dictionary = {
     remove: 'Kendu {number} zenbakia',
     count: { one: '{count} zenbaki · {total} jokatuta', other: '{count} zenbaki · {total} jokatuta' },
     removed: '{number} zenbakia kendu duzu.',
-    undo: 'Desegin'
+    undo: 'Desegin',
+    ordered: 'Sari handienetik txikienera ordenatuta'
   },
   ticket: {
     draw: 'Loteria Nazionala · Gabonetako Zozketa',

@@ -23,7 +23,8 @@ export const es = {
     wagerHint: '20 € es un décimo entero; una participación puede ser menos.',
     submit: 'Añadir décimo',
     errorNumber: 'Escribe un número de cinco cifras, de 00000 a 99999.',
-    errorWager: 'Escribe un importe mayor que 0 € y de hasta 10.000 €.'
+    errorWager: 'Escribe un importe mayor que 0 € y de hasta 10.000 €.',
+    added: 'Has añadido el {number} a tus décimos.'
   },
   board: {
     heading: 'Mis décimos',
@@ -31,7 +32,8 @@ export const es = {
     remove: 'Quitar el número {number}',
     count: { one: '{count} número · {total} jugados', other: '{count} números · {total} jugados' },
     removed: 'Has quitado el número {number}.',
-    undo: 'Deshacer'
+    undo: 'Deshacer',
+    ordered: 'Ordenados de más a menos premio'
   },
   ticket: {
     draw: 'Lotería Nacional · Sorteo de Navidad',

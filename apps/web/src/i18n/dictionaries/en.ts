@@ -21,7 +21,8 @@ export const en: Dictionary = {
     wagerHint: '€20 is a full décimo; a share can be less.',
     submit: 'Add ticket',
     errorNumber: 'Enter a five-digit number, from 00000 to 99999.',
-    errorWager: 'Enter an amount above €0 and up to €10,000.'
+    errorWager: 'Enter an amount above €0 and up to €10,000.',
+    added: 'Number {number} added to your tickets.'
   },
   board: {
     heading: 'My tickets',
@@ -29,7 +30,8 @@ export const en: Dictionary = {
     remove: 'Remove number {number}',
     count: { one: '{count} number · {total} played', other: '{count} numbers · {total} played' },
     removed: 'Number {number} removed.',
-    undo: 'Undo'
+    undo: 'Undo',
+    ordered: 'Highest prize first'
   },
   ticket: {
     draw: 'National Lottery · Christmas Draw',

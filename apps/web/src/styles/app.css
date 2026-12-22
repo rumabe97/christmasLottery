@@ -42,6 +42,17 @@
 
   /* The charts' played amount: the quiet ink, a grey that no theme's gain colour shares. */
   --chart-played: var(--foreground-02);
+
+  /* The page's ground has depth (spec 002, US4): two soft glows at the top, the brand's and the
+     foil's, fading into the background. Each is the strongest point of its glow, and text is
+     measured on it (check-contrast), so every word on the page holds its contrast wherever it sits. */
+  --backdrop-glow: light-dark(var(--color-brand-02), var(--color-brand-03));
+  --backdrop-gold: light-dark(var(--color-amber-02), var(--color-amber-03));
+  /* The light a foil catches, a slanted band of it: laid under the dark words on gold, it only ever
+     lightens their ground. The décimo's band and the hero's eyebrow both wear it. */
+  --foil-sheen: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--color-white) 55%, transparent) 45%, transparent 60%);
+  /* How far a control gives under a finger or a click. */
+  --press-scale: 0.97;
 }
 
 /* Layout rhythm, from the seed's app layer (design/tokens/app-variables.example.css): three
@@ -55,6 +66,36 @@
   --card-padding: var(--space-05) var(--gutter-card);
   --content-max: 68rem;
   --prose-max: 34rem;
+}
+
+body {
+  background:
+    radial-gradient(56rem 32rem at 100% 0, var(--backdrop-glow), transparent 70%),
+    radial-gradient(48rem 28rem at 0 0, var(--backdrop-gold), transparent 70%), var(--background-01);
+  background-repeat: no-repeat;
+}
+
+/* Forced colours: the system's ground, without the glows under the words. */
+@media (forced-colors: active) {
+  body {
+    background: Canvas;
+  }
+}
+
+/* Every control answers (spec 002, US4): it changes colour under the pointer in its own
+   stylesheet, and gives a little under a finger or a click here, for all of them at once. A
+   control's stylesheet declares no transition of its own, or it would drop the press's. Only
+   `scale` moves; under reduced motion base.css makes it instant. */
+:where(button, a[href], summary, label:has(> input)) {
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    scale var(--duration-fast) var(--spring-firm);
+}
+
+:where(button:enabled, a[href], summary, label:has(> input)):active {
+  scale: var(--press-scale);
 }
 
 /* Read by a screen reader, not drawn: the word that names a control whose picture says it. */

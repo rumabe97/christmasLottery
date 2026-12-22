@@ -95,4 +95,8 @@
 
   /* The charts' played amount in grey: this theme's quiet ink is the same green as a gain. */
   --chart-played: var(--color-gray-11);
+
+  /* The page's glows: holly red by day and pine by night, with the gold of the foil. */
+  --backdrop-glow: light-dark(var(--color-red-02), var(--color-green-03));
+  --backdrop-gold: light-dark(var(--color-amber-02), var(--color-amber-03));
 }

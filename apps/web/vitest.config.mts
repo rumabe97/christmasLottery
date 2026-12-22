@@ -18,6 +18,8 @@ export default defineConfig({
         'src/lib/use-manual-draw.ts',
         'src/lib/use-theme.ts',
         'src/lib/use-draw-history.ts',
+        'src/lib/use-count-up.ts',
+        'src/lib/use-holding.ts',
         'src/lib/draw-source.ts'
       ],
       thresholds: { branches: 90, functions: 90, lines: 90, statements: 90 }

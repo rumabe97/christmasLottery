@@ -1,31 +1,46 @@
+/* The page's one primary action, raised off the page: the only sheet that casts a shadow. */
 .form {
-  align-items: start;
   background: var(--background-02);
   border: 1px solid var(--border-01);
   border-radius: var(--radius-sheet);
-  display: grid;
-  gap: var(--gap-block);
-  grid-template-columns: minmax(0, 1fr);
+  box-shadow: var(--shadow-m);
+  container: add-ticket / inline-size;
+  min-inline-size: 0;
   padding: var(--card-padding);
-}
-
-@media (width >= 48rem) {
-  .form {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
 }
 
 .fields {
   border: 0;
-  display: grid;
-  gap: var(--space-05);
   min-inline-size: 0;
 }
 
 .legend {
   font-size: var(--font-size-06);
   font-weight: var(--font-weight-semibold);
-  margin-block-end: var(--space-03);
+  margin-block-end: var(--space-04);
+  overflow-wrap: anywhere;
+}
+
+/* One column: the décimo first, where its digits are seen filling while the keyboard is up, then
+   the fields. On a wide form the décimo stands beside them. A container query in rem, so 200 %
+   text gets the single column a phone gets. */
+.layout {
+  align-items: start;
+  display: grid;
+  gap: var(--space-05);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container add-ticket (inline-size >= 34rem) {
+  .layout {
+    column-gap: var(--space-07);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .preview {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
 }
 
 .field {
@@ -69,24 +84,57 @@
   font-weight: var(--font-weight-medium);
 }
 
+.actions {
+  display: grid;
+  gap: var(--space-03);
+  min-inline-size: 0;
+}
+
+/* The page's one filled button: larger than any other control, as wide as the column on a phone. */
 .submit {
   background: var(--gradient-brand-fill);
   border: 0;
   border-radius: var(--radius-button);
+  box-shadow: var(--shadow-s);
   color: var(--color-on-brand-fill);
   cursor: pointer;
+  font-size: var(--font-size-05);
   font-weight: var(--font-weight-semibold);
-  justify-self: start;
+  inline-size: 100%;
   /* Never under a finger's target (--target-min), whatever the control scale says. */
-  min-block-size: max(var(--height-l), var(--target-min));
-  padding-inline: var(--space-06);
-  transition: background var(--duration-fast) var(--ease-default);
+  min-block-size: max(var(--height-xl), var(--target-min));
+  overflow-wrap: anywhere;
+  padding: var(--space-02) var(--space-06);
 }
 
 .submit:hover {
   background: var(--color-brand-fill-hover);
 }
 
+/* A form this narrow (a phone at 200 % text) gives its button's words the room the padding took,
+   so "Gehitu dezimoa" keeps its word whole. */
+@container add-ticket (inline-size < 12rem) {
+  .submit {
+    font-size: var(--font-size-04);
+    padding-inline: var(--space-03);
+  }
+}
+
+@container add-ticket (inline-size >= 34rem) {
+  .submit {
+    inline-size: auto;
+    justify-self: start;
+  }
+}
+
+.added {
+  color: var(--color-success-text);
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
 .preview {
+  filter: drop-shadow(var(--shadow-s));
   min-inline-size: 0;
 }

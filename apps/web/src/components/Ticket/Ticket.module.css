@@ -2,11 +2,27 @@
   /* The perforated edge a décimo is torn along: a column of half-circles cut from the inline
      start. A mask only reads alpha, so its colour words are not colours on screen. */
   --perforation: 0.375rem;
+  /* The guilloche printed on the paper: fine lines this far apart, a hair thick. */
+  --guilloche: 0.5rem;
+  --guilloche-line: 0.0625rem;
 
-  background: var(--ticket-paper);
+  /* Paper, not a flat card: two fields of fine lines crossing and a watermark, printed in the
+     paper's own darker step, so the ink keeps the contrast it has on that step (check-contrast).
+     The card's shadow cannot live here, where the mask would cut it: its list item casts it. */
+  background:
+    repeating-linear-gradient(
+      60deg,
+      transparent 0 var(--guilloche),
+      var(--ticket-paper-sunken) var(--guilloche) calc(var(--guilloche) + var(--guilloche-line))
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      transparent 0 var(--guilloche),
+      var(--ticket-paper-sunken) var(--guilloche) calc(var(--guilloche) + var(--guilloche-line))
+    ),
+    radial-gradient(circle at 85% 30%, var(--ticket-paper-sunken), transparent 40%), var(--ticket-paper);
   border: 1px solid var(--ticket-edge);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-s);
   color: var(--ticket-ink);
   container-type: inline-size;
   display: grid;
@@ -16,7 +32,7 @@
     calc(var(--perforation) * 3);
   min-inline-size: 0;
   overflow: clip;
-  animation: rise var(--duration-enter) var(--ease-default) both;
+  position: relative;
 }
 
 .band {
@@ -30,7 +46,23 @@
   gap: var(--space-01) var(--space-03);
   justify-content: space-between;
   letter-spacing: 0.02em;
+  overflow: clip;
   padding: var(--space-03) var(--space-05);
+  position: relative;
+}
+
+/* The foil catching the light: a band of sheen under the words, which only ever lightens the gold
+   their dark ink sits on. */
+.band::before {
+  background: var(--foil-sheen);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.band > span {
+  position: relative;
 }
 
 .date {
@@ -80,12 +112,33 @@
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-bold);
   place-items: center;
+  position: relative;
   transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+/* A digit lands in its box as it is typed, and as a ticket arrives on the board. */
+.ticket:not([data-settled]) .digit:not([data-empty]) {
+  animation: digit-in var(--motion-answer) both;
 }
 
 .digit[data-empty] {
   background: transparent;
   border-style: dashed;
+}
+
+/* The box the next digit goes to, while the number is being typed: its edge and a caret. */
+.digit[data-next] {
+  border-color: var(--ticket-ring);
+  border-style: solid;
+}
+
+.digit[data-next]::after {
+  animation: blink calc(var(--duration-enter-long) * 2) steps(1, end) infinite;
+  background: var(--ticket-ink);
+  block-size: 55%;
+  border-radius: var(--radius-full);
+  content: '';
+  inline-size: var(--focus-ring-width);
 }
 
 .facts {
@@ -112,22 +165,134 @@
   padding: var(--space-02) var(--space-04);
 }
 
-/* A number the draw has passed by: the paper goes quiet; its ink keeps its contrast. */
+/* A number the draw has passed by: the paper goes quiet and plain; its ink keeps its contrast. */
 .ticket[data-state='nothing'] {
   background: var(--ticket-paper-sunken);
-  box-shadow: none;
 }
 
 .ticket[data-state='nothing'] .digit {
   background: var(--ticket-paper);
 }
 
-/* A winner: a gold ring runs round the whole décimo, dark enough to see on the paper. */
+/* A winner: a gold ring runs round the whole décimo, dark enough to see on the paper. Drawn inside
+   the edge, over the band, because the perforation's mask cuts whatever is drawn outside it. */
 .ticket[data-state='won'] {
   border-color: var(--ticket-ring);
-  box-shadow:
-    0 0 0 var(--ticket-ring-width) var(--ticket-ring),
-    var(--shadow-m);
+}
+
+.ticket[data-state='won']::after {
+  border: var(--ticket-ring-width) solid var(--ticket-ring);
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* It has just won (lib/celebration): the paper jumps, the foil flashes, and a burst of sparks
+   flies from the middle. Once, short, decorative: under reduced motion it is over before it
+   starts, and the ring and the amounts say the same thing still. */
+.ticket[data-celebrate] {
+  animation: pop var(--duration-enter) var(--spring-lively);
+}
+
+.ticket[data-celebrate] .band::before {
+  animation: sheen var(--duration-enter-long) var(--ease-default);
+}
+
+.burst {
+  animation: burst calc(var(--duration-enter-long) + var(--duration-enter-short)) var(--ease-default) both;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* The flash behind the sparks. */
+.burst::before {
+  animation: flash var(--duration-enter-long) var(--spring-gentle) both;
+  background: radial-gradient(circle, var(--ticket-foil-solid), transparent 65%);
+  block-size: calc(var(--space-11) * 2);
+  border-radius: var(--radius-full);
+  content: '';
+  inline-size: calc(var(--space-11) * 2);
+  inset-block-start: calc(50% - var(--space-11));
+  inset-inline-start: calc(50% - var(--space-11));
+  position: absolute;
+}
+
+.spark {
+  --angle: 0deg;
+  --reach: var(--space-10);
+  --spark: var(--color-accent-start);
+
+  animation: spark var(--duration-enter-long) var(--spring-gentle) both;
+  background: var(--spark);
+  block-size: var(--space-02);
+  border-radius: var(--radius-full);
+  inline-size: var(--space-02);
+  inset-block-start: calc(50% - var(--space-01));
+  inset-inline-start: calc(50% - var(--space-01));
+  position: absolute;
+}
+
+.spark:nth-child(4n + 2) {
+  --spark: var(--ticket-foil-solid);
+}
+
+.spark:nth-child(4n + 3) {
+  --spark: var(--color-accent-mid);
+}
+
+.spark:nth-child(4n + 4) {
+  --spark: var(--color-accent-end);
+}
+
+.spark:nth-child(even) {
+  --reach: var(--space-09);
+}
+
+.spark:nth-child(2) {
+  --angle: 30deg;
+}
+
+.spark:nth-child(3) {
+  --angle: 60deg;
+}
+
+.spark:nth-child(4) {
+  --angle: 90deg;
+}
+
+.spark:nth-child(5) {
+  --angle: 120deg;
+}
+
+.spark:nth-child(6) {
+  --angle: 150deg;
+}
+
+.spark:nth-child(7) {
+  --angle: 180deg;
+}
+
+.spark:nth-child(8) {
+  --angle: 210deg;
+}
+
+.spark:nth-child(9) {
+  --angle: 240deg;
+}
+
+.spark:nth-child(10) {
+  --angle: 270deg;
+}
+
+.spark:nth-child(11) {
+  --angle: 300deg;
+}
+
+.spark:nth-child(12) {
+  --angle: 330deg;
 }
 
 .verdict {
@@ -232,9 +397,84 @@
   }
 }
 
-@keyframes rise {
+/* Forced colours: the system paints the paper, the foil and the ink; the printed decoration and
+   the burst step aside, so nothing sits between the words and their ground. */
+@media (forced-colors: active) {
+  .ticket,
+  .band,
+  .outcome {
+    background: Canvas;
+  }
+
+  .band::before,
+  .burst {
+    display: none;
+  }
+}
+
+@keyframes digit-in {
   from {
     opacity: 0;
-    transform: translateY(var(--space-03));
+    transform: translateY(var(--space-02)) scale(0.8);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes burst {
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.8;
+    transform: scale(0.2);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes spark {
+  from {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(0) scale(0.5);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(calc(-1 * var(--reach))) scale(1);
   }
 }

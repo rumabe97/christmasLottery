@@ -39,6 +39,26 @@
   --series: var(--foreground-01);
 }
 
+/* The four figures arrive in turn, after the balance. */
+.grid > .figure {
+  --rise-from: var(--motion-distance);
+
+  animation: rise var(--motion-enter) both;
+  animation-delay: calc(var(--motion-stagger) * 3);
+}
+
+.grid > .figure:nth-child(2) {
+  animation-delay: calc(var(--motion-stagger) * 4);
+}
+
+.grid > .figure:nth-child(3) {
+  animation-delay: calc(var(--motion-stagger) * 5);
+}
+
+.grid > .figure:nth-child(4) {
+  animation-delay: calc(var(--motion-stagger) * 6);
+}
+
 .figure {
   background: var(--surface-sunken);
   border-radius: var(--radius-card);
@@ -78,7 +98,6 @@
   min-block-size: var(--target-min);
   overflow-wrap: anywhere;
   padding-inline: var(--space-03);
-  transition: background-color var(--duration-fast) var(--ease-default);
 }
 
 .toggle:hover {
@@ -275,7 +294,6 @@
   min-block-size: var(--target-min);
   padding: var(--space-02) var(--space-03);
   text-align: start;
-  transition: background-color var(--duration-fast) var(--ease-default);
 }
 
 .pick:hover {
@@ -477,7 +495,7 @@
 }
 
 /* A narrow figure (a phone at large text) recomposes its table rather than scroll it: each row
-   becomes its label with the amounts under it, end-aligned, and the column headers are left to
+   becomes its label with the amounts under it, and the column headers are left to
    screen readers, which still hear every cell under its header. */
 @container (inline-size < 24rem) {
   .table,
@@ -541,6 +559,6 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(calc(-1 * var(--space-02)));
+    transform: translateY(var(--rise-from, calc(-1 * var(--space-02))));
   }
 }

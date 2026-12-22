@@ -3,13 +3,11 @@
   gap: var(--gap-region);
   margin-inline: auto;
   max-inline-size: var(--content-max);
-  padding: var(--space-08) var(--gutter-page) var(--space-09);
+  padding: var(--space-05) var(--gutter-page) var(--space-09);
 }
 
 .header {
   container: page-header / inline-size;
-  display: grid;
-  gap: var(--gap-block);
   min-inline-size: 0;
 }
 
@@ -22,19 +20,89 @@
   justify-content: flex-end;
 }
 
+.main {
+  container: main / inline-size;
+  display: grid;
+  gap: var(--gap-region);
+  min-inline-size: 0;
+}
+
+/* What the page is for, and the one thing to do on it: side by side where both fit, the words
+   first on a phone. A container query in rem, so 200 % text recomposes as a phone does. */
+.hero {
+  align-items: center;
+  display: grid;
+  gap: var(--gap-block) var(--space-10);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container main (inline-size >= 56rem) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.heroForm {
+  min-inline-size: 0;
+}
+
+/* A device that already holds tickets (data-holding, set before the first paint): the person came
+   back for their results. The hero folds to its title, and the form waits under the board, where
+   it is in the DOM too (TicketBoard), so what is seen, what is read and what Tab reaches agree. */
+:global(:root[data-holding]) .hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:global(:root[data-holding]) .lead,
+:global(:root[data-holding]) .heroForm {
+  display: none;
+}
+
 .intro {
   display: grid;
   gap: var(--gap-heading);
+  justify-items: start;
   max-inline-size: var(--prose-max);
   min-inline-size: 0;
 }
 
+/* The draw's name on a strip of foil, like the band of a décimo: its dark ink on gold in every
+   theme (check-contrast: --ticket-on-foil on both ends of the foil). */
 .eyebrow {
-  color: var(--color-brand-11);
+  background: var(--ticket-foil);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-s);
+  color: var(--ticket-on-foil);
   font-size: var(--font-size-03);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  max-inline-size: 100%;
+  overflow: clip;
+  padding: var(--space-01) var(--space-03);
+  position: relative;
+}
+
+/* The foil's sheen, under the words. */
+.eyebrow::before {
+  background: var(--foil-sheen);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.eyebrowText {
+  position: relative;
+}
+
+@media (forced-colors: active) {
+  .eyebrow {
+    background: Canvas;
+  }
+
+  .eyebrow::before {
+    display: none;
+  }
 }
 
 /* Long words (Basque, Galician) at 320 px with large text must wrap, never push the page wider. */
@@ -47,6 +115,8 @@
 
 .title {
   font-size: clamp(var(--font-size-08), 5vw + 1rem, var(--font-size-10));
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
   line-height: var(--line-height-01);
   text-wrap: balance;
 }
@@ -56,8 +126,11 @@
   text-wrap: pretty;
 }
 
-.main {
-  min-inline-size: 0;
+/* A phone at 200 % text: the title steps down so its longest word keeps to one line. */
+@container main (inline-size < 12rem) {
+  .title {
+    font-size: var(--font-size-06);
+  }
 }
 
 .footer {

@@ -21,7 +21,8 @@ export const ca: Dictionary = {
     wagerHint: '20 € és un dècim sencer; una participació pot ser menys.',
     submit: 'Afegeix el dècim',
     errorNumber: 'Escriu un número de cinc xifres, de 00000 a 99999.',
-    errorWager: 'Escriu un import més gran que 0 € i de fins a 10.000 €.'
+    errorWager: 'Escriu un import més gran que 0 € i de fins a 10.000 €.',
+    added: 'Has afegit el {number} als teus dècims.'
   },
   board: {
     heading: 'Els meus dècims',
@@ -29,7 +30,8 @@ export const ca: Dictionary = {
     remove: 'Treu el número {number}',
     count: { one: '{count} número · {total} jugats', other: '{count} números · {total} jugats' },
     removed: 'Has tret el número {number}.',
-    undo: 'Desfés'
+    undo: 'Desfés',
+    ordered: 'Ordenats de més a menys premi'
   },
   ticket: {
     draw: 'Loteria Nacional · Sorteig de Nadal',

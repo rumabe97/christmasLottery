@@ -1,6 +1,8 @@
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import { HEAD_SCRIPT, HOLDING_SCRIPT } from './holding';
 import { THEME_CHOICES, THEME_SCRIPT, THEME_STORAGE_KEY, applyTheme, parseTheme, themeAttributes } from './theme';
+import { STORAGE_KEY } from './ticket-storage';
 import type { ThemeChoice } from './theme';
 
 /** An element that records its attributes, the way the DOM would. */
@@ -17,18 +19,24 @@ function fakeRoot(initial: Record<string, string> = {}) {
   };
 }
 
-/** Runs the inline script against a stored value, as the browser would before the first paint. */
-function runScript(stored: string | null, storageThrows = false) {
+/** Runs a head script against what storage holds, as the browser would before the first paint. */
+function runHead(script: string, stored: Record<string, string>, storageThrows = false) {
   const root = fakeRoot();
   const localStorage = {
     getItem: (key: string) => {
       if (storageThrows) throw new Error('blocked');
-      return key === THEME_STORAGE_KEY ? stored : null;
+      return stored[key] ?? null;
     }
   };
-  runInNewContext(THEME_SCRIPT, { localStorage, document: { documentElement: root } });
+  runInNewContext(script, { localStorage, document: { documentElement: root } });
   return Object.fromEntries(root.attributes);
 }
+
+function runScript(stored: string | null, storageThrows = false) {
+  return runHead(THEME_SCRIPT, stored === null ? {} : { [THEME_STORAGE_KEY]: stored }, storageThrows);
+}
+
+const held = JSON.stringify([{ id: 'a', number: '79432', wagerCents: 2000 }]);
 
 describe('parseTheme', () => {
   it.each(THEME_CHOICES)('reads %s', choice => {
@@ -74,5 +82,34 @@ describe('the inline script', () => {
 
   it('survives storage that throws', () => {
     expect(runScript('dark', true)).toEqual({});
+  });
+});
+
+describe('the holding script', () => {
+  it('marks a device that holds at least one ticket', () => {
+    expect(runHead(HOLDING_SCRIPT, { [STORAGE_KEY]: held })).toEqual({ 'data-holding': '' });
+  });
+
+  it.each([
+    ['nothing stored', undefined],
+    ['an empty list', '[]'],
+    ['not a list', '{"a":1}'],
+    ['not JSON', '[oops'],
+    ['a bare string', '"79432"']
+  ])('leaves a first visit alone with %s', (_, value) => {
+    expect(runHead(HOLDING_SCRIPT, value === undefined ? {} : { [STORAGE_KEY]: value })).toEqual({});
+  });
+
+  it('survives storage that throws', () => {
+    expect(runHead(HOLDING_SCRIPT, { [STORAGE_KEY]: held }, true)).toEqual({});
+  });
+
+  it('runs beside the theme script, each setting its own whatever the other finds', () => {
+    expect(runHead(HEAD_SCRIPT, { [THEME_STORAGE_KEY]: 'dark', [STORAGE_KEY]: held })).toEqual({
+      'data-scheme': 'dark',
+      'data-holding': ''
+    });
+    expect(runHead(HEAD_SCRIPT, { [STORAGE_KEY]: held })).toEqual({ 'data-holding': '' });
+    expect(runHead(HEAD_SCRIPT, { [THEME_STORAGE_KEY]: 'christmas' })).toEqual({ 'data-theme': 'christmas' });
   });
 });
