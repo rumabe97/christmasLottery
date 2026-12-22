@@ -86,9 +86,13 @@ export function TicketEdit({ ticket, locale, text, onSave, onCancel }: TicketEdi
         />
       </fieldset>
       <div className={styles.editActions}>
-        {/* On a narrow card the full words cannot sit beside cancel: the short one shows, and the
-            name stays the full words, which begin with it in every language. */}
-        <button type="submit" className={styles.secondary} aria-label={text.board.save}>
+        {/* On a narrow card the full words cannot sit beside cancel: the short one shows, and on the
+            narrowest (a phone at 200 % text) a check mark alone. The name is the full words always,
+            which begin with the short one in every language. */}
+        <button type="submit" className={styles.secondary} aria-label={text.board.save} title={text.board.save}>
+          <svg className={styles.saveIcon} viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+          </svg>
           <span className={styles.saveFull}>{text.board.save}</span>
           <span className={styles.saveShort}>{text.board.saveShort}</span>
         </button>
