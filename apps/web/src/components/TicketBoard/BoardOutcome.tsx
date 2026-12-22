@@ -15,14 +15,10 @@ interface BoardOutcomeProps {
 
 /** What a board ticket says under its number once there is a draw: what it has won, and how it was known. */
 export function BoardOutcome({ result, status, byHand, locale, text }: BoardOutcomeProps) {
-  return (
+  return result && status ? (
     <>
-      {result && status ? (
-        <>
-          <TicketOutcome result={result} status={status} locale={locale} text={text.ticket} prizes={text.prize} />
-          {byHand ? <p className={styles.byHand}>{byHand}</p> : null}
-        </>
-      ) : null}
+      <TicketOutcome result={result} status={status} locale={locale} text={text.ticket} prizes={text.prize} />
+      {byHand ? <p className={styles.byHand}>{byHand}</p> : null}
     </>
-  );
+  ) : null;
 }
