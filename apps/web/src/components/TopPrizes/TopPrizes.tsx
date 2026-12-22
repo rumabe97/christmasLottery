@@ -2,7 +2,7 @@ import type { DrawSnapshot } from '@christmas-lottery/lottery-engine';
 import { MAX_PEDREA, PRIZE_PER_DECIMO_CENTS } from '@christmas-lottery/lottery-engine';
 import { useId } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/es';
-import { fill, formatEuros } from '@/i18n/format';
+import { fill, formatCount, formatEuros } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
 import { slotLabel } from '@/lib/slot-label';
 import { topPrizeRows } from '@/lib/top-prizes';
@@ -30,7 +30,6 @@ interface TopPrizesProps {
  */
 export function TopPrizes({ snapshot, held, locale, text }: TopPrizesProps) {
   const headingId = useId();
-  const numbers = new Intl.NumberFormat(locale);
   const read = snapshot !== undefined;
 
   return (
@@ -87,8 +86,8 @@ export function TopPrizes({ snapshot, held, locale, text }: TopPrizesProps) {
           <p className={styles.pedrea}>
             {fill(text.prizes.pedrea, {
               amount: formatEuros(PRIZE_PER_DECIMO_CENTS.pedrea, locale),
-              count: numbers.format(snapshot.pedrea.length),
-              total: numbers.format(MAX_PEDREA)
+              count: formatCount(snapshot.pedrea.length, locale),
+              total: formatCount(MAX_PEDREA, locale)
             })}
           </p>
         )}
