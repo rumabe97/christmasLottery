@@ -159,6 +159,13 @@
   background: var(--color-hover);
 }
 
+/* Editing and adding again are the card's own ink; only removing wears the brand's red, so the
+   one that takes something away is told apart by more than its picture. */
+.action[data-action='edit'],
+.action[data-action='again'] {
+  color: var(--ticket-ink);
+}
+
 .action[data-action='remove'] {
   margin-inline-start: auto;
 }
@@ -208,10 +215,24 @@
   padding: var(--space-04);
 }
 
-/* At 200 % text on a phone the sheet gives its fields the room its padding took. */
+/* At 200 % text on a phone the sheet gives its fields the room its padding took, and cancel
+   becomes its picture alone, its word still its name. */
 @container (inline-size < 16rem) {
   .edit {
     padding: var(--space-02);
+  }
+
+  .editActions > .action {
+    padding-inline: 0;
+  }
+
+  .cancelLabel {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
   }
 }
 
@@ -228,18 +249,26 @@
   overflow-wrap: anywhere;
 }
 
+/* Save and cancel side by side. Neither shrinks below its own words or a 44 px target: where
+   both cannot fit (a phone at 200 % text, where cancel is already its picture alone) the row
+   may wrap rather than break a word letter by letter. */
 .editActions {
   align-items: center;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: var(--space-02);
   min-inline-size: 0;
 }
 
 .editActions > button {
-  flex: 0 1 auto;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
+  flex: 0 0 auto;
+  min-inline-size: var(--target-min);
+}
+
+/* Cancel keeps its word beside its picture wherever the row has room, over the card actions'
+   narrow rule above. */
+.editActions > .action {
+  padding-inline: var(--space-03);
 }
 
 .notice {

@@ -40,6 +40,7 @@ export const ca: Dictionary = {
     editLabel: 'Edita el número {number}',
     save: 'Desa els canvis',
     cancel: 'Cancel·la',
+    saved: 'Canvis desats al número {number}.',
     again: 'Torna a afegir',
     againLabel: 'Torna a afegir el número {number}',
     count: { one: '{count} número · {total} gastats', other: '{count} números · {total} gastats' },

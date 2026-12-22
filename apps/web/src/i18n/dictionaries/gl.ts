@@ -40,6 +40,7 @@ export const gl: Dictionary = {
     editLabel: 'Editar o número {number}',
     save: 'Gardar os cambios',
     cancel: 'Cancelar',
+    saved: 'Cambios gardados no número {number}.',
     again: 'Engadir outra vez',
     againLabel: 'Engadir outra vez o número {number}',
     count: { one: '{count} número · {total} gastados', other: '{count} números · {total} gastados' },

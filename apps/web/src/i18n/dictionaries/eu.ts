@@ -40,6 +40,7 @@ export const eu: Dictionary = {
     editLabel: 'Editatu {number} zenbakia',
     save: 'Gorde aldaketak',
     cancel: 'Utzi',
+    saved: 'Aldaketak gorde dira {number} zenbakian.',
     again: 'Gehitu berriro',
     againLabel: 'Gehitu berriro {number} zenbakia',
     count: { one: '{count} zenbaki · {total} gastatuta', other: '{count} zenbaki · {total} gastatuta' },

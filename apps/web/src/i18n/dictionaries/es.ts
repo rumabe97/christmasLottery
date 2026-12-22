@@ -42,6 +42,7 @@ export const es = {
     editLabel: 'Editar el número {number}',
     save: 'Guardar cambios',
     cancel: 'Cancelar',
+    saved: 'Cambios guardados en el número {number}.',
     again: 'Añadir otra vez',
     againLabel: 'Añadir otra vez el número {number}',
     count: { one: '{count} número · {total} gastados', other: '{count} números · {total} gastados' },
