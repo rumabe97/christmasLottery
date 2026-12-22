@@ -11,7 +11,7 @@ export function RemovedNotice({ message, undoLabel, onUndo }: RemovedNoticeProps
   return (
     <div className={styles.notice}>
       <p>{message}</p>
-      <button type="button" className={styles.undo} onClick={onUndo}>
+      <button type="button" className={styles.secondary} onClick={onUndo}>
         {undoLabel}
       </button>
     </div>

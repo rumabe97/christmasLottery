@@ -3,7 +3,8 @@
 import type { NewTicket, Ticket } from '@christmas-lottery/lottery-engine';
 import { useSyncExternalStore } from 'react';
 import { storageSubscription } from './storage-subscription';
-import { STORAGE_KEY, parseTickets, serializeTickets } from './ticket-storage';
+import type { TicketChanges } from './ticket-input';
+import { STORAGE_KEY, parseTickets, serializeTickets, updateTicket } from './ticket-storage';
 
 const EMPTY: readonly Ticket[] = [];
 const store = storageSubscription(STORAGE_KEY);
@@ -27,6 +28,8 @@ export function useTickets(): {
   tickets: readonly Ticket[];
   add: (ticket: NewTicket) => void;
   remove: (id: string) => void;
+  /** Changes one ticket's amounts and slips in place, as the engine allows. */
+  update: (id: string, changes: TicketChanges) => void;
   /** Puts a removed ticket back where it was. */
   restore: (ticket: Ticket, index: number) => void;
 } {
@@ -36,6 +39,9 @@ export function useTickets(): {
     tickets,
     add: ticket => {
       save([...snapshot(), { ...ticket, id: crypto.randomUUID() }]);
+    },
+    update: (id, changes) => {
+      save(updateTicket(snapshot(), id, changes));
     },
     remove: id => {
       save(snapshot().filter(ticket => ticket.id !== id));

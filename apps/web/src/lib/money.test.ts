@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseEuroInput } from './money';
+import { formatEuroInput, parseEuroInput } from './money';
 
 describe('parseEuroInput', () => {
   it.each([
@@ -15,5 +15,17 @@ describe('parseEuroInput', () => {
 
   it.each(['', 'abc', '20,5555', '-20', '20,'])('refuses %j', input => {
     expect(parseEuroInput(input)).toBeUndefined();
+  });
+});
+
+describe('formatEuroInput', () => {
+  it.each([
+    [400, 'es', '4'],
+    [450, 'es', '4,50'],
+    [450, 'en', '4.50'],
+    [100000, 'eu', '1000']
+  ])('writes %i cents in %s as %j, which reads back the same', (cents, locale, typed) => {
+    expect(formatEuroInput(cents, locale)).toBe(typed);
+    expect(parseEuroInput(typed)).toBe(cents);
   });
 });

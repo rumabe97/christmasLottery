@@ -1,5 +1,6 @@
 import { ticketSchema } from '@christmas-lottery/lottery-engine';
 import type { Ticket } from '@christmas-lottery/lottery-engine';
+import type { TicketChanges } from './ticket-input';
 import { z } from 'zod';
 
 /** Where the tickets live on this device. The version moves when the stored shape changes. */
@@ -24,4 +25,17 @@ export function parseTickets(raw: string | null): readonly Ticket[] {
 
 export function serializeTickets(tickets: readonly Ticket[]): string {
   return JSON.stringify(tickets);
+}
+
+/**
+ * The list with one ticket's amounts changed in place: same id, same position. A change the
+ * engine refuses, or an id no longer there (removed in another tab), leaves the list as it was.
+ */
+export function updateTicket(tickets: readonly Ticket[], id: string, changes: TicketChanges): readonly Ticket[] {
+  const index = tickets.findIndex(ticket => ticket.id === id);
+  const current = tickets[index];
+  if (current === undefined) return tickets;
+  const parsed = ticketSchema.safeParse({ ...current, ...changes });
+  if (!parsed.success) return tickets;
+  return tickets.with(index, parsed.data);
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import type { Ticket as StoredTicket } from '@christmas-lottery/lottery-engine';
-import { spentCents } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill, formatEuros, plural } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
@@ -9,6 +8,7 @@ import { boardOrder, ordersByWinnings } from '@/lib/board-order';
 import { useDraw } from '@/lib/use-draw';
 import { useTickets } from '@/lib/use-tickets';
 import { useState } from 'react';
+import { BoardHeading } from './BoardHeading';
 import { BoardStatus } from './BoardStatus';
 import { Balance } from '../Balance/Balance';
 import { Charts } from '../Charts/Charts';
@@ -32,13 +32,11 @@ interface TicketBoardProps {
  * (TicketForm); either way it shares the tickets with this through the device's storage.
  */
 export function TicketBoard({ locale, text }: TicketBoardProps) {
-  const { tickets, remove, restore } = useTickets();
+  const { tickets, update, remove, restore } = useTickets();
   const draw = useDraw();
   const [removed, setRemoved] = useState<{ ticket: StoredTicket; index: number } | undefined>();
   const { checked, results, status: drawStatus, balance: figures, history } = useBoardFigures(tickets, draw.snapshot);
   const { announcement, onSaved } = useBoardAnnouncement(locale, text.draw.won, { snapshot: draw.snapshot, tickets, checked });
-  // What the tickets cost: each one's wager and its donation.
-  const spent = tickets.reduce((sum, ticket) => sum + spentCents(ticket), 0);
   const status = draw.snapshot?.status;
   const checkedResults = checked?.map(ticket => ticket.result);
   const { shown, list, settled, onEntered } = useSteadyList(boardOrder(tickets, checkedResults, status));
@@ -63,15 +61,15 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
         </>
       ) : null}
       <section className={styles.list} aria-labelledby="board-heading">
-        <div className={styles.heading}>
-          <h2 id="board-heading">{text.board.heading}</h2>
-          {tickets.length > 0 ? (
-            <div className={styles.meta}>
-              <p className={styles.count}>{plural(text.board.count, tickets.length, locale, { total: formatEuros(spent, locale) })}</p>
-              {ordered ? <p className={styles.order}>{text.board.ordered}</p> : null}
-            </div>
-          ) : null}
-        </div>
+        <BoardHeading
+          heading={text.board.heading}
+          count={
+            tickets.length > 0
+              ? plural(text.board.count, tickets.length, locale, { total: formatEuros(figures.spentCents, locale) })
+              : undefined
+          }
+          order={ordered ? text.board.ordered : undefined}
+        />
         <div role="status">
           {removed ? (
             <RemovedNotice
@@ -99,6 +97,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
                   byHand={draw.snapshot?.source === 'manual' ? text.manual.enteredByHand : undefined}
                   locale={locale}
                   text={text}
+                  onUpdate={update}
                   onRemove={() => {
                     setRemoved({ ticket, index });
                     remove(ticket.id);
