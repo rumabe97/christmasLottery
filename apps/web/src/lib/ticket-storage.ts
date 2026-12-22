@@ -3,7 +3,10 @@ import type { Ticket } from '@christmas-lottery/lottery-engine';
 import type { TicketChanges } from './ticket-input';
 import { z } from 'zod';
 
-/** Where the tickets live on this device. The version moves when the stored shape changes. */
+/**
+ * Where the tickets live on this device. The version moves only when a stored ticket would no
+ * longer parse: a new field with a default (donation, copies) keeps it, so older tickets still read.
+ */
 export const STORAGE_KEY = 'christmas-lottery:tickets:v1';
 
 const storedSchema = z.array(ticketSchema);
