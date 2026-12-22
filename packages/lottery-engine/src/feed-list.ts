@@ -13,7 +13,7 @@ export function readFeedList(raw: unknown): Map<string, number> | null {
   if (!parsed.success) return null;
   const totals = new Map<string, number>();
   for (const [key, euros] of Object.entries(parsed.data)) {
-    if (key === 'status') continue;
+    if (key === 'status' || key === 'year') continue;
     totals.set(key.padStart(5, '0'), (Number(euros) * CENTS_PER_EURO) / DECIMOS_PER_SERIES);
   }
   return totals;

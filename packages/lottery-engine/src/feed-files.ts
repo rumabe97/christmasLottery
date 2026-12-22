@@ -35,9 +35,10 @@ export type FeedSummary = z.infer<typeof feedSummarySchema>;
 
 /**
  * LoteriaNavidad.json: every prized number (without its leading zeros) → its total per series
- * of 10 `décimos`, in whole euros, as a string; plus the key `status`.
+ * of 10 `décimos`, in whole euros, as a string; plus the key `status`, and since 2026 the key
+ * `year` (seen live on the 2026 draw morning: refusing it left every device without results).
  */
-export const feedListSchema = z.record(z.string().regex(/^(?:status|\d{1,5})$/u), z.string().regex(/^\d{1,12}$/u));
+export const feedListSchema = z.record(z.string().regex(/^(?:status|year|\d{1,5})$/u), z.string().regex(/^\d{1,12}$/u));
 
 /** LoteriaNavidadStatus.json. */
 export const feedStatusSchema = z.object({ status: z.int(), error: noErrorSchema });
