@@ -88,6 +88,8 @@ export const eu: Dictionary = {
     amount: 'Dezimoko',
     number: 'Zenbakia',
     pending: 'Zain',
+    unknown: 'Oraindik daturik ez',
+    unread: 'Sari nagusiak hemen agertuko dira zozketa irakurri ahal dugunean.',
     mine: 'Zurea da',
     pedrea: 'Pedrea, {amount} dezimoko: {total} zenbakietatik {count} atera dira.'
   },

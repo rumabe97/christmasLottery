@@ -10,7 +10,11 @@ import { Zone } from '../Zone/Zone';
 import styles from './TopPrizes.module.css';
 
 interface TopPrizesProps {
-  /** The draw as the page reads it — the feed's, with any prizes typed by hand; undefined until read. */
+  /**
+   * The draw as the page reads it — the feed's, with any prizes typed by hand. Undefined before
+   * the first answer, in the HTML without script, and while the feed is down with no earlier
+   * answer: then nothing is claimed about the draw, not even that its prizes are pending.
+   */
   snapshot: DrawSnapshot | undefined;
   /** The numbers this device holds, to mark a top prize that is one of them. */
   held: ReadonlySet<string>;
@@ -21,16 +25,19 @@ interface TopPrizesProps {
 /**
  * Whether the top prizes have come out yet: one row per slot of the draw, what it pays per décimo
  * and its number, or pending; then how much of the pedrea is out. It follows every poll, and shows
- * the prizes typed by hand as the rest of the page does.
+ * the prizes typed by hand as the rest of the page does. With no draw read it says so, and its
+ * numbers are a dash.
  */
 export function TopPrizes({ snapshot, held, locale, text }: TopPrizesProps) {
   const headingId = useId();
   const numbers = new Intl.NumberFormat(locale);
+  const read = snapshot !== undefined;
 
   return (
     <section className={styles.prizes} aria-labelledby={headingId} data-top-prizes>
       <Zone id="prizes" summary={<h2 id={headingId}>{text.prizes.heading}</h2>}>
         {snapshot?.source === 'manual' ? <p className={styles.byHand}>{text.manual.enteredByHand}</p> : null}
+        {read ? null : <p className={styles.unread}>{text.prizes.unread}</p>}
         {/* Roles stated: a narrow zone lays the rows out as blocks, which can drop the implicit table
             roles in some browsers (as the charts' tables do). */}
         <table className={styles.table} role="table">
@@ -58,7 +65,12 @@ export function TopPrizes({ snapshot, held, locale, text }: TopPrizesProps) {
                   {formatEuros(row.cents, locale)}
                 </td>
                 <td role="cell" data-label={text.prizes.number}>
-                  {row.number === null ? (
+                  {!read ? (
+                    <span className={styles.pending}>
+                      <span aria-hidden="true">—</span>
+                      <span className="visually-hidden">{text.prizes.unknown}</span>
+                    </span>
+                  ) : row.number === null ? (
                     <span className={styles.pending}>{text.prizes.pending}</span>
                   ) : (
                     <span className={styles.drawn}>
@@ -71,13 +83,15 @@ export function TopPrizes({ snapshot, held, locale, text }: TopPrizesProps) {
             ))}
           </tbody>
         </table>
-        <p className={styles.pedrea}>
-          {fill(text.prizes.pedrea, {
-            amount: formatEuros(PRIZE_PER_DECIMO_CENTS.pedrea, locale),
-            count: numbers.format(snapshot?.pedrea.length ?? 0),
-            total: numbers.format(MAX_PEDREA)
-          })}
-        </p>
+        {snapshot === undefined ? null : (
+          <p className={styles.pedrea}>
+            {fill(text.prizes.pedrea, {
+              amount: formatEuros(PRIZE_PER_DECIMO_CENTS.pedrea, locale),
+              count: numbers.format(snapshot.pedrea.length),
+              total: numbers.format(MAX_PEDREA)
+            })}
+          </p>
+        )}
       </Zone>
     </section>
   );

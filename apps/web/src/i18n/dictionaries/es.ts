@@ -90,6 +90,8 @@ export const es = {
     amount: 'Al décimo',
     number: 'Número',
     pending: 'Pendiente',
+    unknown: 'Aún sin datos',
+    unread: 'Los grandes premios aparecerán aquí en cuanto podamos leer el sorteo.',
     mine: 'Es tuyo',
     pedrea: 'Pedrea, {amount} al décimo: han salido {count} de {total} números.'
   },

@@ -76,6 +76,12 @@
   font-weight: var(--font-weight-semibold);
 }
 
+/* No draw read yet, or the feed is down with no earlier answer: said once, above the table. */
+.unread {
+  max-inline-size: var(--prose-max);
+  text-wrap: pretty;
+}
+
 .pedrea {
   font-variant-numeric: tabular-nums;
   text-wrap: pretty;

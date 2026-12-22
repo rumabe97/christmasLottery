@@ -21,3 +21,7 @@
 ## 2026-12-22 — copies in the add form
 - Why: the owner asked for the copies field when adding a number, not only when editing. What: the add form, the inline edit and the preview share one amounts component with wager, donation and copies (`apps/web/src/components/TicketForm/AmountFields.tsx`, `lib/ticket-copies.ts`). Executor: frontend (opus), tests (sonnet).
 - Verified: full gate green (e2e 166/166 on desktop and Pixel 7); probe of 60 combinations (five languages, 320 to 1440, 200 % text, light, dark, Christmas) with no finding. Not seen: a real phone, a real screen reader, browser text-only zoom.
+
+## 2026-12-22 — top prizes table and folding zones
+- Why: the owner asked for a table to see whether the top prizes (Gordo to the fifths) have come out, and to fold the page's big zones because scrolling costs a lot. The owner placed the table below their tickets.
+- What: `apps/web/src/components/TopPrizes` (amounts from the engine's `PRIZE_PER_DECIMO_CENTS`, a row marked when the number is the device's, the pedrea count, an unread state when no answer has been read), `apps/web/src/components/Zone` and `lib/zones.ts` (native disclosures, choices kept on the device, folded before the first paint by the head script). A real-click toggle defect was caught by e2e before release. Executor: frontend (opus), tests (sonnet), accessibility probe and quality-reviewer.
