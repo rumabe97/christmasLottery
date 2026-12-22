@@ -10,8 +10,8 @@ const fifth = emptySnapshotFor('in_progress', {
 
 const check = (snapshot: typeof notYet): CheckedTicket[] =>
   [
-    { id: 'a', number: '07214', wagerCents: 2000 },
-    { id: 'b', number: '12345', wagerCents: 500 }
+    { id: 'a', number: '07214', wagerCents: 2000, donationCents: 0, copies: 1 },
+    { id: 'b', number: '12345', wagerCents: 500, donationCents: 0, copies: 1 }
   ].map(ticket => ({ id: ticket.id, number: ticket.number, result: checkTicket(ticket, snapshot) }));
 
 describe('newlyWon', () => {

@@ -1,5 +1,15 @@
-export { DECIMO_PRICE_CENTS, MAX_WAGER_CENTS, newTicketSchema, ticketNumberSchema, ticketSchema, wagerCentsSchema } from './ticket';
-export type { NewTicket, Ticket } from './ticket';
+export {
+  DECIMO_PRICE_CENTS,
+  MAX_WAGER_CENTS,
+  copiesSchema,
+  donationCentsSchema,
+  newTicketSchema,
+  spentCents,
+  ticketNumberSchema,
+  ticketSchema,
+  wagerCentsSchema
+} from './ticket';
+export type { NewTicket, NewTicketInput, Ticket } from './ticket';
 export { grossShare, shareOfDecimo } from './share';
 export { PRIZE_CATEGORIES, prizeCategorySchema } from './prizes';
 export type { PrizeCategory } from './prizes';
@@ -12,7 +22,7 @@ export type { ManualDraw, MergedDraw } from './manual';
 export { checkNumber } from './check';
 export type { PrizeLine } from './check';
 export { checkTicket } from './result';
-export type { TicketResult, TicketState } from './result';
+export type { TicketResult, TicketState, TicketToCheck } from './result';
 export { totals } from './totals';
 export { PRIZE_TYPES, byPrizeType } from './prize-types';
 export type { PrizeType } from './prize-types';

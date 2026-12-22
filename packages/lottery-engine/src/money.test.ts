@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ZERO_CENTS, addCents, exactCents, roundCents } from './money';
+import { ZERO_CENTS, addCents, exactCents, roundCents, timesCents } from './money';
+
+describe('timesCents', () => {
+  it('repeats an exact amount, fraction kept', () => {
+    expect(timesCents(exactCents(25n, 2n), 4)).toEqual(exactCents(50n, 1n));
+  });
+});
 
 describe('exact cents', () => {
   it('keeps fractions in lowest terms with a positive denominator', () => {

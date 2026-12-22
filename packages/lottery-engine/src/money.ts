@@ -21,6 +21,11 @@ export function exactCents(numerator: bigint, denominator: bigint): ExactCents {
   return { numerator: (sign * numerator) / divisor, denominator: (sign * denominator) / divisor };
 }
 
+/** An exact amount repeated `times` times: the same slip played that many times. */
+export function timesCents(amount: ExactCents, times: number): ExactCents {
+  return exactCents(amount.numerator * BigInt(times), amount.denominator);
+}
+
 export function addCents(a: ExactCents, b: ExactCents): ExactCents {
   return exactCents(a.numerator * b.denominator + b.numerator * a.denominator, a.denominator * b.denominator);
 }

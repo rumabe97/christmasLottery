@@ -1,6 +1,6 @@
 import type { NewTicket } from './ticket';
 import type { DrawSnapshot } from './draw';
-import type { ExactCents } from './money';
+import { timesCents, type ExactCents } from './money';
 import { checkNumber, perDecimoTotal, type PrizeLine } from './check';
 import { grossShare } from './share';
 import { netShare } from './tax';
@@ -19,6 +19,9 @@ export interface TicketResult {
   state: TicketState;
 }
 
+/** What checking needs of a ticket; `copies` may be missing, meaning one. */
+export type TicketToCheck = Pick<NewTicket, 'number' | 'wagerCents'> & { copies?: number | undefined };
+
 function stateOf(number: string, lines: readonly PrizeLine[], snapshot: DrawSnapshot): TicketState {
   // A number the rules cannot reconcile with the feed's total is never shown as certain (decision 0006).
   if (snapshot.unreconciled.includes(number)) return 'unknown';
@@ -28,15 +31,20 @@ function stateOf(number: string, lines: readonly PrizeLine[], snapshot: DrawSnap
   return isOver ? 'nothing' : 'pending';
 }
 
-/** A ticket's prize lines per décimo, and the holder's share of them, gross and net of the levy. */
-export function checkTicket(ticket: NewTicket, snapshot: DrawSnapshot): TicketResult {
+/**
+ * A ticket's prize lines per décimo, and the holder's share of them, gross and net of the levy.
+ * Every copy is its own slip, so the levy and its exemption are worked out per slip and then
+ * multiplied by the copies.
+ */
+export function checkTicket(ticket: TicketToCheck, snapshot: DrawSnapshot): TicketResult {
   const lines = checkNumber(ticket.number, snapshot);
   const perDecimoCents = perDecimoTotal(lines);
+  const copies = ticket.copies ?? 1;
   return {
     lines,
     perDecimoCents,
-    grossCents: grossShare(perDecimoCents, ticket.wagerCents),
-    netCents: netShare(perDecimoCents, ticket.wagerCents),
+    grossCents: timesCents(grossShare(perDecimoCents, ticket.wagerCents), copies),
+    netCents: timesCents(netShare(perDecimoCents, ticket.wagerCents), copies),
     state: stateOf(ticket.number, lines, snapshot)
   };
 }

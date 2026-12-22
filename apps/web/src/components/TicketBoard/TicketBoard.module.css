@@ -125,20 +125,193 @@
   padding-inline-start: var(--space-03);
 }
 
-.remove {
+/* A ticket's actions share its foot side by side, never stacked (TicketActions): edit and add
+   again lead, removing keeps the trailing end it always had. */
+.actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-02);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.action {
+  align-items: center;
   background: transparent;
   border: 0;
   border-radius: var(--radius-button);
   color: var(--color-brand-11);
   cursor: pointer;
+  display: inline-flex;
+  flex: 0 1 auto;
   font-size: var(--font-size-03);
   font-weight: var(--font-weight-medium);
+  gap: var(--space-02);
+  justify-content: center;
   min-block-size: var(--target-min);
-  padding-inline: var(--space-04);
+  min-inline-size: var(--target-min);
+  overflow-wrap: anywhere;
+  padding-inline: var(--space-03);
 }
 
-.remove:hover {
+.action:hover {
   background: var(--color-hover);
+}
+
+/* Editing and adding again are the card's own ink; only removing wears the brand's red, so the
+   one that takes something away is told apart by more than its picture. */
+.action[data-action='edit'],
+.action[data-action='again'] {
+  color: var(--ticket-ink);
+}
+
+.action[data-action='remove'] {
+  margin-inline-start: auto;
+}
+
+.actionIcon {
+  block-size: 1.25em;
+  fill: none;
+  flex: none;
+  inline-size: 1.25em;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+/* Three words do not fit beside each other on a phone's card, or at large text: there each
+   action is its picture alone, a 44 px square, and its word is still its name (aria-label). The
+   card's container is the ticket's own (Ticket.module.css). */
+@container (inline-size < 26rem) {
+  .action {
+    padding-inline: 0;
+  }
+
+  .actionLabel {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+}
+
+/* A ticket's edit, in its foot where its actions were: the amounts per slip, the slips, then
+   save and cancel side by side. It lies on the page's own sheet, not the paper, so its words,
+   hints and errors keep the pairs the add form's are measured on (check-contrast). */
+.edit {
+  background: var(--background-02);
+  border: 1px solid var(--border-01);
+  border-radius: var(--radius-control);
+  color: var(--foreground-01);
+  display: grid;
+  gap: var(--space-04);
+  inline-size: 100%;
+  margin-block: var(--space-02);
+  min-inline-size: 0;
+  padding: var(--space-04);
+}
+
+/* At 200 % text on a phone the sheet gives its fields the room its padding took. Even save's
+   short word and cancel's 44 px do not share the row there ("Guardar" alone is about 154 px of
+   text in a row of about 180), so save is its check mark alone, 44 px tall, its name unchanged. */
+@container (inline-size < 16rem) {
+  .edit {
+    padding: var(--space-02);
+  }
+
+  .editActions > .secondary {
+    min-inline-size: var(--target-min);
+    padding-inline: 0;
+  }
+
+  .editActions > .secondary .saveFull,
+  .editActions > .secondary .saveShort {
+    display: none;
+  }
+
+  .editActions > .secondary .saveIcon {
+    block-size: 1.25em;
+    display: inline;
+    fill: none;
+    inline-size: 1.25em;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    vertical-align: middle;
+  }
+}
+
+.editFields {
+  border: 0;
+  display: grid;
+  gap: var(--space-04);
+  min-inline-size: 0;
+}
+
+.editLegend {
+  font-weight: var(--font-weight-semibold);
+  margin-block-end: var(--space-02);
+  overflow-wrap: anywhere;
+}
+
+/* Save and cancel always side by side, never stacked. Save takes the room cancel leaves and wraps
+   its words, whole, onto more lines when it must (a phone at 200 % text), growing taller; cancel
+   is a 44 px target that, on a card where the actions are pictures, is its picture alone too. */
+.editActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-02);
+  min-inline-size: 0;
+}
+
+/* No inline minimum of its own: the flex default (its longest word) holds it, which every
+   language's label keeps above a 44 px target. */
+.editActions > .secondary {
+  flex: 1 1 0;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+.saveShort,
+.saveIcon {
+  display: none;
+}
+
+/* Cancelling takes nothing away: the sheet's own ink, not the remove button's red. */
+.editActions > .action {
+  color: var(--foreground-01);
+  flex: none;
+}
+
+/* The same width at which the card's actions become their pictures (above): save keeps the
+   padding the card's actions have, and cancel is its picture alone. */
+@container (inline-size < 26rem) {
+  .editActions > .secondary {
+    padding-inline: var(--space-03);
+  }
+
+  .saveFull {
+    display: none;
+  }
+
+  .saveShort {
+    display: inline;
+  }
+
+  .cancelLabel {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
 }
 
 .notice {
@@ -152,7 +325,8 @@
   padding: var(--space-02) var(--space-02) var(--space-02) var(--space-04);
 }
 
-.undo {
+/* The quiet bordered button: undo a removal, save an edit. */
+.secondary {
   background: transparent;
   border: var(--border-width-interactive) solid var(--border-interactive);
   border-radius: var(--radius-button);
@@ -162,6 +336,6 @@
   padding-inline: var(--space-05);
 }
 
-.undo:hover {
+.secondary:hover {
   background: var(--color-hover);
 }

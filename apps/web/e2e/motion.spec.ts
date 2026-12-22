@@ -80,6 +80,8 @@ async function winsInFrontOfThePage(page: Page): Promise<Locator> {
 const DIGIT = '[class*="digit"]';
 const numberField = (page: Page): Locator => page.getByRole('textbox', { name: /^Número/u });
 const removeButtons = (page: Page): Locator => page.getByRole('button', { name: /^Quitar el número/u });
+const removeNames = (page: Page): Promise<(string | null)[]> =>
+  removeButtons(page).evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')));
 // The page has another form (the prizes typed by hand): the one that adds a ticket is the one with the number.
 const ticketForm = (page: Page): Locator => page.locator('form').filter({ has: numberField(page) });
 const board = (page: Page): Locator => page.locator('section[aria-labelledby="board-heading"]');
@@ -197,11 +199,8 @@ test.describe('the board ordered by winnings', () => {
     await expect(page.locator('article[data-state="won"]')).toHaveCount(1);
 
     await expect(removeButtons(page)).toHaveCount(3);
-    expect(await removeButtons(page).allTextContents()).toEqual([
-      'Quitar el número 79432',
-      'Quitar el número 00001',
-      'Quitar el número 11111'
-    ]);
+    // The button's visible text is the short word (and only an icon on a narrow card): its name is the label.
+    expect(await removeNames(page)).toEqual(['Quitar el número 79432', 'Quitar el número 00001', 'Quitar el número 11111']);
   });
 
   test('before the draw the tickets keep the order they were added in', async ({ page }) => {
@@ -209,11 +208,7 @@ test.describe('the board ordered by winnings', () => {
     await holding(page, ORDER);
     await page.goto('/es');
     await expect(removeButtons(page)).toHaveCount(3);
-    expect(await removeButtons(page).allTextContents()).toEqual([
-      'Quitar el número 00001',
-      'Quitar el número 79432',
-      'Quitar el número 11111'
-    ]);
+    expect(await removeNames(page)).toEqual(['Quitar el número 00001', 'Quitar el número 79432', 'Quitar el número 11111']);
   });
 });
 

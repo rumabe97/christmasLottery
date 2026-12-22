@@ -1,4 +1,16 @@
 /**
+ * Cents as a person would type them back into a money field, in their language's decimal mark:
+ * "4" for 400, "4,50" for 450 — no grouping, no symbol, so parseEuroInput reads it as it was.
+ */
+export function formatEuroInput(cents: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    useGrouping: false,
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2
+  }).format(cents / 100);
+}
+
+/**
  * Euro cents from what a person typed in a money field: "20", "20,5", "20.50", "1.000,00".
  * Undefined when it is not an amount with at most two decimals. Range rules are the
  * engine's (wagerCentsSchema), not this function's.

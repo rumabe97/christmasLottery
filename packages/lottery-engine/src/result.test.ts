@@ -15,6 +15,14 @@ describe('checkTicket', () => {
     expect(roundCents(result.netCents)).toBe(8_200_000);
   });
 
+  it('triples gross and net for three copies, the levy worked out per slip', () => {
+    const one = checkTicket({ number: '12345', wagerCents: 2000 }, draw);
+    const three = checkTicket({ number: '12345', wagerCents: 2000, copies: 3 }, draw);
+    expect(roundCents(one.netCents)).toBe(32_800_000);
+    expect(roundCents(three.grossCents)).toBe(120_000_000);
+    expect(roundCents(three.netCents)).toBe(98_400_000);
+  });
+
   it('says nothing only once the feed has finished, pending before and during the draw', () => {
     expect(checkTicket({ number: '55550', wagerCents: 2000 }, draw).state).toBe('pending');
     expect(checkTicket({ number: '55550', wagerCents: 2000 }, { ...draw, status: 'finished' }).state).toBe('nothing');
