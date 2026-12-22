@@ -11,7 +11,7 @@ export {
 } from './ticket';
 export type { NewTicket, NewTicketInput, Ticket } from './ticket';
 export { grossShare, shareOfDecimo } from './share';
-export { PRIZE_CATEGORIES, prizeCategorySchema } from './prizes';
+export { PRIZE_CATEGORIES, PRIZE_PER_DECIMO_CENTS, prizeCategorySchema } from './prizes';
 export type { PrizeCategory } from './prizes';
 export { EMPTY_SLOTS, SLOT_IDS, drawSlotsSchema, slotRecord, slotsFromRecord, drawnNumbers } from './slots';
 export type { DrawSlot, DrawSlots, SlotId, SlotRecord } from './slots';
