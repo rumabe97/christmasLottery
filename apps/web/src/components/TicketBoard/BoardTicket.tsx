@@ -9,10 +9,9 @@ import type { Locale } from '@/i18n/locales';
 import { repeatTicket } from '@/lib/repeat-ticket';
 import type { TicketChanges } from '@/lib/ticket-input';
 import { Ticket } from '../Ticket/Ticket';
-import { TicketOutcome } from '../Ticket/TicketOutcome';
+import { BoardOutcome } from './BoardOutcome';
 import { TicketActions } from './TicketActions';
 import { TicketEdit } from './TicketEdit';
-import styles from './TicketBoard.module.css';
 import { useCelebration } from './use-celebration';
 
 interface BoardTicketProps {
@@ -40,6 +39,8 @@ interface BoardTicketProps {
 export function BoardTicket({ ticket, result, status, feedRead, settled, byHand, locale, text, onUpdate, onRemove }: BoardTicketProps) {
   const { celebrating, done } = useCelebration(result?.state, feedRead);
   const [editing, setEditing] = useState(false);
+  // An edit just saved: said in the card's own live region, where the focus comes back to.
+  const [saved, setSaved] = useState(false);
   const editButton = useRef<HTMLButtonElement>(null);
   // Closing the edit gives the keyboard back to the button that opened it, once it is drawn again.
   const refocus = useRef(false);
@@ -69,12 +70,14 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
       celebrate={celebrating}
       onCelebrated={done}
       outcome={
-        result && status ? (
-          <>
-            <TicketOutcome result={result} status={status} locale={locale} text={text.ticket} prizes={text.prize} />
-            {byHand ? <p className={styles.byHand}>{byHand}</p> : null}
-          </>
-        ) : null
+        <BoardOutcome
+          result={result}
+          status={status}
+          byHand={byHand}
+          saved={saved ? fill(text.board.saved, { number: ticket.number }) : undefined}
+          locale={locale}
+          text={text}
+        />
       }
       action={
         editing ? (
@@ -84,6 +87,7 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
             text={text}
             onSave={changes => {
               onUpdate(ticket.id, changes);
+              setSaved(true);
               close();
             }}
             onCancel={close}
@@ -94,6 +98,7 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
             text={text.board}
             editRef={editButton}
             onEdit={() => {
+              setSaved(false);
               setEditing(true);
             }}
             onAgain={() => {

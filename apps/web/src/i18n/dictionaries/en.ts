@@ -40,6 +40,7 @@ export const en: Dictionary = {
     editLabel: 'Edit number {number}',
     save: 'Save changes',
     cancel: 'Cancel',
+    saved: 'Changes saved to number {number}.',
     again: 'Add again',
     againLabel: 'Add again, number {number}',
     count: { one: '{count} number · {total} spent', other: '{count} numbers · {total} spent' },
