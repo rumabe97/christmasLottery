@@ -33,7 +33,7 @@ const TYPE_OF: Readonly<Record<PrizeCategory, PrizeType>> = {
  * its ticket's wager exactly, so the six amounts sum to the gross total to the fraction of a
  * cent. `results[i]` is `tickets[i]`'s result.
  */
-export function byPrizeType(tickets: readonly NewTicket[], results: readonly TicketResult[]): Record<PrizeType, ExactCents> {
+export function byPrizeType(tickets: readonly Pick<NewTicket, 'number' | 'wagerCents'>[], results: readonly TicketResult[]): Record<PrizeType, ExactCents> {
   const sums: Record<PrizeType, ExactCents> = {
     direct: ZERO_CENTS,
     pedrea: ZERO_CENTS,

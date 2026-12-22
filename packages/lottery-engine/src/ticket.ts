@@ -15,9 +15,16 @@ export const ticketNumberSchema = z.string().regex(/^\d{5}$/u);
 /** What was wagered on a number, in whole cents: a share of a décimo, one, or several. */
 export const wagerCentsSchema = z.int().positive().max(MAX_WAGER_CENTS);
 
+/**
+ * What was given away with a ticket, in whole cents: it counts in what was spent and never in
+ * a prize. Zero is allowed, and it is what a ticket stored before donations existed means.
+ */
+export const donationCentsSchema = z.int().nonnegative().max(MAX_WAGER_CENTS);
+
 export const newTicketSchema = z.object({
   number: ticketNumberSchema,
-  wagerCents: wagerCentsSchema
+  wagerCents: wagerCentsSchema,
+  donationCents: donationCentsSchema.default(0)
 });
 
 export const ticketSchema = newTicketSchema.extend({
@@ -25,4 +32,11 @@ export const ticketSchema = newTicketSchema.extend({
 });
 
 export type NewTicket = z.infer<typeof newTicketSchema>;
+/** What a form or a stored ticket may hold: the donation can be missing. */
+export type NewTicketInput = z.input<typeof newTicketSchema>;
 export type Ticket = z.infer<typeof ticketSchema>;
+
+/** What a ticket cost in all: the wager plus the donation. The one place for that sum. */
+export function spentCents(ticket: Pick<Ticket, 'wagerCents' | 'donationCents'>): number {
+  return ticket.wagerCents + ticket.donationCents;
+}

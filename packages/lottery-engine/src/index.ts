@@ -1,5 +1,14 @@
-export { DECIMO_PRICE_CENTS, MAX_WAGER_CENTS, newTicketSchema, ticketNumberSchema, ticketSchema, wagerCentsSchema } from './ticket';
-export type { NewTicket, Ticket } from './ticket';
+export {
+  DECIMO_PRICE_CENTS,
+  MAX_WAGER_CENTS,
+  donationCentsSchema,
+  newTicketSchema,
+  spentCents,
+  ticketNumberSchema,
+  ticketSchema,
+  wagerCentsSchema
+} from './ticket';
+export type { NewTicket, NewTicketInput, Ticket } from './ticket';
 export { grossShare, shareOfDecimo } from './share';
 export { PRIZE_CATEGORIES, prizeCategorySchema } from './prizes';
 export type { PrizeCategory } from './prizes';

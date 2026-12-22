@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_WAGER_CENTS, newTicketSchema, ticketNumberSchema, wagerCentsSchema } from './ticket';
+import { MAX_WAGER_CENTS, donationCentsSchema, newTicketSchema, spentCents, ticketNumberSchema, wagerCentsSchema } from './ticket';
 import { shareOfDecimo } from './share';
 
 describe('ticketNumberSchema', () => {
@@ -24,7 +24,32 @@ describe('wagerCentsSchema', () => {
 
 describe('newTicketSchema', () => {
   it('keeps the leading zeros of a number', () => {
-    expect(newTicketSchema.parse({ number: '00042', wagerCents: 2000 })).toEqual({ number: '00042', wagerCents: 2000 });
+    expect(newTicketSchema.parse({ number: '00042', wagerCents: 2000 })).toEqual({ number: '00042', wagerCents: 2000, donationCents: 0 });
+  });
+
+  it('parses a ticket stored before donations existed with a donation of zero', () => {
+    expect(newTicketSchema.parse({ number: '12345', wagerCents: 500 }).donationCents).toBe(0);
+  });
+
+  it('keeps a donation given with the ticket', () => {
+    expect(newTicketSchema.parse({ number: '12345', wagerCents: 500, donationCents: 100 }).donationCents).toBe(100);
+  });
+});
+
+describe('donationCentsSchema', () => {
+  it('accepts nothing, a euro and the maximum', () => {
+    for (const cents of [0, 100, MAX_WAGER_CENTS]) expect(donationCentsSchema.safeParse(cents).success).toBe(true);
+  });
+
+  it('refuses a negative, a fraction of a cent and an amount past the maximum', () => {
+    for (const cents of [-1, 0.5, MAX_WAGER_CENTS + 1]) expect(donationCentsSchema.safeParse(cents).success).toBe(false);
+  });
+});
+
+describe('spentCents', () => {
+  it('is the wager plus the donation', () => {
+    expect(spentCents({ wagerCents: 400, donationCents: 100 })).toBe(500);
+    expect(spentCents({ wagerCents: 2000, donationCents: 0 })).toBe(2000);
   });
 });
 

@@ -29,7 +29,7 @@ function stateOf(number: string, lines: readonly PrizeLine[], snapshot: DrawSnap
 }
 
 /** A ticket's prize lines per décimo, and the holder's share of them, gross and net of the levy. */
-export function checkTicket(ticket: NewTicket, snapshot: DrawSnapshot): TicketResult {
+export function checkTicket(ticket: Pick<NewTicket, 'number' | 'wagerCents'>, snapshot: DrawSnapshot): TicketResult {
   const lines = checkNumber(ticket.number, snapshot);
   const perDecimoCents = perDecimoTotal(lines);
   return {
