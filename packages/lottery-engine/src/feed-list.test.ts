@@ -11,6 +11,10 @@ describe('readFeedList', () => {
     );
   });
 
+  it('skips the year key the 2026 list carries', () => {
+    expect(readFeedList({ status: '1', year: '2026', '778': '1000' })).toEqual(new Map([['00778', 10_000]]));
+  });
+
   it.each([
     ['a value with decimals', { status: '1', '42': '12.5' }],
     ['a key that is not a number', { status: '1', abc: '200' }],
