@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_WAGER_CENTS, copiesSchema, donationCentsSchema, newTicketSchema, spentCents, ticketNumberSchema, wagerCentsSchema } from './ticket';
+import {
+  MAX_WAGER_CENTS,
+  copiesSchema,
+  donationCentsSchema,
+  newTicketSchema,
+  spentCents,
+  ticketNumberSchema,
+  wagerCentsSchema
+} from './ticket';
 import { shareOfDecimo } from './share';
 
 describe('ticketNumberSchema', () => {
@@ -24,7 +32,12 @@ describe('wagerCentsSchema', () => {
 
 describe('newTicketSchema', () => {
   it('keeps the leading zeros of a number', () => {
-    expect(newTicketSchema.parse({ number: '00042', wagerCents: 2000 })).toEqual({ number: '00042', wagerCents: 2000, donationCents: 0, copies: 1 });
+    expect(newTicketSchema.parse({ number: '00042', wagerCents: 2000 })).toEqual({
+      number: '00042',
+      wagerCents: 2000,
+      donationCents: 0,
+      copies: 1
+    });
   });
 
   it('parses a ticket stored before donations existed with a donation of zero', () => {

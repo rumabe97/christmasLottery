@@ -27,8 +27,7 @@ export interface Balance {
   partial: boolean;
 }
 
-const minus = (won: ExactCents, cents: number): ExactCents =>
-  exactCents(won.numerator - BigInt(cents) * won.denominator, won.denominator);
+const minus = (won: ExactCents, cents: number): ExactCents => exactCents(won.numerator - BigInt(cents) * won.denominator, won.denominator);
 
 /**
  * The overall balance of a person's tickets: what they cost against what they won, before and
