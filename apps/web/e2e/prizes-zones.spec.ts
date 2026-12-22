@@ -22,7 +22,7 @@ const FINAL_NUMBERS = [
   ['fifth8', '18669']
 ] as const;
 
-const PER_DECIMO = { first: '400.000,00 €', second: '125.000,00 €', third: '50.000,00 €', fourth: '20.000,00 €', fifth: '6000,00 €' };
+const PER_DECIMO = { first: '400.000,00 €', second: '125.000,00 €', third: '50.000,00 €', fourth: '20.000,00 €', fifth: '6.000,00 €' };
 const amountOf = (id: string): string => PER_DECIMO[id.replace(/\d$/u, '') as keyof typeof PER_DECIMO];
 
 const prizes = (page: Page): Locator => page.locator('section[data-top-prizes]');
@@ -49,7 +49,7 @@ test.describe('the top prizes table', () => {
     }
     await expect(row(page, 'first').getByRole('rowheader')).toHaveText('Primer premio');
     await expect(row(page, 'fifth8').getByRole('rowheader')).toHaveText('Quinto premio 8');
-    await expect(prizes(page).locator('p', { hasText: /^Pedrea, 100,00\s€ al décimo: han salido 0 de 1794 números\.$/u })).toHaveCount(1);
+    await expect(prizes(page).locator('p', { hasText: /^Pedrea, 100,00\s€ al décimo: han salido 0 de 1\.794 números\.$/u })).toHaveCount(1);
   });
 
   test('in progress shows the numbers out so far and the rest pending', async ({ page }) => {
@@ -61,9 +61,9 @@ test.describe('the top prizes table', () => {
   test('final shows every number and counts the pedrea', async ({ page }) => {
     await open(page, 'final');
     for (const [id, number] of FINAL_NUMBERS) await expect(numberCell(page, id)).toHaveText(number);
-    await expect(prizes(page).locator('p', { hasText: /^Pedrea, 100,00\s€ al décimo: han salido [\d.]+ de 1794 números\.$/u })).toHaveCount(
-      1
-    );
+    await expect(
+      prizes(page).locator('p', { hasText: /^Pedrea, 100,00\s€ al décimo: han salido [\d.]+ de 1\.794 números\.$/u })
+    ).toHaveCount(1);
     await expect(prizes(page).locator('tr[data-mine]')).toHaveCount(0);
   });
 
