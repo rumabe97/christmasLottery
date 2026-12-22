@@ -31,7 +31,10 @@ describe('byPrizeType', () => {
 
   it('scales every line by the copies', () => {
     const copied = [{ number: '12345', wagerCents: 2000, copies: 3 }];
-    const split = byPrizeType(copied, copied.map(ticket => checkTicket(ticket, draw)));
+    const split = byPrizeType(
+      copied,
+      copied.map(ticket => checkTicket(ticket, draw))
+    );
     expect(roundCents(split.direct)).toBe(120_000_000);
     expect(roundCents(split.approximations)).toBe(0);
   });
