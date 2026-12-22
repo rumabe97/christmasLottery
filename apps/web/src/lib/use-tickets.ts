@@ -28,8 +28,8 @@ export function useTickets(): {
   tickets: readonly Ticket[];
   add: (ticket: NewTicket) => void;
   remove: (id: string) => void;
-  /** Changes one ticket's amounts and slips in place, as the engine allows. */
-  update: (id: string, changes: TicketChanges) => void;
+  /** Changes one ticket's amounts and slips in place, as the engine allows: false when nothing changed. */
+  update: (id: string, changes: TicketChanges) => boolean;
   /** Puts a removed ticket back where it was. */
   restore: (ticket: Ticket, index: number) => void;
 } {
@@ -41,7 +41,12 @@ export function useTickets(): {
       save([...snapshot(), { ...ticket, id: crypto.randomUUID() }]);
     },
     update: (id, changes) => {
-      save(updateTicket(snapshot(), id, changes));
+      const current = snapshot();
+      const next = updateTicket(current, id, changes);
+      // The same list back means the engine refused it or the ticket is gone (another tab).
+      if (next === current) return false;
+      save(next);
+      return true;
     },
     remove: id => {
       save(snapshot().filter(ticket => ticket.id !== id));

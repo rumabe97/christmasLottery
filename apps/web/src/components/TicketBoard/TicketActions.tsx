@@ -13,10 +13,11 @@ interface TicketActionsProps {
   onRemove: () => void;
 }
 
-// Drawn in the text's colour, 20 units square: a pencil, a plus, a bin.
+// Drawn in the text's colour, 20 units square: a pencil; two sheets, one over the other (this
+// number once more); a bin.
 const ICONS = {
   edit: 'M12.5 4.5l3 3L7 16H4v-3zM11 6l3 3',
-  again: 'M10 4v12M4 10h12',
+  again: 'M7.5 7.5h8.5v8.5H7.5zM4 12.5V4h8.5',
   remove: 'M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10'
 } as const;
 

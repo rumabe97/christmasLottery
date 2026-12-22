@@ -246,14 +246,17 @@
   min-inline-size: 0;
 }
 
+/* No inline minimum of its own: the flex default (its longest word) holds it, which every
+   language's label keeps above a 44 px target. */
 .editActions > .secondary {
   flex: 1 1 0;
-  min-inline-size: var(--target-min);
   overflow-wrap: normal;
   white-space: normal;
 }
 
+/* Cancelling takes nothing away: the sheet's own ink, not the remove button's red. */
 .editActions > .action {
+  color: var(--foreground-01);
   flex: none;
 }
 

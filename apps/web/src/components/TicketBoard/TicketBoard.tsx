@@ -94,7 +94,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
                   locale={locale}
                   text={text}
                   onUpdate={(id, changes) => {
-                    update(id, changes);
+                    if (!update(id, changes)) return;
                     setNotice({ kind: 'saved', number: ticket.number, serial: (notice?.kind === 'saved' ? notice.serial : 0) + 1 });
                   }}
                   onRemove={() => {
