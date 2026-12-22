@@ -9,7 +9,7 @@ import { useDrawHistory } from '@/lib/use-draw-history';
  * not this, so the morning's history keeps what the draw paid (spec, edge cases).
  */
 function drawRevision(snapshot: DrawSnapshot): string {
-  return JSON.stringify([snapshot.status, snapshot.updatedAt, snapshot.slots, snapshot.pedrea.length]);
+  return JSON.stringify([snapshot.status, snapshot.updatedAt, snapshot.slots, snapshot.pedrea]);
 }
 
 interface BoardFigures {

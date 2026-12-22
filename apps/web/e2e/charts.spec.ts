@@ -172,6 +172,31 @@ test.describe('the charts: layout', () => {
     for (const toggle of await page.getByRole('button', { name: 'Ver como tabla' }).all()) await toggle.click();
     expect(await overflow()).toBeLessThanOrEqual(0);
   });
+
+  test('at 320 px and 200 % text a shown table recomposes: every cell stays inside its figure', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await openWith(page, 'final', THREE);
+    await expect(section(page)).toHaveAttribute('data-charts', 'known');
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    for (const toggle of await page.getByRole('button', { name: 'Ver como tabla' }).all()) await toggle.click();
+
+    // The column headers are left to screen readers there (clipped), so the rows are what is seen.
+    const outside = await page.evaluate(() =>
+      [...document.querySelectorAll('figure[data-chart]')].flatMap(figure => {
+        const box = figure.getBoundingClientRect();
+        return [...figure.querySelectorAll('table[data-chart-table] tbody th, table[data-chart-table] td')]
+          .filter(cell => cell.getBoundingClientRect().width > 1)
+          .filter(cell => {
+            const rect = cell.getBoundingClientRect();
+            return rect.left < box.left - 0.5 || rect.right > box.right + 0.5;
+          })
+          .map(cell => cell.textContent);
+      })
+    );
+    expect(outside).toEqual([]);
+  });
 });
 
 test.describe('the charts: the morning history', () => {

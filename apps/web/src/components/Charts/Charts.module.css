@@ -476,6 +476,56 @@
   }
 }
 
+/* A narrow figure (a phone at large text) recomposes its table rather than scroll it: each row
+   becomes its label with the amounts under it, end-aligned, and the column headers are left to
+   screen readers, which still hear every cell under its header. */
+@container (inline-size < 24rem) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .table tr {
+    border-block-end: 1px solid var(--border-01);
+    display: grid;
+    gap: var(--space-01);
+    padding-block: var(--space-02);
+  }
+
+  .table tbody th,
+  .table td {
+    border-block-end: none;
+    padding: 0;
+  }
+
+  /* Each amount carries its column's word, since the headers are hidden: drawn only (empty
+     alternative text), a screen reader already hears the header. */
+  .table td {
+    display: grid;
+    justify-items: start;
+    text-align: start;
+    white-space: normal;
+  }
+
+  .table td::before {
+    color: var(--foreground-02);
+    content: attr(data-label) / '';
+    font-variant-numeric: normal;
+  }
+}
+
 @keyframes grow {
   from {
     transform: scaleX(0);

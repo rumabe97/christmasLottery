@@ -59,26 +59,30 @@ export function ChartFigure({ chart, title, showTable, empty, table, children }:
             tabIndex={shown ? 0 : undefined}
             data-chart-table-frame={shown ? 'shown' : 'hidden'}
           >
-            <table className={styles.table} aria-labelledby={headingId} data-chart-table>
-              <thead>
-                <tr>
+            {/* Roles stated: a narrow figure lays the rows out as blocks, which can drop the
+                implicit table roles in some browsers. */}
+            <table className={styles.table} role="table" aria-labelledby={headingId} data-chart-table>
+              <thead role="rowgroup">
+                <tr role="row">
                   {table.columns.map(column => (
-                    <th key={column} scope="col">
+                    <th key={column} scope="col" role="columnheader">
                       {column}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {table.rows.map(row => (
-                  <tr key={row.key}>
+                  <tr key={row.key} role="row">
                     {row.cells.map((cell, index) =>
                       index === 0 ? (
-                        <th key={table.columns[index]} scope="row">
+                        <th key={table.columns[index]} scope="row" role="rowheader">
                           {cell}
                         </th>
                       ) : (
-                        <td key={table.columns[index]}>{cell}</td>
+                        <td key={table.columns[index]} role="cell" data-label={table.columns[index]}>
+                          {cell}
+                        </td>
                       )
                     )}
                   </tr>
