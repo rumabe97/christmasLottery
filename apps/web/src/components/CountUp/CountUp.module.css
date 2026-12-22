@@ -1,0 +1,21 @@
+/* An amount counting up (lib/use-count-up). The final amount is always in the text and keeps its
+   place, so nothing around it moves while it counts (no layout shift); the climbing figure is
+   painted over it from data-shown, with an empty alternative so a screen reader never reads it. */
+
+.count {
+  display: inline-block;
+  max-inline-size: 100%;
+  position: relative;
+}
+
+.count[data-counting] > .final {
+  opacity: 0;
+}
+
+.count[data-counting]::after {
+  content: attr(data-shown);
+  content: attr(data-shown) / '';
+  inset: 0;
+  overflow-wrap: anywhere;
+  position: absolute;
+}

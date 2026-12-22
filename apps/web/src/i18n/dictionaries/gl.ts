@@ -21,7 +21,8 @@ export const gl: Dictionary = {
     wagerHint: '20 € é un décimo enteiro; unha participación pode ser menos.',
     submit: 'Engadir décimo',
     errorNumber: 'Escribe un número de cinco cifras, de 00000 a 99999.',
-    errorWager: 'Escribe un importe maior ca 0 € e de ata 10.000 €.'
+    errorWager: 'Escribe un importe maior ca 0 € e de ata 10.000 €.',
+    added: 'Engadiches o {number} aos teus décimos.'
   },
   board: {
     heading: 'Os meus décimos',
@@ -29,7 +30,8 @@ export const gl: Dictionary = {
     remove: 'Quitar o número {number}',
     count: { one: '{count} número · {total} xogados', other: '{count} números · {total} xogados' },
     removed: 'Quitaches o número {number}.',
-    undo: 'Desfacer'
+    undo: 'Desfacer',
+    ordered: 'Ordenados de máis a menos premio'
   },
   ticket: {
     draw: 'Lotaría Nacional · Sorteo de Nadal',

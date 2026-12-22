@@ -4,6 +4,7 @@ import { useId } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill, formatEuros, formatPercent, plural } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
+import { CountUp } from '../CountUp/CountUp';
 import { BalanceResult } from './BalanceResult';
 import styles from './Balance.module.css';
 
@@ -15,7 +16,8 @@ interface BalanceProps {
 
 /**
  * The overall answer: what was played against what was won, before and after tax, as the engine
- * summed it. Before the draw it shows what was played and no loss; during it, that it may grow.
+ * summed it, its amounts counting up as prizes arrive. Before the draw it shows what was played and
+ * no loss; during it, that it may grow.
  */
 export function Balance({ balance, locale, text }: BalanceProps) {
   const headingId = useId();
@@ -43,11 +45,15 @@ export function Balance({ balance, locale, text }: BalanceProps) {
             {played}
             <div>
               <dt>{text.gross}</dt>
-              <dd>{formatEuros(roundCents(balance.grossCents), locale)}</dd>
+              <dd>
+                <CountUp cents={roundCents(balance.grossCents)} locale={locale} />
+              </dd>
             </div>
             <div>
               <dt>{text.net}</dt>
-              <dd>{formatEuros(roundCents(balance.netCents), locale)}</dd>
+              <dd>
+                <CountUp cents={roundCents(balance.netCents)} locale={locale} />
+              </dd>
             </div>
             <div>
               <dt>{text.recovered}</dt>

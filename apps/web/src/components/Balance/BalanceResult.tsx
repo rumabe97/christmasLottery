@@ -1,6 +1,6 @@
 import type { Dictionary } from '@/i18n/dictionaries/es';
-import { formatSignedEuros } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
+import { CountUp } from '../CountUp/CountUp';
 import styles from './Balance.module.css';
 
 interface BalanceResultProps {
@@ -29,7 +29,9 @@ export function BalanceResult({ label, cents, locale, text }: BalanceResultProps
   return (
     <div className={styles.result} data-tone={tone}>
       <dt className={styles.resultLabel}>{label}</dt>
-      <dd className={styles.amount}>{formatSignedEuros(cents, locale)}</dd>
+      <dd className={styles.amount}>
+        <CountUp cents={cents} locale={locale} signed />
+      </dd>
       <dd className={styles.verdict}>
         <svg className={styles.glyph} viewBox="0 0 20 20" aria-hidden="true">
           <path d={GLYPHS[tone]} />

@@ -1,7 +1,10 @@
 import type { InputHTMLAttributes } from 'react';
 import styles from './TicketForm.module.css';
 
-interface FormFieldProps extends Pick<InputHTMLAttributes<HTMLInputElement>, 'inputMode' | 'maxLength' | 'className' | 'pattern'> {
+interface FormFieldProps extends Pick<
+  InputHTMLAttributes<HTMLInputElement>,
+  'inputMode' | 'maxLength' | 'className' | 'pattern' | 'onFocus' | 'onBlur'
+> {
   id: string;
   label: string;
   /** Left out where one hint serves a whole group of fields. */

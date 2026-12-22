@@ -23,6 +23,27 @@
   text-wrap: balance;
 }
 
+/* While the draw runs, a dot beats beside its status: the page is live. Under reduced motion it
+   stays lit and still; the words say the same. */
+.band[data-status='in_progress'] .status::before {
+  animation: live calc(var(--duration-enter-long) * 3) var(--ease-default) infinite;
+  background: var(--color-accent-start);
+  block-size: 0.625em;
+  border-radius: var(--radius-full);
+  content: '';
+  display: inline-block;
+  inline-size: 0.625em;
+  margin-inline-end: var(--space-02);
+  vertical-align: 0.05em;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
 .updated {
   font-size: var(--font-size-03);
   font-variant-numeric: tabular-nums;

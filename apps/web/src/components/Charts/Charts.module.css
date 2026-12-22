@@ -39,6 +39,24 @@
   --series: var(--foreground-01);
 }
 
+/* The four figures arrive in turn, after the balance. */
+.grid > .figure {
+  animation: enter var(--motion-enter) both;
+  animation-delay: calc(var(--motion-stagger) * 3);
+}
+
+.grid > .figure:nth-child(2) {
+  animation-delay: calc(var(--motion-stagger) * 4);
+}
+
+.grid > .figure:nth-child(3) {
+  animation-delay: calc(var(--motion-stagger) * 5);
+}
+
+.grid > .figure:nth-child(4) {
+  animation-delay: calc(var(--motion-stagger) * 6);
+}
+
 .figure {
   background: var(--surface-sunken);
   border-radius: var(--radius-card);
@@ -78,7 +96,6 @@
   min-block-size: var(--target-min);
   overflow-wrap: anywhere;
   padding-inline: var(--space-03);
-  transition: background-color var(--duration-fast) var(--ease-default);
 }
 
 .toggle:hover {
@@ -275,7 +292,6 @@
   min-block-size: var(--target-min);
   padding: var(--space-02) var(--space-03);
   text-align: start;
-  transition: background-color var(--duration-fast) var(--ease-default);
 }
 
 .pick:hover {
@@ -535,6 +551,13 @@
 @keyframes appear {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
   }
 }
 

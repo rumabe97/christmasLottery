@@ -31,8 +31,11 @@ src/i18n/              locales, dictionaries (product text: es is the shape, oth
 src/lib/               device storage of tickets and of prizes typed by hand (manual-draw-storage, use-manual-draw,
                        manual-entry) and its shared listeners (storage-subscription), the theme choice (theme: the
                        inline script and the attributes; use-theme), the morning's history (draw-history, use-draw-history),
-                       what the charts draw (chart-data, chart-geometry), money parsing, the draw feed (server-only) and its polling
-src/components/        Ticket (the décimo), TicketForm, TicketBoard (with BoardStatus), DrawStatus, ManualDraw,
+                       what the charts draw (chart-data, chart-geometry), the board's order (board-order), when a ticket
+                       celebrates (celebration), amounts counting up (count-up, use-count-up), money parsing, the draw
+                       feed (server-only) and its polling
+src/components/        Ticket (the décimo: paper, foil, the burst of a win), TicketForm (the hero's one primary action,
+                       with its live TicketPreview), TicketBoard (with BoardStatus), DrawStatus, ManualDraw, CountUp,
                        Balance (played against won, before and after tax), Header (LanguageMenu, ThemeMenu, the
                        popover they share), Charts (BalanceRing, TicketBars, PrizeTypes, HistoryLine in a shared ChartFigure, hand-drawn
                        SVG with a text table each) — one per directory, CSS module beside
@@ -61,8 +64,13 @@ src/env.ts             environment, validated at boot
   first paint; `lib/theme.ts` holds the rules both it and `use-theme` read. A new colour token is
   defined in `themes.css` too, or the contrast check fails. Reduced motion is handled by `base.css`.
 - **Client boundary at the leaf**: `'use client'` only on components that hold state or touch
-  the browser (`TicketBoard`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id), `use-tickets`, `use-draw`,
-  `use-manual-draw`, `use-theme`).
+  the browser (`TicketBoard`, `BoardTicket`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id),
+  `CountUp`, `use-tickets`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`).
+- **Motion** (project 002, phase 3): only `transform`, `translate`, `scale` and `opacity` move, with
+  the durations and springs of `variables.css`. A control's press is one global rule in `app.css`, so a
+  control's own stylesheet declares no `transition`. An amount that counts up keeps its final value in
+  its text from the first frame (`CountUp`): the climb is painted over it, hidden from assistive
+  technology, and never runs under reduced motion.
 - Every screen change: `apple-web-design` review, then `/local-probe` (servers:
   `.claude/skills/local-probe/scripts/servers.sh`) at 320/390/1280, light and dark, all five languages.
 

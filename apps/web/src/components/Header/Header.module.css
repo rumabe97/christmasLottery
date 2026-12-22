@@ -13,9 +13,6 @@
   gap: var(--space-02);
   min-block-size: var(--target-min);
   padding-inline: var(--space-04) var(--space-03);
-  transition:
-    background-color var(--duration-fast) var(--ease-default),
-    border-color var(--duration-fast) var(--ease-default);
 }
 
 .trigger:hover {
@@ -144,7 +141,6 @@
   overflow-wrap: anywhere;
   padding-inline: var(--space-03);
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-default);
 }
 
 .option:hover {

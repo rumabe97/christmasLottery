@@ -20,8 +20,21 @@
   font-size: var(--font-size-07);
 }
 
+.meta {
+  display: grid;
+  gap: var(--space-01);
+  min-inline-size: 0;
+}
+
 .count {
   font-variant-numeric: tabular-nums;
+}
+
+/* Says why the board's order changed once the draw started: the most won first. */
+.order {
+  color: var(--foreground-01);
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-medium);
 }
 
 .empty {
@@ -37,6 +50,66 @@
   gap: var(--space-05);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   list-style: none;
+}
+
+/* Each décimo arrives in turn, lifts under the pointer and under a finger, and casts its shadow
+   from here: the shadow follows the paper's perforated outline, which the ticket's own mask would
+   cut. Only the lift moves; the shadow is still. */
+.grid > li {
+  animation: rise var(--motion-enter) both;
+  filter: drop-shadow(var(--shadow-s));
+  min-inline-size: 0;
+  transition: translate var(--duration-normal) var(--spring-gentle);
+}
+
+.grid > li:has(> [data-state='won']) {
+  filter: drop-shadow(var(--shadow-m));
+}
+
+.grid > li:active {
+  translate: 0 calc(-1 * var(--space-01));
+}
+
+@media (hover: hover) {
+  .grid > li:hover {
+    translate: 0 calc(-1 * var(--space-01));
+  }
+}
+
+/* The stagger stops at the eighth: nobody waits more than 7 × 50 ms for a row. */
+.grid > li:nth-child(2) {
+  animation-delay: var(--motion-stagger);
+}
+
+.grid > li:nth-child(3) {
+  animation-delay: calc(var(--motion-stagger) * 2);
+}
+
+.grid > li:nth-child(4) {
+  animation-delay: calc(var(--motion-stagger) * 3);
+}
+
+.grid > li:nth-child(5) {
+  animation-delay: calc(var(--motion-stagger) * 4);
+}
+
+.grid > li:nth-child(6) {
+  animation-delay: calc(var(--motion-stagger) * 5);
+}
+
+.grid > li:nth-child(7) {
+  animation-delay: calc(var(--motion-stagger) * 6);
+}
+
+.grid > li:nth-child(n + 8) {
+  animation-delay: calc(var(--motion-stagger) * 7);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
 }
 
 /* Marks a result that was typed by hand, in the page's ink, with the warning colour at its edge. */

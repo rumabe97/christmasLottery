@@ -22,16 +22,35 @@ interface TicketProps {
   outcome?: ReactNode | undefined;
   /** The one action a ticket offers, at its foot. */
   action?: ReactNode;
+  /** The live preview while its number is being typed: the next box to fill shows a caret. */
+  caret?: boolean;
+  /** It has just won, before this person's eyes: a short burst, once (lib/celebration). */
+  celebrate?: boolean;
+  /** The burst is over: it can be taken away, so a later move of the card does not replay it. */
+  onCelebrated?: () => void;
 }
 
 const BOXES = 5;
+// The burst's sparks; how each one flies is in the stylesheet, by its place.
+const SPARKS = Array.from({ length: 12 }, (_, index) => index);
 
 /** A décimo, drawn: the band of the draw, the number in five boxes, its price and what was played. */
-export function Ticket({ digits, price, wager, labels, state, outcome, action }: TicketProps) {
+export function Ticket({
+  digits,
+  price,
+  wager,
+  labels,
+  state,
+  outcome,
+  action,
+  caret = false,
+  celebrate = false,
+  onCelebrated
+}: TicketProps) {
   const boxes = Array.from({ length: BOXES }, (_, index) => digits[index] ?? '');
 
   return (
-    <article className={styles.ticket} data-state={state}>
+    <article className={styles.ticket} data-state={state} data-celebrate={celebrate || undefined}>
       <header className={styles.band}>
         <span>{labels.draw}</span>
         <span className={styles.date}>{labels.date}</span>
@@ -43,7 +62,13 @@ export function Ticket({ digits, price, wager, labels, state, outcome, action }:
           {digits.length === BOXES ? <span className={styles.spoken}>{digits}</span> : null}
           {boxes.map((digit, index) => (
             // The position is the identity of a box: five, always in the same order.
-            <span key={index} className={styles.digit} data-empty={digit === '' || undefined} aria-hidden="true">
+            <span
+              key={index}
+              className={styles.digit}
+              data-empty={digit === '' || undefined}
+              data-next={(caret && index === digits.length) || undefined}
+              aria-hidden="true"
+            >
               {digit}
             </span>
           ))}
@@ -61,6 +86,21 @@ export function Ticket({ digits, price, wager, labels, state, outcome, action }:
         {outcome}
       </div>
       {action ? <footer className={styles.foot}>{action}</footer> : null}
+      {celebrate ? (
+        <span
+          className={styles.burst}
+          aria-hidden="true"
+          data-burst
+          onAnimationEnd={event => {
+            // Its sparks end first and bubble up here; the burst itself ends last.
+            if (event.target === event.currentTarget) onCelebrated?.();
+          }}
+        >
+          {SPARKS.map(spark => (
+            <span key={spark} className={styles.spark} />
+          ))}
+        </span>
+      ) : null}
     </article>
   );
 }
