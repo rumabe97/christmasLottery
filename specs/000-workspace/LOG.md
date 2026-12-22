@@ -22,6 +22,11 @@
 - Why: the owner asked for the copies field when adding a number, not only when editing. What: the add form, the inline edit and the preview share one amounts component with wager, donation and copies (`apps/web/src/components/TicketForm/AmountFields.tsx`, `lib/ticket-copies.ts`). Executor: frontend (opus), tests (sonnet).
 - Verified: full gate green (e2e 166/166 on desktop and Pixel 7); probe of 60 combinations (five languages, 320 to 1440, 200 % text, light, dark, Christmas) with no finding. Not seen: a real phone, a real screen reader, browser text-only zoom.
 
+## 2026-12-22 — hotfix: the results feed's list lags its summary
+- Why: production's results route answered 503 from about 10:30 local. The feed's summary already held the 1st and 2nd prizes while its list still lacked their refund, endings and hundreds on 106 numbers, so they counted as unreconciled, passed the limit of 50 and the whole answer was refused.
+- What: `packages/lottery-engine/src/reconcile.ts` reads a list total that some of the derived lines make as the list not having caught up, and one that some of them plus a pedrea prize make as a pedrea number. Executor: lead.
+- Verified: the live feed files of 10:32 parse to a snapshot with 788 pedrea numbers and none unreconciled; engine tests 126/126, the 2025 replay still has no mismatch.
+
 ## 2026-12-22 — top prizes table and folding zones
 - Why: the owner asked for a table to see whether the top prizes (Gordo to the fifths) have come out, and to fold the page's big zones because scrolling costs a lot. The owner placed the table below their tickets.
 - What: `apps/web/src/components/TopPrizes` (amounts from the engine's `PRIZE_PER_DECIMO_CENTS`, a row marked when the number is the device's, the pedrea count, an unread state when no answer has been read), `apps/web/src/components/Zone` and `lib/zones.ts` (native disclosures, choices kept on the device, folded before the first paint by the head script). A real-click toggle defect was caught by e2e before release. Executor: frontend (opus), tests (sonnet), accessibility probe and quality-reviewer.
