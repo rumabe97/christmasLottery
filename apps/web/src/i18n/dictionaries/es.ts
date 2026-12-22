@@ -24,13 +24,19 @@ export const es = {
     submit: 'Añadir décimo',
     errorNumber: 'Escribe un número de cinco cifras, de 00000 a 99999.',
     errorWager: 'Escribe un importe mayor que 0 € y de hasta 10.000 €.',
-    added: 'Has añadido el {number} a tus décimos.'
+    donationLabel: 'Donativo (€)',
+    donationHint: 'Opcional. Si tu participación lleva un donativo, ponlo aquí: cuenta en lo gastado, no en el premio.',
+    errorDonation: 'Escribe un importe como 1 o 0,50, o déjalo vacío.',
+    added: 'Has añadido el {number} a tus décimos.',
+    again: 'El {number} está listo para añadirlo otra vez: elige el importe.'
   },
   board: {
     heading: 'Mis décimos',
     empty: 'Aún no has apuntado ningún número.',
     remove: 'Quitar el número {number}',
-    count: { one: '{count} número · {total} jugados', other: '{count} números · {total} jugados' },
+    again: 'Añadir otra vez',
+    againLabel: 'Añadir otra vez el número {number}',
+    count: { one: '{count} número · {total} gastados', other: '{count} números · {total} gastados' },
     removed: 'Has quitado el número {number}.',
     undo: 'Deshacer',
     ordered: 'Ordenados de más a menos premio'
@@ -41,6 +47,7 @@ export const es = {
     numberLabel: 'Número',
     priceLabel: 'Precio del décimo',
     wagerLabel: 'Jugado',
+    donationLabel: 'Donativo',
     prizesLabel: 'Premios por décimo',
     share: 'Te corresponde',
     net: 'Neto, tras la retención',
@@ -113,12 +120,14 @@ export const es = {
   balance: {
     heading: 'Tu balance',
     played: 'Jugado',
+    donated: 'Donativos',
+    spent: 'Gastado',
     gross: 'Premios antes de impuestos',
     net: 'Premios tras impuestos',
     grossBalance: 'Balance antes de impuestos',
     netBalance: 'Balance tras impuestos',
     recovered: 'Recuperado',
-    recoveredValue: '{percent} de lo jugado',
+    recoveredValue: '{percent} de lo gastado',
     gain: 'Ganas',
     loss: 'Pierdes',
     even: 'Ni ganas ni pierdes',
@@ -131,14 +140,14 @@ export const es = {
   charts: {
     heading: 'Tus gráficos',
     notYet:
-      'Cuando empiece el sorteo, aquí verás tus gráficos: lo jugado frente a lo ganado, cada número, los tipos de premio y cómo crecen tus premios durante la mañana.',
+      'Cuando empiece el sorteo, aquí verás tus gráficos: lo gastado frente a lo ganado, cada número, los tipos de premio y cómo crecen tus premios durante la mañana.',
     unread: 'Tus gráficos aparecerán aquí en cuanto podamos leer el sorteo.',
     showTable: 'Ver como tabla',
     ring: {
-      title: 'Jugado frente a ganado',
+      title: 'Gastado frente a ganado',
       concept: 'Concepto',
       amount: 'Importe',
-      played: 'Jugado',
+      spent: 'Gastado',
       gross: 'Ganado antes de impuestos',
       net: 'Ganado tras impuestos',
       recovered: 'Recuperado'
@@ -147,7 +156,7 @@ export const es = {
       title: 'Cada número',
       hint: 'Toca un número para ver su detalle.',
       number: 'Número',
-      played: 'Jugado',
+      spent: 'Gastado',
       won: 'Ganado',
       net: 'Neto, tras impuestos',
       balance: 'Balance',

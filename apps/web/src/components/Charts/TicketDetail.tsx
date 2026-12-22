@@ -21,8 +21,8 @@ export function TicketDetail({ id, row, locale, text, prizes }: TicketDetailProp
       <p className={styles.detailTitle}>{fill(text.detail, { number: row.number })}</p>
       <dl className={styles.detailFigures}>
         <div>
-          <dt>{text.played}</dt>
-          <dd>{formatEuros(row.playedCents, locale)}</dd>
+          <dt>{text.spent}</dt>
+          <dd>{formatEuros(row.spentCents, locale)}</dd>
         </div>
         <div>
           <dt>{text.won}</dt>

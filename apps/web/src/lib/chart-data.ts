@@ -1,4 +1,4 @@
-import { PRIZE_TYPES, byPrizeType, roundCents } from '@christmas-lottery/lottery-engine';
+import { PRIZE_TYPES, byPrizeType, roundCents, spentCents } from '@christmas-lottery/lottery-engine';
 import type { PrizeCategory, PrizeType, Ticket, TicketResult } from '@christmas-lottery/lottery-engine';
 
 /**
@@ -10,10 +10,11 @@ import type { PrizeCategory, PrizeType, Ticket, TicketResult } from '@christmas-
 export interface TicketRow {
   id: string;
   number: string;
-  playedCents: number;
+  /** What it cost: its wager and any donation, which wins nothing. */
+  spentCents: number;
   grossCents: number;
   netCents: number;
-  /** Won before tax minus played: negative is a loss. */
+  /** Won before tax minus spent: negative is a loss. */
   balanceCents: number;
   /** The prizes it won, by name, for its detail. */
   categories: readonly PrizeCategory[];
@@ -34,14 +35,15 @@ export function ticketRows(tickets: readonly Ticket[], results: readonly TicketR
       const result = results[index];
       if (!result) return [];
       const grossCents = roundCents(result.grossCents);
+      const spent = spentCents(ticket);
       return [
         {
           id: ticket.id,
           number: ticket.number,
-          playedCents: ticket.wagerCents,
+          spentCents: spent,
           grossCents,
           netCents: roundCents(result.netCents),
-          balanceCents: grossCents - ticket.wagerCents,
+          balanceCents: grossCents - spent,
           categories: result.lines.map(line => line.category)
         }
       ];

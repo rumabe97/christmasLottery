@@ -8,6 +8,7 @@ export interface TicketLabels {
   numberLabel: string;
   priceLabel: string;
   wagerLabel: string;
+  donationLabel: string;
 }
 
 interface TicketProps {
@@ -15,12 +16,14 @@ interface TicketProps {
   digits: string;
   price: string;
   wager: string;
+  /** The donation the slip carries besides what it plays; left out when there is none. */
+  donation?: string | undefined;
   labels: TicketLabels;
   /** What the draw says of it, once there is a draw to check against: drives the won highlight. */
   state?: TicketState | undefined;
   /** What it has won, under the number (TicketOutcome). */
   outcome?: ReactNode | undefined;
-  /** The one action a ticket offers, at its foot. */
+  /** What a ticket offers to do, at its foot, side by side. */
   action?: ReactNode;
   /** The live preview while its number is being typed: the next box to fill shows a caret. */
   caret?: boolean;
@@ -36,11 +39,12 @@ const BOXES = 5;
 // The burst's sparks; how each one flies is in the stylesheet, by its place.
 const SPARKS = Array.from({ length: 12 }, (_, index) => index);
 
-/** A décimo, drawn: the band of the draw, the number in five boxes, its price and what was played. */
+/** A décimo, drawn: the band of the draw, the number in five boxes, its price, what was played and any donation. */
 export function Ticket({
   digits,
   price,
   wager,
+  donation,
   labels,
   state,
   outcome,
@@ -85,6 +89,12 @@ export function Ticket({
             <dt>{labels.wagerLabel}</dt>
             <dd>{wager}</dd>
           </div>
+          {donation === undefined ? null : (
+            <div>
+              <dt>{labels.donationLabel}</dt>
+              <dd>{donation}</dd>
+            </div>
+          )}
         </dl>
         {outcome}
       </div>

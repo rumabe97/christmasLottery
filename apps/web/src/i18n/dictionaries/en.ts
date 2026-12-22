@@ -22,13 +22,19 @@ export const en: Dictionary = {
     submit: 'Add ticket',
     errorNumber: 'Enter a five-digit number, from 00000 to 99999.',
     errorWager: 'Enter an amount above €0 and up to €10,000.',
-    added: 'Number {number} added to your tickets.'
+    donationLabel: 'Donation (€)',
+    donationHint: 'Optional. If your share carries a donation, put it here: it counts in what you spent, not in the prize.',
+    errorDonation: 'Enter an amount such as 1 or 0.50, or leave it empty.',
+    added: 'Number {number} added to your tickets.',
+    again: '{number} is ready to add again: choose the amount.'
   },
   board: {
     heading: 'My tickets',
     empty: 'You have not added any number yet.',
     remove: 'Remove number {number}',
-    count: { one: '{count} number · {total} played', other: '{count} numbers · {total} played' },
+    again: 'Add again',
+    againLabel: 'Add again, number {number}',
+    count: { one: '{count} number · {total} spent', other: '{count} numbers · {total} spent' },
     removed: 'Number {number} removed.',
     undo: 'Undo',
     ordered: 'Highest prize first'
@@ -39,6 +45,7 @@ export const en: Dictionary = {
     numberLabel: 'Number',
     priceLabel: 'Décimo price',
     wagerLabel: 'Played',
+    donationLabel: 'Donation',
     prizesLabel: 'Prizes per décimo',
     share: 'Your share',
     net: 'Net, after withholding',
@@ -110,12 +117,14 @@ export const en: Dictionary = {
   balance: {
     heading: 'Your balance',
     played: 'Played',
+    donated: 'Donations',
+    spent: 'Spent',
     gross: 'Prizes before tax',
     net: 'Prizes after tax',
     grossBalance: 'Balance before tax',
     netBalance: 'Balance after tax',
     recovered: 'Recovered',
-    recoveredValue: '{percent} of what you played',
+    recoveredValue: '{percent} of what you spent',
     gain: 'You win',
     loss: 'You lose',
     even: 'You break even',
@@ -128,14 +137,14 @@ export const en: Dictionary = {
   charts: {
     heading: 'Your charts',
     notYet:
-      'Once the draw starts, your charts appear here: played against won, each number, the kinds of prize and how your winnings grow over the morning.',
+      'Once the draw starts, your charts appear here: spent against won, each number, the kinds of prize and how your winnings grow over the morning.',
     unread: 'Your charts will appear here as soon as we can read the draw.',
     showTable: 'Show as table',
     ring: {
-      title: 'Played against won',
+      title: 'Spent against won',
       concept: 'Item',
       amount: 'Amount',
-      played: 'Played',
+      spent: 'Spent',
       gross: 'Won before tax',
       net: 'Won after tax',
       recovered: 'Recovered'
@@ -144,7 +153,7 @@ export const en: Dictionary = {
       title: 'Each number',
       hint: 'Tap a number to see its detail.',
       number: 'Number',
-      played: 'Played',
+      spent: 'Spent',
       won: 'Won',
       net: 'Net, after tax',
       balance: 'Balance',

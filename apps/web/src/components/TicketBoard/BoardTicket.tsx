@@ -5,6 +5,7 @@ import { DECIMO_PRICE_CENTS } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill, formatEuros } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
+import { repeatTicket } from '@/lib/repeat-ticket';
 import { Ticket } from '../Ticket/Ticket';
 import { TicketOutcome } from '../Ticket/TicketOutcome';
 import styles from './TicketBoard.module.css';
@@ -26,7 +27,10 @@ interface BoardTicketProps {
   onRemove: () => void;
 }
 
-/** One stored ticket on the board: the décimo, what it has won, and its one action. */
+/**
+ * One stored ticket on the board: the décimo, what it has won, and its two actions side by side —
+ * add its number again (the form takes it: lib/repeat-ticket) and remove it.
+ */
 export function BoardTicket({ ticket, result, status, feedRead, settled, byHand, locale, text, onRemove }: BoardTicketProps) {
   const { celebrating, done } = useCelebration(result?.state, feedRead);
 
@@ -35,6 +39,7 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
       digits={ticket.number}
       price={formatEuros(DECIMO_PRICE_CENTS, locale)}
       wager={formatEuros(ticket.wagerCents, locale)}
+      donation={ticket.donationCents > 0 ? formatEuros(ticket.donationCents, locale) : undefined}
       labels={text.ticket}
       state={result?.state}
       settled={settled}
@@ -49,9 +54,22 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
         ) : null
       }
       action={
-        <button type="button" className={styles.remove} onClick={onRemove}>
-          {fill(text.board.remove, { number: ticket.number })}
-        </button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.action}
+            // The visible words begin the name, which adds the number a list of cards needs.
+            aria-label={fill(text.board.againLabel, { number: ticket.number })}
+            onClick={() => {
+              repeatTicket.request(ticket.number);
+            }}
+          >
+            {text.board.again}
+          </button>
+          <button type="button" className={[styles.action, styles.remove].join(' ')} onClick={onRemove}>
+            {fill(text.board.remove, { number: ticket.number })}
+          </button>
+        </div>
       }
     />
   );

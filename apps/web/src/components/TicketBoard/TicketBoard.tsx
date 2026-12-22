@@ -1,6 +1,7 @@
 'use client';
 
 import type { Ticket as StoredTicket } from '@christmas-lottery/lottery-engine';
+import { spentCents } from '@christmas-lottery/lottery-engine';
 import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill, formatEuros, plural } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
@@ -36,7 +37,8 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
   const [removed, setRemoved] = useState<{ ticket: StoredTicket; index: number } | undefined>();
   const { checked, results, status: drawStatus, balance: figures, history } = useBoardFigures(tickets, draw.snapshot);
   const { announcement, onSaved } = useBoardAnnouncement(locale, text.draw.won, { snapshot: draw.snapshot, tickets, checked });
-  const played = tickets.reduce((sum, ticket) => sum + ticket.wagerCents, 0);
+  // What the tickets cost: each one's wager and its donation.
+  const spent = tickets.reduce((sum, ticket) => sum + spentCents(ticket), 0);
   const status = draw.snapshot?.status;
   const checkedResults = checked?.map(ticket => ticket.result);
   const { shown, list, settled, onEntered } = useSteadyList(boardOrder(tickets, checkedResults, status));
@@ -65,7 +67,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
           <h2 id="board-heading">{text.board.heading}</h2>
           {tickets.length > 0 ? (
             <div className={styles.meta}>
-              <p className={styles.count}>{plural(text.board.count, tickets.length, locale, { total: formatEuros(played, locale) })}</p>
+              <p className={styles.count}>{plural(text.board.count, tickets.length, locale, { total: formatEuros(spent, locale) })}</p>
               {ordered ? <p className={styles.order}>{text.board.ordered}</p> : null}
             </div>
           ) : null}

@@ -26,7 +26,7 @@ export function TicketBars({ tickets, results, locale, text, prizes }: TicketBar
   const baseId = useId();
   const [picked, setPicked] = useState<string | undefined>();
   const rows = ticketRows(tickets, results);
-  const max = Math.max(0, ...rows.flatMap(row => [row.playedCents, row.grossCents]));
+  const max = Math.max(0, ...rows.flatMap(row => [row.spentCents, row.grossCents]));
   const euros = (cents: number): string => formatEuros(cents, locale);
 
   return (
@@ -35,8 +35,8 @@ export function TicketBars({ tickets, results, locale, text, prizes }: TicketBar
       title={text.tickets.title}
       showTable={text.showTable}
       table={{
-        columns: [text.tickets.number, text.tickets.played, text.tickets.won],
-        rows: rows.map(row => ({ key: row.id, cells: [row.number, euros(row.playedCents), euros(row.grossCents)] }))
+        columns: [text.tickets.number, text.tickets.spent, text.tickets.won],
+        rows: rows.map(row => ({ key: row.id, cells: [row.number, euros(row.spentCents), euros(row.grossCents)] }))
       }}
     >
       <p className={styles.hint}>{text.tickets.hint}</p>
@@ -59,12 +59,12 @@ export function TicketBars({ tickets, results, locale, text, prizes }: TicketBar
                 <span className={styles.rowHead}>
                   <span className={styles.rowNumber}>{row.number}</span>
                   <span className={styles.rowFigures}>
-                    {text.tickets.played} {euros(row.playedCents)} · {text.tickets.won} {euros(row.grossCents)}
+                    {text.tickets.spent} {euros(row.spentCents)} · {text.tickets.won} {euros(row.grossCents)}
                   </span>
                 </span>
                 <Bars
                   bars={[
-                    { series: 'played', share: fraction(row.playedCents, max) },
+                    { series: 'played', share: fraction(row.spentCents, max) },
                     { series: 'won', share: fraction(row.grossCents, max) }
                   ]}
                 />
@@ -76,7 +76,7 @@ export function TicketBars({ tickets, results, locale, text, prizes }: TicketBar
       </ul>
       <ChartLegend
         items={[
-          { key: 'played', series: 'played', label: text.tickets.played },
+          { key: 'played', series: 'played', label: text.tickets.spent },
           { key: 'won', series: 'won', label: text.tickets.won }
         ]}
       />

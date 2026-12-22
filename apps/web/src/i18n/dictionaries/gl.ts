@@ -22,13 +22,19 @@ export const gl: Dictionary = {
     submit: 'Engadir décimo',
     errorNumber: 'Escribe un número de cinco cifras, de 00000 a 99999.',
     errorWager: 'Escribe un importe maior ca 0 € e de ata 10.000 €.',
-    added: 'Engadiches o {number} aos teus décimos.'
+    donationLabel: 'Donativo (€)',
+    donationHint: 'Opcional. Se a túa participación leva un donativo, ponlo aquí: conta no gastado, non no premio.',
+    errorDonation: 'Escribe un importe como 1 ou 0,50, ou déixao baleiro.',
+    added: 'Engadiches o {number} aos teus décimos.',
+    again: 'O {number} está listo para engadilo outra vez: escolle o importe.'
   },
   board: {
     heading: 'Os meus décimos',
     empty: 'Aínda non anotaches ningún número.',
     remove: 'Quitar o número {number}',
-    count: { one: '{count} número · {total} xogados', other: '{count} números · {total} xogados' },
+    again: 'Engadir outra vez',
+    againLabel: 'Engadir outra vez o número {number}',
+    count: { one: '{count} número · {total} gastados', other: '{count} números · {total} gastados' },
     removed: 'Quitaches o número {number}.',
     undo: 'Desfacer',
     ordered: 'Ordenados de máis a menos premio'
@@ -39,6 +45,7 @@ export const gl: Dictionary = {
     numberLabel: 'Número',
     priceLabel: 'Prezo do décimo',
     wagerLabel: 'Xogado',
+    donationLabel: 'Donativo',
     prizesLabel: 'Premios por décimo',
     share: 'Correspóndeche',
     net: 'Neto, despois da retención',
@@ -111,12 +118,14 @@ export const gl: Dictionary = {
   balance: {
     heading: 'O teu balance',
     played: 'Xogado',
+    donated: 'Donativos',
+    spent: 'Gastado',
     gross: 'Premios antes de impostos',
     net: 'Premios despois de impostos',
     grossBalance: 'Balance antes de impostos',
     netBalance: 'Balance despois de impostos',
     recovered: 'Recuperado',
-    recoveredValue: '{percent} do que xogaches',
+    recoveredValue: '{percent} do que gastaches',
     gain: 'Gañas',
     loss: 'Perdes',
     even: 'Nin gañas nin perdes',
@@ -129,14 +138,14 @@ export const gl: Dictionary = {
   charts: {
     heading: 'As túas gráficas',
     notYet:
-      'Cando comece o sorteo, aquí verás as túas gráficas: o xogado fronte ao gañado, cada número, os tipos de premio e como medran os teus premios durante a mañá.',
+      'Cando comece o sorteo, aquí verás as túas gráficas: o gastado fronte ao gañado, cada número, os tipos de premio e como medran os teus premios durante a mañá.',
     unread: 'As túas gráficas aparecerán aquí en canto poidamos ler o sorteo.',
     showTable: 'Ver como táboa',
     ring: {
-      title: 'Xogado fronte a gañado',
+      title: 'Gastado fronte a gañado',
       concept: 'Concepto',
       amount: 'Importe',
-      played: 'Xogado',
+      spent: 'Gastado',
       gross: 'Gañado antes de impostos',
       net: 'Gañado despois de impostos',
       recovered: 'Recuperado'
@@ -145,7 +154,7 @@ export const gl: Dictionary = {
       title: 'Cada número',
       hint: 'Toca un número para ver o seu detalle.',
       number: 'Número',
-      played: 'Xogado',
+      spent: 'Gastado',
       won: 'Gañado',
       net: 'Neto, despois de impostos',
       balance: 'Balance',

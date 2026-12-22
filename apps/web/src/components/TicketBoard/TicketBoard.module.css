@@ -125,20 +125,48 @@
   padding-inline-start: var(--space-03);
 }
 
-.remove {
+/* A ticket's two actions share its foot side by side, never stacked: each may shrink and wrap its
+   own words (a 320 px card at 200 % text) rather than drop under the other. Adding again leads;
+   removing keeps the trailing end it always had. */
+.actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-02);
+  inline-size: 100%;
+  justify-content: space-between;
+  min-inline-size: 0;
+}
+
+.action {
   background: transparent;
   border: 0;
   border-radius: var(--radius-button);
   color: var(--color-brand-11);
   cursor: pointer;
+  flex: 0 1 auto;
   font-size: var(--font-size-03);
   font-weight: var(--font-weight-medium);
   min-block-size: var(--target-min);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding-inline: var(--space-04);
+  text-align: start;
 }
 
-.remove:hover {
+.action:hover {
   background: var(--color-hover);
+}
+
+.remove {
+  text-align: end;
+}
+
+/* A card this narrow (a phone at 200 % text) gives the words the room the padding took. */
+@container (inline-size < 16rem) {
+  .action {
+    padding-inline: var(--space-02);
+  }
 }
 
 .notice {

@@ -10,8 +10,10 @@ import { parseEuroInput } from '@/lib/money';
 import { useHolding } from '@/lib/use-holding';
 import { useTickets } from '@/lib/use-tickets';
 import type { TicketLabels } from '../Ticket/Ticket';
-import { FormField } from './FormField';
+import { AmountFields } from './AmountFields';
+import { NumberField } from './NumberField';
 import { TicketPreview } from './TicketPreview';
+import { useAddAgain } from './use-add-again';
 import styles from './TicketForm.module.css';
 
 interface TicketFormProps {
@@ -25,30 +27,52 @@ interface TicketFormProps {
   ticketLabels: TicketLabels;
 }
 
-type Field = 'number' | 'wager';
+type Field = 'number' | 'wager' | 'donation';
 
-/** Which fields a submission gets wrong, judged by the engine's own rules. */
-function check(number: string, wager: string): { ticket?: NewTicket; errors: Set<Field> } {
-  const parsed = newTicketSchema.safeParse({ number, wagerCents: parseEuroInput(wager) });
-  if (parsed.success) return { ticket: parsed.data, errors: new Set() };
-  return { errors: new Set(parsed.error.issues.map(issue => (issue.path[0] === 'number' ? 'number' : 'wager'))) };
-}
+const FIELD_OF: Partial<Record<PropertyKey, Field>> = { number: 'number', wagerCents: 'wager', donationCents: 'donation' };
+const ORDER: readonly Field[] = ['number', 'wager', 'donation'];
 
 /**
- * The page's one primary action: adds a number and what is played on it to the tickets kept on this
- * device, with the décimo drawn live — its digits fill the boxes as they are typed.
+ * The donation in cents: an empty field is none. What does not read as an amount is NaN, so the
+ * engine refuses it instead of its default turning a typo into 0.
+ */
+function donationCents(donation: string): number {
+  return donation.trim() === '' ? 0 : (parseEuroInput(donation) ?? Number.NaN);
+}
+
+/** Which fields a submission gets wrong, judged by the engine's own rules. */
+function check(number: string, wager: string, donation: string): { ticket?: NewTicket; errors: Set<Field> } {
+  const parsed = newTicketSchema.safeParse({ number, wagerCents: parseEuroInput(wager), donationCents: donationCents(donation) });
+  if (parsed.success) return { ticket: parsed.data, errors: new Set() };
+  return { errors: new Set(parsed.error.issues.map(issue => FIELD_OF[issue.path[0] ?? ''] ?? 'wager')) };
+}
+
+/** What the live region under the button says: a number added, or one brought back to add again. */
+type Notice = { kind: 'added' | 'again'; number: string } | undefined;
+
+/**
+ * The page's one primary action: adds a number, what is played on it and any donation to the
+ * tickets kept on this device, with the décimo drawn live — its digits fill the boxes as they are
+ * typed. A board ticket's "add again" brings its number here (lib/repeat-ticket).
  */
 export function TicketForm({ where, locale, text, ticketLabels }: TicketFormProps) {
   const id = useId();
   const { add } = useTickets();
   const [number, setNumber] = useState('');
   const [wager, setWager] = useState('20');
+  const [donation, setDonation] = useState('');
   const [errors, setErrors] = useState<Set<Field>>(new Set());
   const [typing, setTyping] = useState(false);
-  // The number just added, said where a screen reader listens: the board it joins is further down.
-  const [added, setAdded] = useState<string>();
-  const holding = useHolding();
-  if (holding !== (where === 'board')) return null;
+  // Said where a screen reader listens: the board the number joins, or comes from, is elsewhere.
+  const [notice, setNotice] = useState<Notice>();
+  const here = useHolding() === (where === 'board');
+  useAddAgain(`${id}-wager`, here, repeated => {
+    setNumber(repeated);
+    setErrors(new Set());
+    setNotice({ kind: 'again', number: repeated });
+  });
+
+  if (!here) return null;
 
   return (
     <form
@@ -56,60 +80,58 @@ export function TicketForm({ where, locale, text, ticketLabels }: TicketFormProp
       noValidate
       onSubmit={event => {
         event.preventDefault();
-        const result = check(number, wager);
+        const result = check(number, wager, donation);
         setErrors(result.errors);
         if (!result.ticket) {
-          setAdded(undefined);
+          setNotice(undefined);
           // Focus goes to the first field to fix, so its error is read out with it.
-          const first: Field = result.errors.has('number') ? 'number' : 'wager';
+          const first = ORDER.find(field => result.errors.has(field)) ?? 'wager';
           document.getElementById(`${id}-${first}`)?.focus();
           return;
         }
         add(result.ticket);
-        setAdded(result.ticket.number);
+        setNotice({ kind: 'added', number: result.ticket.number });
         setNumber('');
       }}
     >
       <fieldset className={styles.fields}>
         <legend className={styles.legend}>{text.legend}</legend>
         <div className={styles.layout}>
-          <TicketPreview digits={number} wagerCents={parseEuroInput(wager)} labels={ticketLabels} locale={locale} typing={typing} />
-          <FormField
-            id={`${id}-number`}
-            className={styles.number}
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={5}
-            label={text.numberLabel}
-            hint={text.numberHint}
-            error={errors.has('number') ? text.errorNumber : undefined}
-            value={number}
-            onValue={value => {
-              setNumber(value.replace(/\D/gu, '').slice(0, 5));
-              setAdded(undefined);
-            }}
-            onFocus={() => {
-              setTyping(true);
-            }}
-            onBlur={() => {
-              setTyping(false);
-            }}
+          <TicketPreview
+            digits={number}
+            wagerCents={parseEuroInput(wager)}
+            donationCents={parseEuroInput(donation)}
+            labels={ticketLabels}
+            locale={locale}
+            typing={typing}
           />
-          <FormField
-            id={`${id}-wager`}
-            inputMode="decimal"
-            label={text.wagerLabel}
-            hint={text.wagerHint}
-            error={errors.has('wager') ? text.errorWager : undefined}
-            value={wager}
-            onValue={setWager}
+          <NumberField
+            id={`${id}-number`}
+            text={text}
+            value={number}
+            error={errors.has('number')}
+            onValue={digits => {
+              setNumber(digits);
+              setNotice(undefined);
+            }}
+            onTyping={setTyping}
+          />
+          <AmountFields
+            id={id}
+            text={text}
+            wager={wager}
+            donation={donation}
+            wagerError={errors.has('wager')}
+            donationError={errors.has('donation')}
+            onWager={setWager}
+            onDonation={setDonation}
           />
           <div className={styles.actions}>
             <button type="submit" className={styles.submit}>
               {text.submit}
             </button>
             <p className={styles.added} aria-live="polite">
-              {added === undefined ? null : fill(text.added, { number: added })}
+              {notice === undefined ? null : fill(notice.kind === 'added' ? text.added : text.again, { number: notice.number })}
             </p>
           </div>
         </div>

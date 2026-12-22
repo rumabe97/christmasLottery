@@ -22,13 +22,19 @@ export const ca: Dictionary = {
     submit: 'Afegeix el dècim',
     errorNumber: 'Escriu un número de cinc xifres, de 00000 a 99999.',
     errorWager: 'Escriu un import més gran que 0 € i de fins a 10.000 €.',
-    added: 'Has afegit el {number} als teus dècims.'
+    donationLabel: 'Donatiu (€)',
+    donationHint: 'Opcional. Si la teva participació porta un donatiu, posa’l aquí: compta en el que has gastat, no en el premi.',
+    errorDonation: 'Escriu un import com 1 o 0,50, o deixa-ho buit.',
+    added: 'Has afegit el {number} als teus dècims.',
+    again: 'El {number} està a punt per afegir-lo una altra vegada: tria l’import.'
   },
   board: {
     heading: 'Els meus dècims',
     empty: 'Encara no has apuntat cap número.',
     remove: 'Treu el número {number}',
-    count: { one: '{count} número · {total} jugats', other: '{count} números · {total} jugats' },
+    again: 'Torna a afegir',
+    againLabel: 'Torna a afegir el número {number}',
+    count: { one: '{count} número · {total} gastats', other: '{count} números · {total} gastats' },
     removed: 'Has tret el número {number}.',
     undo: 'Desfés',
     ordered: 'Ordenats de més a menys premi'
@@ -39,6 +45,7 @@ export const ca: Dictionary = {
     numberLabel: 'Número',
     priceLabel: 'Preu del dècim',
     wagerLabel: 'Jugat',
+    donationLabel: 'Donatiu',
     prizesLabel: 'Premis per dècim',
     share: 'Et correspon',
     net: 'Net, després de la retenció',
@@ -111,12 +118,14 @@ export const ca: Dictionary = {
   balance: {
     heading: 'El teu balanç',
     played: 'Jugat',
+    donated: 'Donatius',
+    spent: 'Gastat',
     gross: 'Premis abans d’impostos',
     net: 'Premis després d’impostos',
     grossBalance: 'Balanç abans d’impostos',
     netBalance: 'Balanç després d’impostos',
     recovered: 'Recuperat',
-    recoveredValue: '{percent} del que has jugat',
+    recoveredValue: '{percent} del que has gastat',
     gain: 'Guanyes',
     loss: 'Perds',
     even: 'Ni guanyes ni perds',
@@ -129,14 +138,14 @@ export const ca: Dictionary = {
   charts: {
     heading: 'Els teus gràfics',
     notYet:
-      'Quan comenci el sorteig, aquí veuràs els teus gràfics: el que has jugat davant del que has guanyat, cada número, els tipus de premi i com creixen els teus premis durant el matí.',
+      'Quan comenci el sorteig, aquí veuràs els teus gràfics: el que has gastat davant del que has guanyat, cada número, els tipus de premi i com creixen els teus premis durant el matí.',
     unread: 'Els teus gràfics apareixeran aquí tan bon punt puguem llegir el sorteig.',
     showTable: 'Veure com a taula',
     ring: {
-      title: 'Jugat davant de guanyat',
+      title: 'Gastat davant de guanyat',
       concept: 'Concepte',
       amount: 'Import',
-      played: 'Jugat',
+      spent: 'Gastat',
       gross: 'Guanyat abans d’impostos',
       net: 'Guanyat després d’impostos',
       recovered: 'Recuperat'
@@ -145,7 +154,7 @@ export const ca: Dictionary = {
       title: 'Cada número',
       hint: 'Toca un número per veure’n el detall.',
       number: 'Número',
-      played: 'Jugat',
+      spent: 'Gastat',
       won: 'Guanyat',
       net: 'Net, després d’impostos',
       balance: 'Balanç',

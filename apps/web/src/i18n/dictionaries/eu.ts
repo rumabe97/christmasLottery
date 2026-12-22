@@ -22,13 +22,19 @@ export const eu: Dictionary = {
     submit: 'Gehitu dezimoa',
     errorNumber: 'Idatzi bost zifrako zenbaki bat, 00000tik 99999ra.',
     errorWager: 'Idatzi 0 € baino gehiagoko eta 10.000 € arteko zenbatekoa.',
-    added: '{number} zenbakia zure dezimoetara gehitu duzu.'
+    donationLabel: 'Dohaintza (€)',
+    donationHint: 'Aukerakoa. Zure partaidetzak dohaintza bat badu, jarri hemen: gastatutakoan zenbatzen da, ez sarian.',
+    errorDonation: 'Idatzi 1 edo 0,50 bezalako zenbateko bat, edo utzi hutsik.',
+    added: '{number} zenbakia zure dezimoetara gehitu duzu.',
+    again: '{number} zenbakia berriro gehitzeko prest dago: aukeratu zenbatekoa.'
   },
   board: {
     heading: 'Nire dezimoak',
     empty: 'Oraindik ez duzu zenbakirik idatzi.',
     remove: 'Kendu {number} zenbakia',
-    count: { one: '{count} zenbaki · {total} jokatuta', other: '{count} zenbaki · {total} jokatuta' },
+    again: 'Gehitu berriro',
+    againLabel: 'Gehitu berriro {number} zenbakia',
+    count: { one: '{count} zenbaki · {total} gastatuta', other: '{count} zenbaki · {total} gastatuta' },
     removed: '{number} zenbakia kendu duzu.',
     undo: 'Desegin',
     ordered: 'Sari handienetik txikienera ordenatuta'
@@ -39,6 +45,7 @@ export const eu: Dictionary = {
     numberLabel: 'Zenbakia',
     priceLabel: 'Dezimoaren prezioa',
     wagerLabel: 'Jokatuta',
+    donationLabel: 'Dohaintza',
     prizesLabel: 'Sariak dezimo bakoitzeko',
     share: 'Dagokizuna',
     net: 'Garbia, atxikipenaren ondoren',
@@ -111,12 +118,14 @@ export const eu: Dictionary = {
   balance: {
     heading: 'Zure balantzea',
     played: 'Jokatuta',
+    donated: 'Dohaintzak',
+    spent: 'Gastatuta',
     gross: 'Sariak zergen aurretik',
     net: 'Sariak zergen ondoren',
     grossBalance: 'Balantzea zergen aurretik',
     netBalance: 'Balantzea zergen ondoren',
     recovered: 'Berreskuratuta',
-    recoveredValue: 'jokatutakoaren {percent}',
+    recoveredValue: 'gastatutakoaren {percent}',
     gain: 'Irabazten duzu',
     loss: 'Galtzen duzu',
     even: 'Ez duzu ez irabazten ez galtzen',
@@ -129,14 +138,14 @@ export const eu: Dictionary = {
   charts: {
     heading: 'Zure grafikoak',
     notYet:
-      'Zozketa hasten denean, zure grafikoak ikusiko dituzu hemen: jokatutakoa eta irabazitakoa, zenbaki bakoitza, sari motak eta zure sariak goizean zehar nola hazten diren.',
+      'Zozketa hasten denean, zure grafikoak ikusiko dituzu hemen: gastatutakoa eta irabazitakoa, zenbaki bakoitza, sari motak eta zure sariak goizean zehar nola hazten diren.',
     unread: 'Zure grafikoak hemen agertuko dira zozketa irakurri ahal dugunean.',
     showTable: 'Ikusi taula gisa',
     ring: {
-      title: 'Jokatutakoa eta irabazitakoa',
+      title: 'Gastatutakoa eta irabazitakoa',
       concept: 'Kontzeptua',
       amount: 'Zenbatekoa',
-      played: 'Jokatuta',
+      spent: 'Gastatuta',
       gross: 'Irabazita zergen aurretik',
       net: 'Irabazita zergen ondoren',
       recovered: 'Berreskuratuta'
@@ -145,7 +154,7 @@ export const eu: Dictionary = {
       title: 'Zenbaki bakoitza',
       hint: 'Sakatu zenbaki bat bere xehetasunak ikusteko.',
       number: 'Zenbakia',
-      played: 'Jokatuta',
+      spent: 'Gastatuta',
       won: 'Irabazita',
       net: 'Garbia, zergen ondoren',
       balance: 'Balantzea',

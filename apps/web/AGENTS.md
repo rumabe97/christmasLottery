@@ -32,11 +32,12 @@ src/lib/               device storage of tickets and of prizes typed by hand (ma
                        manual-entry) and its shared listeners (storage-subscription), the theme choice (theme: the
                        inline script and the attributes; use-theme), the morning's history (draw-history, use-draw-history),
                        what the charts draw (chart-data, chart-geometry), the board's order (board-order), when a ticket
-                       celebrates (celebration), amounts counting up (count-up, use-count-up), money parsing, the draw
+                       celebrates (celebration), amounts counting up (count-up, use-count-up), the number a board ticket asks
+                       to add again (repeat-ticket, use-repeat-ticket: a page-lived store the form reads), money parsing, the draw
                        feed (server-only) and its polling
 src/components/        Ticket (the décimo: paper, foil, the burst of a win), TicketForm (the hero's one primary action,
                        with its live TicketPreview), TicketBoard (with BoardStatus), DrawStatus, ManualDraw, CountUp,
-                       Balance (played against won, before and after tax), Header (LanguageMenu, ThemeMenu, the
+                       Balance (spent — played plus any donation — against won, before and after tax), Header (LanguageMenu, ThemeMenu, the
                        popover they share), Charts (BalanceRing, TicketBars, PrizeTypes, HistoryLine in a shared ChartFigure, hand-drawn
                        SVG with a text table each) — one per directory, CSS module beside
 src/styles/            the seed's tokens (colors, variables, base) + app.css (brand, décimo tokens) + themes.css
@@ -65,7 +66,7 @@ src/env.ts             environment, validated at boot
   defined in `themes.css` too, or the contrast check fails. Reduced motion is handled by `base.css`.
 - **Client boundary at the leaf**: `'use client'` only on components that hold state or touch
   the browser (`TicketBoard`, `BoardTicket`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id),
-  `CountUp`, `use-tickets`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`, `use-holding`).
+  `CountUp`, `use-tickets`, `use-repeat-ticket`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`, `use-holding`).
 - **A returning device** (`lib/holding`): the head script also sets `data-holding` on `<html>` before the
   first paint when the device holds a ticket. Then the hero folds to its title and its form renders
   nothing; the one form renders under the board instead (`TicketForm where`), so the DOM, the reading

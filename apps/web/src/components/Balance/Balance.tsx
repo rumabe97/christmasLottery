@@ -15,18 +15,34 @@ interface BalanceProps {
 }
 
 /**
- * The overall answer: what was played against what was won, before and after tax, as the engine
+ * The overall answer: what was spent — played, plus any donation — against what was won, before and after tax, as the engine
  * summed it, its amounts counting up as prizes arrive. Before the draw it shows what was played and
  * no loss; during it, that it may grow.
  */
 export function Balance({ balance, locale, text }: BalanceProps) {
   const headingId = useId();
   const tag = balance.known ? (balance.partial ? text.provisional : undefined) : text.notKnownTag;
+  // A donation counts in what was spent but wins nothing: it is said apart, with the sum, only
+  // when there is one, so a person without one reads what they always did.
   const played = (
-    <div>
-      <dt>{text.played}</dt>
-      <dd>{formatEuros(balance.playedCents, locale)}</dd>
-    </div>
+    <>
+      <div>
+        <dt>{text.played}</dt>
+        <dd>{formatEuros(balance.playedCents, locale)}</dd>
+      </div>
+      {balance.donatedCents > 0 ? (
+        <>
+          <div>
+            <dt>{text.donated}</dt>
+            <dd>{formatEuros(balance.donatedCents, locale)}</dd>
+          </div>
+          <div>
+            <dt>{text.spent}</dt>
+            <dd>{formatEuros(balance.spentCents, locale)}</dd>
+          </div>
+        </>
+      ) : null}
+    </>
   );
 
   return (
