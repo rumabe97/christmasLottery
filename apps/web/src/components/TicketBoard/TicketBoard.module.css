@@ -215,24 +215,15 @@
   padding: var(--space-04);
 }
 
-/* At 200 % text on a phone the sheet gives its fields the room its padding took, and cancel
-   becomes its picture alone, its word still its name. */
+/* At 200 % text on a phone the sheet and its save button give their words the room their
+   padding took. */
 @container (inline-size < 16rem) {
   .edit {
     padding: var(--space-02);
   }
 
-  .editActions > .action {
-    padding-inline: 0;
-  }
-
-  .cancelLabel {
-    block-size: 1px;
-    clip-path: inset(50%);
-    inline-size: 1px;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
+  .editActions > .secondary {
+    padding-inline: var(--space-02);
   }
 }
 
@@ -249,27 +240,38 @@
   overflow-wrap: anywhere;
 }
 
-/* Save and cancel side by side, sharing the form's width. Neither shrinks below its own words or
-   a 44 px target: where both cannot fit (a phone at 200 % text, where cancel is already its
-   picture alone) the row wraps, and each then fills the form's width — a form's button row, not
-   a card's two buttons stacked — rather than break a word letter by letter. */
+/* Save and cancel always side by side, never stacked. Save takes the room cancel leaves and wraps
+   its words, whole, onto more lines when it must (a phone at 200 % text), growing taller; cancel
+   is a 44 px target that, on a card where the actions are pictures, is its picture alone too. */
 .editActions {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-02);
   min-inline-size: 0;
 }
 
-.editActions > button {
-  flex: 1 0 auto;
+.editActions > .secondary {
+  flex: 1 1 0;
   min-inline-size: var(--target-min);
+  overflow-wrap: normal;
+  white-space: normal;
 }
 
-/* Cancel keeps its word beside its picture wherever the row has room, over the card actions'
-   narrow rule above. */
 .editActions > .action {
-  padding-inline: var(--space-03);
+  flex: none;
+}
+
+/* The same width at which the card's actions become their pictures (above). */
+@container (inline-size < 26rem) {
+  .cancelLabel {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
 }
 
 .notice {
