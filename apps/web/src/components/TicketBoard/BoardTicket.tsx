@@ -1,12 +1,13 @@
 'use client';
 
 import type { DrawStatus, Ticket as StoredTicket, TicketResult } from '@christmas-lottery/lottery-engine';
-import { DECIMO_PRICE_CENTS, spentCents } from '@christmas-lottery/lottery-engine';
+import { DECIMO_PRICE_CENTS } from '@christmas-lottery/lottery-engine';
 import { useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/i18n/dictionaries/es';
-import { fill, formatEuros } from '@/i18n/format';
+import { formatEuros } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
 import { repeatTicket } from '@/lib/repeat-ticket';
+import { copiesFacts } from '@/lib/ticket-copies';
 import type { TicketChanges } from '@/lib/ticket-input';
 import { Ticket } from '../Ticket/Ticket';
 import { BoardOutcome } from './BoardOutcome';
@@ -59,9 +60,7 @@ export function BoardTicket({ ticket, result, status, feedRead, settled, byHand,
       price={euros(DECIMO_PRICE_CENTS)}
       wager={euros(ticket.wagerCents)}
       donation={ticket.donationCents > 0 ? euros(ticket.donationCents) : undefined}
-      copies={
-        ticket.copies > 1 ? { times: fill(text.ticket.copiesValue, { count: ticket.copies }), total: euros(spentCents(ticket)) } : undefined
-      }
+      copies={copiesFacts(ticket, text.ticket.copiesValue, locale)}
       labels={text.ticket}
       state={result?.state}
       settled={settled}

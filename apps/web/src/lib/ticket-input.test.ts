@@ -18,15 +18,20 @@ describe('copiesOf', () => {
 });
 
 describe('readNewTicket', () => {
-  it('gives the ticket with one slip and its donation', () => {
-    expect(readNewTicket('07214', '4', '1')).toEqual({
+  it('gives the ticket with its donation and its slips', () => {
+    expect(readNewTicket('07214', '4', '1', '1')).toEqual({
       ticket: { number: '07214', wagerCents: 400, donationCents: 100, copies: 1 },
       errors: new Set()
     });
+    expect(readNewTicket('07214', '4', '', ' 3 ').ticket).toEqual({ number: '07214', wagerCents: 400, donationCents: 0, copies: 3 });
   });
 
   it('names every field it gets wrong, never a typo turned into 0', () => {
-    expect(readNewTicket('72', '0', 'x').errors).toEqual(new Set(['number', 'wager', 'donation']));
+    expect(readNewTicket('72', '0', 'x', '1,5').errors).toEqual(new Set(['number', 'wager', 'donation', 'copies']));
+  });
+
+  it('refuses an empty count of slips, none, or more than the engine takes', () => {
+    for (const copies of ['', '0', '101']) expect(readNewTicket('07214', '4', '', copies).errors).toEqual(new Set(['copies']));
   });
 });
 
