@@ -13,9 +13,7 @@ describe('copiesFacts', () => {
     expect(copiesFacts({ copies: 2, wagerCents: undefined, donationCents: 0 }, '×{count}', 'en')).toEqual({ times: '×2', total: '—' });
   });
 
-  it('shows nothing for one slip or a count the engine refuses', () => {
-    for (const copies of [1, 0, 101, 2.5, Number.NaN]) {
-      expect(copiesFacts({ copies, wagerCents: 2000, donationCents: 0 }, '×{count}', 'es')).toBeUndefined();
-    }
+  it.each([1, 0, 101, 2.5, Number.NaN])('shows nothing for %s slips: one, or a count the engine refuses', copies => {
+    expect(copiesFacts({ copies, wagerCents: 2000, donationCents: 0 }, '×{count}', 'es')).toBeUndefined();
   });
 });
