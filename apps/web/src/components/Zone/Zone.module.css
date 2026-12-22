@@ -58,7 +58,8 @@
 
 /* Folded on the last visit (lib/zones: the head script marks <html> before the first paint):
    the server's HTML has every zone open, so until React closes it its content is hidden here and
-   its chevron points to the side. Entering prizes by hand starts closed and needs no mark. */
+   its chevron points to the side. Each zone leaves the mark once drawn closed (use-zone), so this
+   never hides a zone opened afterwards. Entering prizes by hand starts closed and needs no mark. */
 :global(:root[data-folded~='prizes']) .zone[data-zone='prizes'] > .body,
 :global(:root[data-folded~='board']) .zone[data-zone='board'] > .body,
 :global(:root[data-folded~='charts']) .zone[data-zone='charts'] > .body,

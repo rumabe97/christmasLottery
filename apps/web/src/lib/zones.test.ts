@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fakeRoot, runHead } from './test-head';
-import { FOLDED_ATTRIBUTE, ZONES_SCRIPT, ZONES_STORAGE_KEY, applyFolded, foldedZones, isOpen, parseZones, withChoice } from './zones';
+import { runHead } from './test-head';
+import { FOLDED_ATTRIBUTE, ZONES_SCRIPT, ZONES_STORAGE_KEY, foldedZones, isOpen, markWithout, parseZones, withChoice } from './zones';
 
 describe('parseZones', () => {
   it('reads the yes or no of each zone it knows', () => {
@@ -41,13 +41,21 @@ describe('foldedZones', () => {
   });
 });
 
-describe('applyFolded', () => {
-  it('marks the folded zones on the root, and clears the mark when none is', () => {
-    const root = fakeRoot({ [FOLDED_ATTRIBUTE]: 'board' });
-    applyFolded(root, { charts: false, prizes: false });
-    expect(root.attributes.get(FOLDED_ATTRIBUTE)).toBe('prizes charts');
-    applyFolded(root, { charts: true });
-    expect(root.attributes.has(FOLDED_ATTRIBUTE)).toBe(false);
+describe('markWithout', () => {
+  it('takes one zone off the mark and keeps the others waiting', () => {
+    expect(markWithout('prizes board charts', 'board')).toBe('prizes charts');
+  });
+
+  it.each([
+    ['the last zone on it', 'board'],
+    ['no mark', null],
+    ['an empty mark', '']
+  ])('leaves nothing with %s', (_, mark) => {
+    expect(markWithout(mark, 'board')).toBeNull();
+  });
+
+  it('leaves a mark without the zone as it was', () => {
+    expect(markWithout('charts form', 'board')).toBe('charts form');
   });
 });
 
