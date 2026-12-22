@@ -4,24 +4,12 @@
   min-inline-size: 0;
 }
 
-/* The way in: always quiet; the page's one filled button is "add a ticket". */
-.toggle {
-  background: transparent;
-  border: var(--border-width-interactive) solid var(--border-interactive);
-  border-radius: var(--radius-button);
+/* The way in, the zone's summary: quiet words in the page's ink; the page's one filled button is
+   "add a ticket". */
+.label {
   color: var(--foreground-01);
-  cursor: pointer;
   font-weight: var(--font-weight-semibold);
-  justify-self: start;
-  max-inline-size: 100%;
-  min-block-size: var(--target-min);
-  padding-block: var(--space-02);
-  padding-inline: var(--space-05);
   text-wrap: balance;
-}
-
-.toggle:hover {
-  background: var(--color-hover);
 }
 
 .form {

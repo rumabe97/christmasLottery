@@ -1,0 +1,74 @@
+/* A zone of the page that folds away (Zone.tsx): its summary is a full-width row, its heading
+   at the start and a chevron at the end that points down when open and to the side when not. */
+.zone {
+  min-inline-size: 0;
+}
+
+/* The heading and whatever says what the zone holds stack in the first column; the chevron
+   keeps the end of the first line. Never under a finger's target. */
+.summary {
+  align-items: center;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-01) var(--space-03);
+  grid-template-columns: minmax(0, 1fr) auto;
+  list-style: none;
+  min-block-size: var(--target-min);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary > :not(.chevron) {
+  grid-column: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.summary:hover {
+  background: var(--color-hover);
+}
+
+.chevron {
+  align-self: center;
+  block-size: 1.25em;
+  fill: none;
+  grid-column: 2;
+  grid-row: 1;
+  inline-size: 1.25em;
+  rotate: -90deg;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.zone[open] > .summary > .chevron {
+  rotate: 0deg;
+}
+
+.body {
+  display: grid;
+  gap: var(--gap-block);
+  min-inline-size: 0;
+  padding-block-start: var(--space-04);
+}
+
+/* Folded on the last visit (lib/zones: the head script marks <html> before the first paint):
+   the server's HTML has every zone open, so until React closes it its content is hidden here and
+   its chevron points to the side. Entering prizes by hand starts closed and needs no mark. */
+:global(:root[data-folded~='prizes']) .zone[data-zone='prizes'] > .body,
+:global(:root[data-folded~='board']) .zone[data-zone='board'] > .body,
+:global(:root[data-folded~='charts']) .zone[data-zone='charts'] > .body,
+:global(:root[data-folded~='form']) .zone[data-zone='form'] > .body {
+  display: none;
+}
+
+:global(:root[data-folded~='prizes']) .zone[data-zone='prizes'] > .summary > .chevron,
+:global(:root[data-folded~='board']) .zone[data-zone='board'] > .summary > .chevron,
+:global(:root[data-folded~='charts']) .zone[data-zone='charts'] > .summary > .chevron,
+:global(:root[data-folded~='form']) .zone[data-zone='form'] > .summary > .chevron {
+  rotate: -90deg;
+}

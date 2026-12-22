@@ -8,22 +8,8 @@
   gap: var(--gap-block);
 }
 
-.heading {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-02) var(--space-04);
-  justify-content: space-between;
-}
-
-.heading h2 {
+.title {
   font-size: var(--font-size-07);
-}
-
-.meta {
-  display: grid;
-  gap: var(--space-01);
-  min-inline-size: 0;
 }
 
 .count {

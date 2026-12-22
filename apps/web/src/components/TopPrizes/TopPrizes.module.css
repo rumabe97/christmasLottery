@@ -1,0 +1,138 @@
+/* The top prizes (TopPrizes.tsx): a plain table on the page's ground, a row per slot. A pending
+   slot is said in the quiet ink, a drawn one in the décimo's monospaced digits, and one this
+   device holds is marked in words and in the gain colour, never by colour alone. */
+.prizes {
+  container: top-prizes / inline-size;
+  min-inline-size: 0;
+}
+
+.prizes h2 {
+  font-size: var(--font-size-07);
+}
+
+.caption {
+  caption-side: top;
+  font-size: var(--font-size-03);
+  padding-block-end: var(--space-03);
+  text-align: start;
+  text-wrap: pretty;
+}
+
+.table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+.table th,
+.table td {
+  border-block-end: 1px solid var(--border-01);
+  padding: var(--space-02) var(--space-03);
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.table thead th {
+  color: var(--foreground-01);
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-semibold);
+}
+
+.table tbody th {
+  color: var(--foreground-01);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.table tr[data-mine] > * {
+  background: var(--surface-sunken);
+}
+
+.pending {
+  font-size: var(--font-size-03);
+}
+
+.drawn {
+  align-items: baseline;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-01) var(--space-03);
+}
+
+.number {
+  color: var(--foreground-01);
+  font-family: var(--mono-font), ui-monospace, monospace;
+  font-size: var(--font-size-05);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+}
+
+.mine {
+  color: var(--color-success-text);
+  font-size: var(--font-size-03);
+  font-weight: var(--font-weight-semibold);
+}
+
+.pedrea {
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+
+/* Marks the results typed by hand, exactly as each board ticket does. */
+.byHand {
+  composes: byHand from '../TicketBoard/TicketBoard.module.css';
+  justify-self: start;
+}
+
+/* A narrow zone (a phone, or any width at large text): each row becomes its prize's name with
+   the amount and the number under it, each said by its column's word. The column headers stay
+   for screen readers, which still hear every cell under its header. */
+@container top-prizes (inline-size < 26rem) {
+  .table thead {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table tbody th {
+    display: block;
+    padding-block-end: 0;
+  }
+
+  .table tr {
+    border-block-end: 1px solid var(--border-01);
+    padding-block: var(--space-02);
+  }
+
+  .table tbody th,
+  .table td {
+    border: 0;
+  }
+
+  /* The column's word, then the value beside it while both fit, under it when not. */
+  .table td {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-03);
+    padding-block: var(--space-01);
+  }
+
+  .table td::before {
+    content: attr(data-label) / '';
+    font-size: var(--font-size-03);
+    overflow-wrap: anywhere;
+  }
+}

@@ -35,15 +35,17 @@ src/lib/               device storage of tickets and of prizes typed by hand (ma
                        form and a ticket's edit read from what was typed (ticket-input), when a ticket celebrates
                        (celebration), amounts counting up (count-up, use-count-up), the number a board ticket asks to add
                        again (repeat-ticket, use-repeat-ticket: a page-lived store the form reads), the ×N and total
-                       a card and the preview share (ticket-copies), money parsing, the draw feed (server-only) and
-                       its polling
+                       a card and the preview share (ticket-copies), the top prizes table's rows (top-prizes), the
+                       zones that fold and the choice kept for each (zones, use-zone), money parsing, the draw feed
+                       (server-only) and its polling
 src/components/        Ticket (the décimo: paper, foil, the burst of a win), TicketForm (the hero's one primary action,
                        with its live TicketPreview), TicketBoard (with BoardStatus, and each ticket's TicketActions —
                        edit, add again, remove, side by side — and its inline TicketEdit), DrawStatus, ManualDraw,
                        CountUp, Balance (spent — played plus any donation — against won, before and after tax), Header
                        (LanguageMenu, ThemeMenu, the popover they share), Charts (BalanceRing, TicketBars, PrizeTypes,
-                       HistoryLine in a shared ChartFigure, hand-drawn SVG with a text table each) — one per directory,
-                       CSS module beside
+                       HistoryLine in a shared ChartFigure, hand-drawn SVG with a text table each), TopPrizes (the
+                       thirteen top prizes and the pedrea count), Zone (a page zone that folds: a native
+                       <details>) — one per directory, CSS module beside
 src/styles/            the seed's tokens (colors, variables, base) + app.css (brand, décimo tokens) + themes.css
                        (Christmas, light and dark)
 src/env.ts             environment, validated at boot
@@ -70,9 +72,10 @@ src/env.ts             environment, validated at boot
   defined in `themes.css` too, or the contrast check fails. Reduced motion is handled by `base.css`.
 - **Client boundary at the leaf**: `'use client'` only on components that hold state or touch
   the browser (`TicketBoard`, `BoardTicket`, `TicketEdit`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id),
-  `CountUp`, `use-tickets`, `use-repeat-ticket`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`, `use-holding`).
+  `CountUp`, `Zone`, `use-tickets`, `use-repeat-ticket`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`, `use-holding`, `use-zone`).
 - **A returning device** (`lib/holding`): the head script also sets `data-holding` on `<html>` before the
-  first paint when the device holds a ticket. Then the hero folds to its title and its form renders
+  first paint when the device holds a ticket, and `data-folded` with the zones folded on the last visit
+  (`lib/zones`: the server's HTML has them open, so CSS hides their content until React closes them). Then the hero folds to its title and its form renders
   nothing; the one form renders under the board instead (`TicketForm where`), so the DOM, the reading
   order and the focus order are the order seen. It is read once per page load.
 - **Motion** (project 002, phase 3): only `transform`, `translate`, `scale` and `opacity` move, with

@@ -81,6 +81,16 @@ export const ca: Dictionary = {
     won: 'El {number} ha guanyat {amount}',
     enterByHand: 'Apunta els premis a mà'
   },
+  prizes: {
+    heading: 'Grans premis',
+    caption: 'El que paga cada gran premi per dècim i el seu número tan bon punt surt.',
+    prize: 'Premi',
+    amount: 'Per dècim',
+    number: 'Número',
+    pending: 'Pendent',
+    mine: 'És teu',
+    pedrea: 'Pedrea, {amount} per dècim: han sortit {count} de {total} números.'
+  },
   manual: {
     legend: 'Premis apuntats a mà',
     intro:
