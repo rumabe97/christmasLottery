@@ -42,3 +42,24 @@
   their icons and hide their words visually. The lead measured es, eu, gl, ca and en at 320 px,
   at 100 % and 200 %: both buttons sit on one row, and nothing overflows. At 200 % the balance's
   amounts step down, so the "€" stays with its number.
+
+## Phase 2 — the charts
+
+- **Executor**: frontend (opus @ medium) for T011–T014 and the probe fixes; tests (sonnet) for
+  T015; the lead merged, scoped two older e2e locators to the board and to a hydrated menu,
+  fixed quality's F1–F8 and added the charts' contrast pairs.
+- **Evidence**: full gate green, with e2e at 96 tests across desktop and phone and 164 contrast
+  pairs in default and christmas, light and dark. Client JS is 230.3 KB of 260.
+  - Accessibility probe of a0b268a: 559 captures, no overflow, no clipped box and no small
+    target. Its P0 (the ring's share crossing the arc at 200 % text) and its P1s (tables split
+    mid-word, contrast on the selected ground, hidden tables widening the body) are fixed.
+  - The lead re-measured at 320 px, 100 % and 200 %, in es, eu and en: the share's farthest
+    corner sits inside the inner ring (50 px against a 64 px hole at 200 %), and the body is
+    320 px wide.
+- **Decisions**:
+  - The history records a point when the draw changes, never when a ticket is added or removed
+    (spec, edge cases).
+  - At 200 % on a phone, a shown table scrolls sideways inside its own named region. This is
+    the reflow exception for data tables.
+- **Not seen**: a real screen reader, Windows High Contrast for real (only Chrome's emulation),
+  and a real phone.

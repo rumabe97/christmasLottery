@@ -63,7 +63,7 @@ high.
   (accumulated gross and net over time, the draw's hours on the axis).
 - [x] T014 [US3] The empty and not-yet states of each chart; forced colours (system colours
   on strokes); dictionaries.
-- [ ] T015 [US3] `e2e/`: chart values equal the balance and the tickets'; picking a bar by
+- [x] T015 [US3] `e2e/`: chart values equal the balance and the tickets'; picking a bar by
   keyboard shows its detail; the history keeps its points after a reload.
 
 **Verify**: the gate; the budget (≤ 260 KB); the probe as in Phase 1.
