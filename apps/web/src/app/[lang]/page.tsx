@@ -9,7 +9,8 @@ import styles from './page.module.css';
 
 /**
  * The checker: a static shell in every language; the tickets themselves are read on the device.
- * The hero leads with the page's one primary action, adding a number, beside what the page is for.
+ * The hero leads with the page's one primary action, adding a number, beside what the page is for;
+ * a device that already holds tickets gets its results first and the form under them.
  */
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params;
@@ -33,12 +34,17 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             <h1 className={styles.title}>{text.header.title}</h1>
             <p className={styles.lead}>{text.header.lead}</p>
           </div>
-          <TicketForm locale={lang} text={text.form} ticketLabels={text.ticket} />
+          {/* Folded away from the first paint on a device that holds tickets (data-holding): there the
+              form stands under the board, and this one renders nothing once hydrated. */}
+          <div className={styles.heroForm}>
+            <TicketForm where="hero" locale={lang} text={text.form} ticketLabels={text.ticket} />
+          </div>
         </div>
         <TicketBoard
           locale={lang}
           text={{
             board: text.board,
+            form: text.form,
             ticket: text.ticket,
             draw: text.draw,
             manual: text.manual,

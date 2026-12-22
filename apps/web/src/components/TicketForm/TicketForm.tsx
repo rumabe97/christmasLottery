@@ -7,6 +7,7 @@ import type { Dictionary } from '@/i18n/dictionaries/es';
 import { fill } from '@/i18n/format';
 import type { Locale } from '@/i18n/locales';
 import { parseEuroInput } from '@/lib/money';
+import { useHolding } from '@/lib/use-holding';
 import { useTickets } from '@/lib/use-tickets';
 import type { TicketLabels } from '../Ticket/Ticket';
 import { FormField } from './FormField';
@@ -14,6 +15,11 @@ import { TicketPreview } from './TicketPreview';
 import styles from './TicketForm.module.css';
 
 interface TicketFormProps {
+  /**
+   * Where this one stands: in the hero for a first visit, under the board for a device that
+   * already holds tickets (lib/holding). The other place renders nothing, so the page has one form.
+   */
+  where: 'hero' | 'board';
   locale: Locale;
   text: Dictionary['form'];
   ticketLabels: TicketLabels;
@@ -32,7 +38,7 @@ function check(number: string, wager: string): { ticket?: NewTicket; errors: Set
  * The page's one primary action: adds a number and what is played on it to the tickets kept on this
  * device, with the décimo drawn live — its digits fill the boxes as they are typed.
  */
-export function TicketForm({ locale, text, ticketLabels }: TicketFormProps) {
+export function TicketForm({ where, locale, text, ticketLabels }: TicketFormProps) {
   const id = useId();
   const { add } = useTickets();
   const [number, setNumber] = useState('');
@@ -41,6 +47,8 @@ export function TicketForm({ locale, text, ticketLabels }: TicketFormProps) {
   const [typing, setTyping] = useState(false);
   // The number just added, said where a screen reader listens: the board it joins is further down.
   const [added, setAdded] = useState<string>();
+  const holding = useHolding();
+  if (holding !== (where === 'board')) return null;
 
   return (
     <form

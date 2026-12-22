@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { BoardStatus } from './BoardStatus';
 import { Balance } from '../Balance/Balance';
 import { Charts } from '../Charts/Charts';
+import { TicketForm } from '../TicketForm/TicketForm';
 import { BoardTicket } from './BoardTicket';
 import { RemovedNotice } from './RemovedNotice';
 import styles from './TicketBoard.module.css';
@@ -19,13 +20,14 @@ import { useBoardAnnouncement } from './use-board-announcement';
 
 interface TicketBoardProps {
   locale: Locale;
-  text: Pick<Dictionary, 'board' | 'ticket' | 'draw' | 'manual' | 'prize' | 'balance' | 'charts'>;
+  text: Pick<Dictionary, 'board' | 'form' | 'ticket' | 'draw' | 'manual' | 'prize' | 'balance' | 'charts'>;
 }
 
 /**
  * The draw's status and the person's tickets — kept on this device — with what each has won: in the
  * order they were added until the draw starts, then the most won first. The form that adds one
- * leads the page (TicketForm), and shares the tickets with this through the device's storage.
+ * leads the page on a first visit and closes the board on a device that already holds tickets
+ * (TicketForm); either way it shares the tickets with this through the device's storage.
  */
 export function TicketBoard({ locale, text }: TicketBoardProps) {
   const { tickets, remove, restore } = useTickets();
@@ -102,6 +104,7 @@ export function TicketBoard({ locale, text }: TicketBoardProps) {
           </ul>
         )}
       </section>
+      <TicketForm where="board" locale={locale} text={text.form} ticketLabels={text.ticket} />
     </div>
   );
 }

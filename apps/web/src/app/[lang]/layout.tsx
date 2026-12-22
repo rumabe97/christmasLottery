@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { env } from '@/env';
 import { getDictionary } from '@/i18n/dictionaries';
 import { LOCALES, isLocale } from '@/i18n/locales';
-import { THEME_SCRIPT } from '@/lib/theme';
+import { HEAD_SCRIPT } from '@/lib/holding';
 import '@/styles/colors.css';
 import '@/styles/variables.css';
 import '@/styles/base.css';
@@ -41,12 +41,12 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   const { skipLink } = await getDictionary(lang);
 
   return (
-    // The theme script sets data-scheme and data-theme before React hydrates (decision 0007): the
-    // DOM is right and the server's HTML is not, so React is told to keep the DOM's attributes.
+    // The head script sets data-scheme, data-theme and data-holding before React hydrates (decision
+    // 0007): the DOM is right and the server's HTML is not, so React is told to keep the DOM's attributes.
     <html lang={lang} className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* A static string: it reads only this device's storage, so every page stays prerendered. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Static strings: they read only this device's storage, so every page stays prerendered. */}
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
       <body>
         <a className="skip-link" href="#main">

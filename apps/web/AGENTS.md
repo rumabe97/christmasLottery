@@ -65,7 +65,11 @@ src/env.ts             environment, validated at boot
   defined in `themes.css` too, or the contrast check fails. Reduced motion is handled by `base.css`.
 - **Client boundary at the leaf**: `'use client'` only on components that hold state or touch
   the browser (`TicketBoard`, `BoardTicket`, `TicketForm`, `ManualDraw`, `ThemeMenu`, `HeaderMenu` (for its id),
-  `CountUp`, `use-tickets`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`).
+  `CountUp`, `use-tickets`, `use-draw`, `use-manual-draw`, `use-theme`, `use-count-up`, `use-holding`).
+- **A returning device** (`lib/holding`): the head script also sets `data-holding` on `<html>` before the
+  first paint when the device holds a ticket. Then the hero folds to its title and its form renders
+  nothing; the one form renders under the board instead (`TicketForm where`), so the DOM, the reading
+  order and the focus order are the order seen. It is read once per page load.
 - **Motion** (project 002, phase 3): only `transform`, `translate`, `scale` and `opacity` move, with
   the durations and springs of `variables.css`. A control's press is one global rule in `app.css`, so a
   control's own stylesheet declares no `transition`. An amount that counts up keeps its final value in

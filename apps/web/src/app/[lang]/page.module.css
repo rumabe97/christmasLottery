@@ -42,6 +42,22 @@
   }
 }
 
+.heroForm {
+  min-inline-size: 0;
+}
+
+/* A device that already holds tickets (data-holding, set before the first paint): the person came
+   back for their results. The hero folds to its title, and the form waits under the board, where
+   it is in the DOM too (TicketBoard), so what is seen, what is read and what Tab reaches agree. */
+:global(:root[data-holding]) .hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:global(:root[data-holding]) .lead,
+:global(:root[data-holding]) .heroForm {
+  display: none;
+}
+
 .intro {
   display: grid;
   gap: var(--gap-heading);
