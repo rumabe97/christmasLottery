@@ -26,7 +26,8 @@ and how much is mine?"**, without checking each number by hand against a list of
   approximations, hundreds, last-two-digit endings, refund) scaled to the amount played; gross
   and net of the 20 % withholding above 40,000 € per décimo; a donation a participation slip
   carries on top of what it plays (counted in what was spent, never in a prize); the same number
-  entered more than once, each entry its own card; live updates during the draw;
+  entered more than once, each entry its own card, or one card held as several identical slips
+  (copies); a ticket edited in place; live updates during the draw;
   entering drawn prizes by hand when the feed fails; five languages (es, en, ca, gl, eu).
 - **Out, and why**: accounts and sync across devices (data stays on the device — decided at
   kickoff); buying tickets or anything with money; other draws (El Niño is a later milestone);
