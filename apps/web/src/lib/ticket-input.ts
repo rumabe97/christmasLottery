@@ -1,20 +1,22 @@
 import type { NewTicket, Ticket } from '@christmas-lottery/lottery-engine';
 import { newTicketSchema } from '@christmas-lottery/lottery-engine';
+import { z } from 'zod';
 import { parseEuroInput } from './money';
 
-/**
- * What a person typed into the add form or a ticket's edit, read by the engine's own rules:
- * the ticket, or the fields it gets wrong. Pure, so both forms say the same thing.
- */
+// What a person typed into the add form or a ticket's edit, read by the engine's own rules: the
+// ticket, or the fields it gets wrong. Pure, so both forms say the same thing.
+
+/** A field of the add form or of a ticket's edit. */
 export type TicketField = 'number' | 'wager' | 'donation' | 'copies';
 
 /** The fields in the order they are shown: the first wrong one takes the focus. */
 const ORDER: readonly TicketField[] = ['number', 'wager', 'donation', 'copies'];
 
-const FIELD_OF: Partial<Record<PropertyKey, TicketField>> = {
+/** The engine's name for what each field holds. */
+const KEY_OF: Record<TicketField, keyof NewTicket> = {
   number: 'number',
-  wagerCents: 'wager',
-  donationCents: 'donation',
+  wager: 'wagerCents',
+  donation: 'donationCents',
   copies: 'copies'
 };
 
@@ -37,14 +39,17 @@ export function copiesOf(typed: string): number {
   return /^\d+$/u.test(trimmed) ? Number(trimmed) : Number.NaN;
 }
 
-function fieldsOf(issues: readonly { path: readonly PropertyKey[] }[]): Set<TicketField> {
-  return new Set(issues.map(issue => FIELD_OF[issue.path[0] ?? ''] ?? 'wager'));
+/** The fields the engine refused, from its errors by key. */
+function fieldsOf(error: z.ZodError): Set<TicketField> {
+  const { fieldErrors } = z.flattenError(error);
+  const refused: Partial<Record<string, unknown>> = fieldErrors;
+  return new Set(ORDER.filter(field => refused[KEY_OF[field]] !== undefined));
 }
 
 /** A new ticket from the add form: its number, what it plays and any donation. */
 export function readNewTicket(number: string, wager: string, donation: string): { ticket?: NewTicket; errors: Set<TicketField> } {
   const parsed = newTicketSchema.safeParse({ number, wagerCents: parseEuroInput(wager), donationCents: donationCentsOf(donation) });
-  return parsed.success ? { ticket: parsed.data, errors: new Set() } : { errors: fieldsOf(parsed.error.issues) };
+  return parsed.success ? { ticket: parsed.data, errors: new Set() } : { errors: fieldsOf(parsed.error) };
 }
 
 /** A stored ticket's new amounts from its edit: what each slip plays, its donation, how many slips. */
@@ -54,7 +59,7 @@ export function readChanges(wager: string, donation: string, copies: string): { 
     donationCents: donationCentsOf(donation),
     copies: copiesOf(copies)
   });
-  return parsed.success ? { changes: parsed.data, errors: new Set() } : { errors: fieldsOf(parsed.error.issues) };
+  return parsed.success ? { changes: parsed.data, errors: new Set() } : { errors: fieldsOf(parsed.error) };
 }
 
 /** The first field to fix, in the order shown; undefined when nothing is wrong. */

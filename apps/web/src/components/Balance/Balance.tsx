@@ -15,9 +15,9 @@ interface BalanceProps {
 }
 
 /**
- * The overall answer: what was spent — played, plus any donation — against what was won, before and after tax, as the engine
- * summed it, its amounts counting up as prizes arrive. Before the draw it shows what was played and
- * no loss; during it, that it may grow.
+ * The overall answer: what was spent — played, plus any donation — against what was won, before
+ * and after tax, as the engine summed it, its amounts counting up as prizes arrive. Before the
+ * draw it shows what was spent and no loss; during it, that it may grow.
  */
 export function Balance({ balance, locale, text }: BalanceProps) {
   const headingId = useId();
