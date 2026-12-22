@@ -59,6 +59,17 @@ const PAIRS = [
   { bg: '--color-hover', fg: '--foreground-01', kind: 'text' },
   // The played series of the charts, a mark on the page and on the charts' sunken ground.
   ...SURFACES.map(bg => ({ bg, fg: '--chart-played', kind: 'edge' })),
+  // The page's backdrop glows (app.css): every word and edge drawn straight on them.
+  ...['--backdrop-glow', '--backdrop-gold'].flatMap(bg =>
+    ['--foreground-01', '--foreground-02', '--color-brand-11', '--color-success-text', '--color-error-text'].map(fg => ({
+      bg,
+      fg,
+      kind: 'text'
+    }))
+  ),
+  ...['--backdrop-glow', '--backdrop-gold'].flatMap(bg =>
+    ['--border-interactive', '--focus-ring-color'].map(fg => ({ bg, fg, kind: 'edge' }))
+  ),
   // The edge that says where a field is.
   ...['--background-01', '--background-02'].map(bg => ({
     bg,
