@@ -17,6 +17,8 @@ export const ZONES_STORAGE_KEY = 'christmas-lottery:zones:v1';
 /**
  * Set on <html> before the first paint: the zones that start folded although the server's HTML
  * has them open, space-separated, so CSS hides their content until React closes them for real.
+ * Each zone takes itself off the mark once it is drawn as chosen; after that the native
+ * <details> alone says what is open.
  */
 export const FOLDED_ATTRIBUTE = 'data-folded';
 
@@ -64,17 +66,13 @@ export function foldedZones(choices: ZoneChoices): ZoneId[] {
   return ZONE_IDS.filter(id => OPEN_BY_DEFAULT[id] && !isOpen(choices, id));
 }
 
-/** The part of an element this needs, so a test can hand in a stand-in. */
-interface AttributeTarget {
-  setAttribute: (name: string, value: string) => void;
-  removeAttribute: (name: string) => void;
-}
-
-/** Marks on the root element which zones are folded, clearing the mark when none is. */
-export function applyFolded(root: AttributeTarget, choices: ZoneChoices): void {
-  const folded = foldedZones(choices);
-  if (folded.length === 0) root.removeAttribute(FOLDED_ATTRIBUTE);
-  else root.setAttribute(FOLDED_ATTRIBUTE, folded.join(' '));
+/**
+ * The mark once a zone is drawn as chosen and the stylesheet no longer needs to hide it: the
+ * other zones still waiting, or null when none is.
+ */
+export function markWithout(mark: string | null, id: ZoneId): string | null {
+  const rest = (mark ?? '').split(' ').filter(part => part !== '' && part !== id);
+  return rest.length > 0 ? rest.join(' ') : null;
 }
 
 /**

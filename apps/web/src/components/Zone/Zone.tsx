@@ -31,18 +31,14 @@ export function Zone({ id, summary, summaryRef, children }: ZoneProps) {
       data-zone={id}
       open={open}
       onToggle={event => {
-        // Whatever opened or closed it — the summary, find in page, a script — is kept.
-        if (event.currentTarget.open !== open) chooseZone(id, event.currentTarget.open);
+        // The browser's own toggle is the one source of truth: a click, Enter or Space on the
+        // summary, find in page, a script. The summary has no handler of its own, so nothing
+        // re-renders the open state before the default action runs and flips it back.
+        const now = event.currentTarget.open;
+        if (now !== open) chooseZone(id, now);
       }}
     >
-      <summary
-        ref={summaryRef}
-        className={styles.summary}
-        onClick={() => {
-          // Before the <details> toggles, so the mark on <html> never hides a zone being opened.
-          chooseZone(id, !open);
-        }}
-      >
+      <summary ref={summaryRef} className={styles.summary}>
         {summary}
         <svg className={styles.chevron} viewBox="0 0 20 20" aria-hidden="true">
           <path d="M6 8l4 4 4-4" />

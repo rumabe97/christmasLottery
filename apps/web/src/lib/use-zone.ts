@@ -1,8 +1,8 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 import { storageSubscription } from './storage-subscription';
-import { OPEN_BY_DEFAULT, ZONES_STORAGE_KEY, applyFolded, isOpen, parseZones, withChoice } from './zones';
+import { FOLDED_ATTRIBUTE, OPEN_BY_DEFAULT, ZONES_STORAGE_KEY, isOpen, markWithout, parseZones, withChoice } from './zones';
 import type { ZoneChoices, ZoneId } from './zones';
 
 const store = storageSubscription(ZONES_STORAGE_KEY);
@@ -20,10 +20,7 @@ function stored(): ZoneChoices {
   }
 }
 
-/**
- * Opens or closes a zone and keeps the choice. The mark on <html> changes at once, before the
- * <details> does, so the stylesheet never hides the content of a zone that is open.
- */
+/** Keeps what a zone's <details> now says, so the next visit draws it the same way. */
 export function chooseZone(id: ZoneId, open: boolean): void {
   const next = withChoice(stored(), id, open);
   try {
@@ -32,7 +29,6 @@ export function chooseZone(id: ZoneId, open: boolean): void {
   } catch {
     unsaved = next;
   }
-  applyFolded(document.documentElement, next);
   store.notify();
 }
 
@@ -41,16 +37,31 @@ export function chooseZone(id: ZoneId, open: boolean): void {
  * to be focused, so the <details> opens here and React catches up on its next render.
  */
 export function openZone(id: ZoneId): void {
-  chooseZone(id, true);
   const details = document.querySelector(`details[data-zone="${id}"]`);
   if (details instanceof HTMLDetailsElement) details.open = true;
+  chooseZone(id, true);
 }
 
-/** Whether a zone is open on this device; its default on the server and while hydrating. */
+/**
+ * Whether a zone is open on this device; its default on the server and while hydrating. Once the
+ * zone is drawn as chosen it takes itself off the head script's mark, so the stylesheet never
+ * hides a zone the person then opens.
+ */
 export function useZoneOpen(id: ZoneId): boolean {
-  return useSyncExternalStore(
+  const open = useSyncExternalStore(
     store.subscribe,
     () => isOpen(stored(), id),
     () => OPEN_BY_DEFAULT[id]
   );
+
+  useLayoutEffect(() => {
+    // The hydrating render still has the server's default: wait for the chosen state.
+    if (open !== isOpen(stored(), id)) return;
+    const root = document.documentElement;
+    const mark = markWithout(root.getAttribute(FOLDED_ATTRIBUTE), id);
+    if (mark === null) root.removeAttribute(FOLDED_ATTRIBUTE);
+    else root.setAttribute(FOLDED_ATTRIBUTE, mark);
+  }, [id, open]);
+
+  return open;
 }
