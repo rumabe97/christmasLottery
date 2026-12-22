@@ -30,8 +30,8 @@ describe('readNewTicket', () => {
     expect(readNewTicket('72', '0', 'x', '1,5').errors).toEqual(new Set(['number', 'wager', 'donation', 'copies']));
   });
 
-  it('refuses an empty count of slips, none, or more than the engine takes', () => {
-    for (const copies of ['', '0', '101']) expect(readNewTicket('07214', '4', '', copies).errors).toEqual(new Set(['copies']));
+  it.each(['', '0', '101'])('refuses %j slips: empty, none, or more than the engine takes', copies => {
+    expect(readNewTicket('07214', '4', '', copies).errors).toEqual(new Set(['copies']));
   });
 });
 
