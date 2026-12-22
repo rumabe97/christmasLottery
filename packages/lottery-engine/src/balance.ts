@@ -36,7 +36,7 @@ const minus = (won: ExactCents, cents: number): ExactCents =>
  */
 export function balance(tickets: readonly NewTicket[], results: readonly TicketResult[], status: DrawStatus): Balance {
   const sum = totals(results, status);
-  const playedCents = tickets.reduce((total, ticket) => total + ticket.wagerCents, 0);
+  const playedCents = tickets.reduce((total, ticket) => total + ticket.copies * ticket.wagerCents, 0);
   const spent = tickets.reduce((total, ticket) => total + spentCents(ticket), 0);
   return {
     playedCents,

@@ -29,6 +29,13 @@ describe('byPrizeType', () => {
     expect(sum).toEqual(totals(results, 'final').grossCents);
   });
 
+  it('scales every line by the copies', () => {
+    const copied = [{ number: '12345', wagerCents: 2000, copies: 3 }];
+    const split = byPrizeType(copied, copied.map(ticket => checkTicket(ticket, draw)));
+    expect(roundCents(split.direct)).toBe(120_000_000);
+    expect(roundCents(split.approximations)).toBe(0);
+  });
+
   it('counts nothing for a result whose ticket is missing', () => {
     const split = byPrizeType([], [checkTicket({ number: '12345', wagerCents: 2000 }, draw)]);
     expect(roundCents(split.direct)).toBe(0);

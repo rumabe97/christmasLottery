@@ -21,10 +21,14 @@ export const wagerCentsSchema = z.int().positive().max(MAX_WAGER_CENTS);
  */
 export const donationCentsSchema = z.int().nonnegative().max(MAX_WAGER_CENTS);
 
+/** How many times the same ticket was played: each copy is its own slip with the same wager and donation. */
+export const copiesSchema = z.int().min(1).max(100);
+
 export const newTicketSchema = z.object({
   number: ticketNumberSchema,
   wagerCents: wagerCentsSchema,
-  donationCents: donationCentsSchema.default(0)
+  donationCents: donationCentsSchema.default(0),
+  copies: copiesSchema.default(1)
 });
 
 export const ticketSchema = newTicketSchema.extend({
@@ -36,7 +40,7 @@ export type NewTicket = z.infer<typeof newTicketSchema>;
 export type NewTicketInput = z.input<typeof newTicketSchema>;
 export type Ticket = z.infer<typeof ticketSchema>;
 
-/** What a ticket cost in all: the wager plus the donation. The one place for that sum. */
-export function spentCents(ticket: Pick<Ticket, 'wagerCents' | 'donationCents'>): number {
-  return ticket.wagerCents + ticket.donationCents;
+/** What a ticket cost in all: every copy's wager plus its donation. The one place for that sum. */
+export function spentCents(ticket: Pick<Ticket, 'wagerCents' | 'donationCents' | 'copies'>): number {
+  return ticket.copies * (ticket.wagerCents + ticket.donationCents);
 }

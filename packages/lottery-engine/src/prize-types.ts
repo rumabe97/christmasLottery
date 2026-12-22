@@ -1,8 +1,7 @@
-import { ZERO_CENTS, addCents, type ExactCents } from './money';
+import { ZERO_CENTS, addCents, timesCents, type ExactCents } from './money';
 import type { PrizeCategory } from './prizes';
-import type { TicketResult } from './result';
+import type { TicketResult, TicketToCheck } from './result';
 import { grossShare } from './share';
-import type { NewTicket } from './ticket';
 
 /** The kinds of prize a person reads in a chart, each a group of the programme's categories. */
 export const PRIZE_TYPES = ['direct', 'pedrea', 'approximations', 'hundreds', 'endings', 'refund'] as const;
@@ -33,7 +32,7 @@ const TYPE_OF: Readonly<Record<PrizeCategory, PrizeType>> = {
  * its ticket's wager exactly, so the six amounts sum to the gross total to the fraction of a
  * cent. `results[i]` is `tickets[i]`'s result.
  */
-export function byPrizeType(tickets: readonly Pick<NewTicket, 'number' | 'wagerCents'>[], results: readonly TicketResult[]): Record<PrizeType, ExactCents> {
+export function byPrizeType(tickets: readonly TicketToCheck[], results: readonly TicketResult[]): Record<PrizeType, ExactCents> {
   const sums: Record<PrizeType, ExactCents> = {
     direct: ZERO_CENTS,
     pedrea: ZERO_CENTS,
@@ -44,9 +43,10 @@ export function byPrizeType(tickets: readonly Pick<NewTicket, 'number' | 'wagerC
   };
   results.forEach((result, index) => {
     const wagerCents = tickets[index]?.wagerCents ?? 0;
+    const copies = tickets[index]?.copies ?? 1;
     for (const line of result.lines) {
       const type = TYPE_OF[line.category];
-      sums[type] = addCents(sums[type], grossShare(line.perDecimoCents, wagerCents));
+      sums[type] = addCents(sums[type], timesCents(grossShare(line.perDecimoCents, wagerCents), copies));
     }
   });
   return sums;

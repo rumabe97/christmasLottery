@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_WAGER_CENTS, donationCentsSchema, newTicketSchema, spentCents, ticketNumberSchema, wagerCentsSchema } from './ticket';
+import { MAX_WAGER_CENTS, copiesSchema, donationCentsSchema, newTicketSchema, spentCents, ticketNumberSchema, wagerCentsSchema } from './ticket';
 import { shareOfDecimo } from './share';
 
 describe('ticketNumberSchema', () => {
@@ -24,7 +24,7 @@ describe('wagerCentsSchema', () => {
 
 describe('newTicketSchema', () => {
   it('keeps the leading zeros of a number', () => {
-    expect(newTicketSchema.parse({ number: '00042', wagerCents: 2000 })).toEqual({ number: '00042', wagerCents: 2000, donationCents: 0 });
+    expect(newTicketSchema.parse({ number: '00042', wagerCents: 2000 })).toEqual({ number: '00042', wagerCents: 2000, donationCents: 0, copies: 1 });
   });
 
   it('parses a ticket stored before donations existed with a donation of zero', () => {
@@ -46,10 +46,24 @@ describe('donationCentsSchema', () => {
   });
 });
 
+describe('copiesSchema', () => {
+  it('accepts one and a hundred', () => {
+    for (const copies of [1, 100]) expect(copiesSchema.safeParse(copies).success).toBe(true);
+  });
+
+  it('refuses none, 101 and a fraction', () => {
+    for (const copies of [0, 101, 1.5]) expect(copiesSchema.safeParse(copies).success).toBe(false);
+  });
+
+  it('is one for a ticket stored before copies existed', () => {
+    expect(newTicketSchema.parse({ number: '12345', wagerCents: 500 }).copies).toBe(1);
+  });
+});
+
 describe('spentCents', () => {
-  it('is the wager plus the donation', () => {
-    expect(spentCents({ wagerCents: 400, donationCents: 100 })).toBe(500);
-    expect(spentCents({ wagerCents: 2000, donationCents: 0 })).toBe(2000);
+  it('is every copy of the wager plus the donation', () => {
+    expect(spentCents({ wagerCents: 400, donationCents: 100, copies: 1 })).toBe(500);
+    expect(spentCents({ wagerCents: 400, donationCents: 100, copies: 3 })).toBe(1500);
   });
 });
 
