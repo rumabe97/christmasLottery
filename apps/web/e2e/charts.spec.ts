@@ -60,17 +60,18 @@ test.describe('the charts: values', () => {
       await expect(section(page).getByRole('heading', { level: 2 })).toBeVisible();
 
       const ring = chart(page, 'ring');
-      await expect(ring.getByRole('heading', { level: 3 })).toHaveText('Jugado frente a ganado');
-      await expect(amountOf(ring, 'Jugado')).toHaveText(await balanceFigure(page, 'Jugado').innerText());
+      await expect(ring.getByRole('heading', { level: 3 })).toHaveText('Gastado frente a ganado');
+      // With no donation, what was spent is what was played, so the ring's spent row equals the balance's played figure.
+      await expect(amountOf(ring, 'Gastado')).toHaveText(await balanceFigure(page, 'Jugado').innerText());
       await expect(amountOf(ring, 'Ganado antes de impuestos')).toHaveText(
         await balanceFigure(page, 'Premios antes de impuestos').innerText()
       );
       await expect(amountOf(ring, 'Ganado tras impuestos')).toHaveText(await balanceFigure(page, 'Premios tras impuestos').innerText());
-      // The band words the share ("… de lo jugado"); the ring and its table say the share alone.
-      const share = (await balanceFigure(page, 'Recuperado').innerText()).replace(/\s*de lo jugado$/u, '');
+      // The band words the share ("… de lo gastado"); the ring and its table say the share alone.
+      const share = (await balanceFigure(page, 'Recuperado').innerText()).replace(/\s*de lo gastado$/u, '');
       await expect(amountOf(ring, 'Recuperado')).toHaveText(share);
       await expect(ring.locator('[data-recovered]')).toHaveText(share);
-      await expect(amountOf(ring, 'Jugado')).toHaveText('60,00 €');
+      await expect(amountOf(ring, 'Gastado')).toHaveText('60,00 €');
     });
   }
 
@@ -141,7 +142,7 @@ test.describe('the charts: interaction', () => {
 
     // In the accessibility tree either way; on screen only once asked for.
     await expect(table).toHaveCount(1);
-    await expect(page.getByRole('table', { name: 'Jugado frente a ganado' })).toHaveCount(1);
+    await expect(page.getByRole('table', { name: 'Gastado frente a ganado' })).toHaveCount(1);
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     // Hidden is the clip of .visually-hidden on the table's frame, so the table never widens the page.
     await expect(frame).toHaveAttribute('data-chart-table-frame', 'hidden');
